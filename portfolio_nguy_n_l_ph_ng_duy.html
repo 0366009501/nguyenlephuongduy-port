@@ -1,0 +1,4246 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Lê Phương Duy | Digital Marketing Specialist Portfolio</title>
+
+  <!-- Google Fonts: Be Vietnam Pro (Chuẩn tiếng Việt cho Tiêu đề) & Inter (Nội dung) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 (Icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* ==========================================================================
+       1. BIẾN MÀU SẮC & GIAO DIỆN (DARK MODE MẶC ĐỊNH & LIGHT MODE)
+       ========================================================================== */
+    :root {
+      --primary-navy: #1e3a8a;
+      --primary-blue: #3b82f6;
+      --accent-orange: #f97316;
+      --accent-orange-hover: #ea580c;
+
+      /* Dark Mode Tokens (Mặc định) */
+      --bg-main: #0b1120;
+      --bg-secondary: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1d2842;
+      --bg-header: rgba(11, 17, 32, 0.85);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-color: rgba(148, 163, 184, 0.15);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      --badge-bg: rgba(249, 115, 22, 0.15);
+    }
+
+    [data-theme="light"] {
+      --bg-main: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --bg-header: rgba(248, 250, 252, 0.9);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border-color: rgba(15, 23, 42, 0.1);
+      --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --badge-bg: rgba(249, 115, 22, 0.12);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .logo {
+      font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+      line-height: 1.25;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 5.5rem 0;
+    }
+
+    section:nth-child(even) {
+      background-color: var(--bg-secondary);
+    }
+
+    /* Section Header */
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-subtitle {
+      display: inline-block;
+      color: var(--accent-orange);
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-orange), var(--primary-blue));
+      margin: 0.75rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 0.65rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-orange);
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(249, 115, 22, 0.35);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-orange-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.45);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-color);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-orange);
+      color: var(--accent-orange);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       3. STICKY HEADER & NAVIGATION
+       ========================================================================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    header.scrolled {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    [data-theme="light"] .logo {
+      color: var(--primary-navy);
+    }
+
+    .logo span {
+      color: var(--accent-orange);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      position: relative;
+      padding: 0.35rem 0;
+      transition: color 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent-orange);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent-orange);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    /* Header Controls (VIE/ENG & Theme Toggle) */
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .control-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.825rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .control-btn:hover {
+      border-color: var(--accent-orange);
+      transform: translateY(-1px);
+    }
+
+    .flag-icon {
+      width: 18px;
+      height: 13px;
+      border-radius: 2px;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .theme-icon {
+      color: var(--accent-orange);
+      font-size: 0.95rem;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 0.5rem;
+      font-size: 1.15rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION (TRANG CHỦ)
+       ========================================================================== */
+    .hero {
+      min-height: calc(100vh - 76px);
+      display: flex;
+      align-items: center;
+      position: relative;
+      background: radial-gradient(circle at 15% 25%, rgba(30, 58, 138, 0.25) 0%, transparent 45%),
+                  radial-gradient(circle at 85% 75%, rgba(249, 115, 22, 0.12) 0%, transparent 45%);
+      padding: 4rem 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      gap: 3.5rem;
+    }
+
+    .hero-image-wrapper {
+      display: flex;
+      justify-content: center;
+      position: relative;
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .avatar-ring {
+      position: relative;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      padding: 8px;
+      background: linear-gradient(135deg, var(--accent-orange), var(--primary-blue), var(--primary-navy));
+      box-shadow: 0 0 40px rgba(249, 115, 22, 0.28);
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      border: 4px solid var(--bg-main);
+    }
+
+    .avatar-upload-btn {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: rgba(11, 17, 32, 0.72);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      cursor: pointer;
+      transition: opacity 0.25s ease;
+    }
+
+    .avatar-ring:hover .avatar-upload-btn {
+      opacity: 1;
+    }
+
+    .exp-floating-badge {
+      position: absolute;
+      bottom: 15px;
+      right: 10px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--accent-orange);
+      padding: 0.65rem 1.1rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: var(--shadow-card);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .exp-floating-badge i {
+      color: var(--accent-orange);
+    }
+
+    .hero-content {
+      animation: fadeInUp 0.9s ease forwards;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      background-color: var(--badge-bg);
+      color: var(--accent-orange);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      margin-bottom: 1.1rem;
+      border: 1px solid rgba(249, 115, 22, 0.3);
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(90deg, var(--accent-orange), #fb923c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-tagline {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       5. ABOUT ME & KEY METRICS (GIỚI THIỆU)
+       ========================================================================== */
+    .about-text {
+      max-width: 820px;
+      margin: 0 auto 3rem;
+      text-align: center;
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-orange);
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 0.75rem;
+      background-color: var(--badge-bg);
+      color: var(--accent-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin: 0 auto 1rem;
+    }
+
+    .stat-number {
+      font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       6. WORK EXPERIENCE TIMELINE (KINH NGHIỆM LÀM VIỆC)
+       ========================================================================== */
+    .timeline {
+      position: relative;
+      max-width: 920px;
+      margin: 0 auto;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--accent-orange), var(--primary-blue));
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.25rem;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2rem;
+      top: 1.5rem;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background-color: var(--accent-orange);
+      border: 3px solid var(--bg-main);
+      box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.25);
+    }
+
+    .timeline-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .timeline-card:hover {
+      transform: translateX(6px);
+      border-color: rgba(249, 115, 22, 0.5);
+    }
+
+    .exp-detail-trigger {
+      margin-top: 1.15rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent-orange);
+    }
+
+    .exp-detail-trigger i {
+      transition: transform 0.25s ease;
+    }
+
+    .timeline-card:hover .exp-detail-trigger i {
+      transform: translateX(4px);
+    }
+
+    .timeline-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .company-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .job-role {
+      color: var(--accent-orange);
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .job-period {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background-color: var(--badge-bg);
+      color: var(--accent-orange);
+      font-size: 0.825rem;
+      font-weight: 600;
+    }
+
+    .job-context {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .job-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .job-list li {
+      position: relative;
+      padding-left: 1.35rem;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .job-list li::before {
+      content: '\f00c';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+      top: 2px;
+      font-size: 0.8rem;
+      color: var(--accent-orange);
+    }
+
+    .highlight-metric {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       7. EDUCATION, AWARDS & CERTIFICATIONS (HỌC VẤN & GIẢI THƯỞNG)
+       ========================================================================== */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .edu-column-title {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+    }
+
+    .edu-column-title i {
+      color: var(--accent-orange);
+    }
+
+    .edu-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .edu-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-orange);
+    }
+
+    .edu-card h4 {
+      font-size: 1.08rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .edu-meta {
+      font-size: 0.875rem;
+      color: var(--accent-orange);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-desc {
+      font-size: 0.925rem;
+      color: var(--text-secondary);
+    }
+
+    .award-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    .award-list li i {
+      color: var(--accent-orange);
+      margin-top: 4px;
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 0.9rem;
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .cert-item:hover {
+      transform: translateX(5px);
+      border-color: var(--accent-orange);
+    }
+
+    .cert-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 0.65rem;
+      background-color: var(--badge-bg);
+      color: var(--accent-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .cert-info h4 {
+      font-size: 1rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .cert-info p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .cert-proof-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+    }
+
+    .cert-proof-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.16), rgba(59, 130, 246, 0.12));
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      color: var(--accent-orange);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .cert-proof-btn i:last-child {
+      font-size: 0.72rem;
+      opacity: 0.85;
+      transition: transform 0.25s ease;
+    }
+
+    .cert-proof-btn:hover {
+      background: linear-gradient(135deg, var(--accent-orange), #fb923c);
+      border-color: var(--accent-orange);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.35);
+    }
+
+    .cert-proof-btn:hover i:last-child {
+      transform: translate(2px, -2px);
+    }
+
+    /* ==========================================================================
+       8. PROJECTS & PROOF (DỰ ÁN & MINH CHỨNG)
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.55rem 1.25rem;
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: var(--accent-orange);
+      color: #ffffff;
+      border-color: var(--accent-orange);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .project-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-orange);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-thumb {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .project-card:hover .project-thumb img {
+      transform: scale(1.07);
+    }
+
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 17, 32, 0.85), transparent 60%);
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+    }
+
+    .project-category-badge {
+      background-color: var(--accent-orange);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .project-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .project-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .project-summary {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.4rem;
+      background-color: rgba(59, 130, 246, 0.12);
+      color: var(--primary-blue);
+    }
+
+    .btn-proof {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border-radius: 0.6rem;
+      background-color: var(--badge-bg);
+      color: var(--accent-orange);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all 0.25s ease;
+    }
+
+    .btn-proof:hover {
+      background-color: var(--accent-orange);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       9. SKILLS (KỸ NĂNG CHUYÊN MÔN)
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-card);
+      transition: all 0.3s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-orange);
+      background-color: var(--bg-card-hover);
+    }
+
+    .skill-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 0.85rem;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.2), rgba(30, 58, 138, 0.25));
+      color: var(--accent-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .skill-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .skill-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.1rem;
+    }
+
+    .skill-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tool-badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       10. CONTACT & FOOTER (LIÊN HỆ)
+       ========================================================================== */
+    .contact-grid {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .contact-info-box {
+      text-align: center;
+    }
+
+    .contact-info-box h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .contact-info-box > p {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+
+    .contact-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      text-align: left;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 1rem 1.25rem;
+      border-radius: 0.85rem;
+    }
+
+    .contact-item-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .contact-item-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 0.65rem;
+      background-color: var(--badge-bg);
+      color: var(--accent-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-item-value {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 0.4rem 0.7rem;
+      border-radius: 0.5rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent-orange);
+      color: var(--accent-orange);
+    }
+
+    footer {
+      background-color: var(--bg-main);
+      border-top: 1px solid var(--border-color);
+      padding: 2rem 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .social-links a {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      transition: all 0.25s ease;
+    }
+
+    .social-links a:hover {
+      background-color: var(--accent-orange);
+      border-color: var(--accent-orange);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       11. MODAL POPUP MINH CHỨNG DỰ ÁN & KINH NGHIỆM (FULL-SCREEN VIEW)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg-main);
+      z-index: 2000;
+      display: none;
+      align-items: stretch;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--bg-main);
+      border: none;
+      border-radius: 0;
+      max-width: 100vw;
+      width: 100vw;
+      height: 100vh;
+      max-height: 100vh;
+      overflow-y: auto;
+      padding: 0;
+      position: relative;
+      animation: fadeInUp 0.25s ease;
+    }
+
+    .modal-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-header);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.9rem 2rem;
+    }
+
+    .modal-topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .modal-topbar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .modal-inner-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4.5rem;
+    }
+
+    .modal-close {
+      position: static;
+      width: auto;
+      height: 40px;
+      padding: 0 1.1rem;
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background-color: var(--accent-orange);
+      border-color: var(--accent-orange);
+      color: #ffffff;
+    }
+
+    .modal-proof-img {
+      width: 100%;
+      height: auto;
+      max-height: 540px;
+      object-fit: contain;
+      background-color: var(--bg-card);
+      border-radius: 0.85rem;
+      margin: 1.25rem 0;
+      border: 1px solid var(--border-color);
+    }
+
+    .modal-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .modal-section {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 0.85rem;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 0;
+    }
+
+    .modal-section.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .modal-section h4 {
+      color: var(--accent-orange);
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .modal-section p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .modal-sub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+    }
+
+    .modal-sub-list li {
+      position: relative;
+      background-color: rgba(11, 17, 32, 0.45);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--accent-orange);
+      border-radius: 0.6rem;
+      padding: 0.65rem 0.95rem;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .modal-sub-list li:hover {
+      transform: translateX(3px);
+      border-color: rgba(249, 115, 22, 0.45);
+    }
+
+    .modal-sub-list li strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    [data-theme="light"] .modal-sub-list li {
+      background-color: #f8fafc;
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .nav-links {
+        position: fixed;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-secondary);
+        flex-direction: column;
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border-color);
+        display: none;
+        gap: 1rem;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2.5rem;
+      }
+
+      .hero-tagline {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-cta {
+        justify-content: center;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .projects-grid,
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .modal-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+      margin: 1.25rem 0;
+    }
+
+    .modal-gallery img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      height: auto;
+      object-fit: cover;
+      object-position: top left;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .modal-achievements-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .modal-achievements-list li {
+      position: relative;
+      padding-left: 1.45rem;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .modal-achievements-list li::before {
+      content: '\f091';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+      top: 2px;
+      font-size: 0.85rem;
+      color: var(--accent-orange);
+    }
+
+    .modal-metrics-banner {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.25), rgba(249, 115, 22, 0.14));
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      border-radius: 0.95rem;
+      padding: 1.35rem 1.65rem;
+      margin: 0 0 1.35rem;
+    }
+
+    .modal-metrics-banner h4 {
+      color: var(--accent-orange);
+      font-size: 1.02rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .modal-execution-box {
+      margin-top: 1.65rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .modal-execution-box > h4 {
+      color: var(--accent-orange);
+      font-size: 1.2rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .exec-sub-block {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 0.95rem;
+      padding: 1.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .exec-sub-block h5 {
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .exec-sub-block h5 i {
+      color: var(--accent-orange);
+    }
+
+    .exec-sub-block p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    .exec-testing-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 0.45rem;
+    }
+
+    .ads-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.1rem;
+      margin-top: 0.85rem;
+    }
+
+    .ads-grid-4 img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      height: auto;
+      object-fit: cover;
+      object-position: top left;
+      border-radius: 0.7rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .proof-figure {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 0.65rem;
+      overflow: hidden;
+      margin: 0;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .proof-figure:hover {
+      border-color: var(--accent-orange);
+    }
+
+    .proof-figure img {
+      border: none !important;
+      border-radius: 0 !important;
+    }
+
+    .proof-group-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      margin: 1.15rem 0;
+    }
+
+    .proof-group-box .modal-gallery,
+    .proof-group-box .ads-grid-4 {
+      margin: 0;
+      padding: 0.75rem;
+    }
+
+    .proof-group-caption {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding: 0.6rem 0.85rem;
+      text-align: center;
+      background-color: rgba(15, 23, 42, 0.55);
+      border-top: 1px solid var(--border-color);
+    }
+
+    [data-theme="light"] .proof-group-caption {
+      background-color: #f1f5f9;
+    }
+
+    .proof-caption {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 0.45rem 0.65rem;
+      text-align: center;
+      background-color: rgba(15, 23, 42, 0.45);
+      border-top: 1px solid var(--border-color);
+      line-height: 1.35;
+    }
+
+    [data-theme="light"] .proof-caption {
+      background-color: #f1f5f9;
+    }
+
+    .lp-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+      margin-top: 1rem;
+      align-items: start;
+    }
+
+    .lp-grid-3 img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 0.7rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .lp-grid-3 video {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 460px;
+      object-fit: contain;
+      background-color: #050811;
+      display: block;
+    }
+
+    /* Hiệu ứng con trỏ & hover cho tất cả ảnh có thể phóng to */
+    .zoomable-img,
+    .project-thumb img,
+    .modal-proof-img,
+    .modal-gallery img,
+    .ads-grid-4 img,
+    .lp-grid-3 img {
+      cursor: zoom-in;
+      transition: transform 0.3s ease, filter 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .modal-proof-img:hover,
+    .modal-gallery img:hover,
+    .ads-grid-4 img:hover,
+    .lp-grid-3 img:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.25);
+    }
+
+    /* Lightbox phóng to ảnh toàn màn hình */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(5, 8, 17, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 3000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      cursor: zoom-out;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+      animation: fadeInUp 0.22s ease;
+    }
+
+    .lightbox-img {
+      max-width: 94vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      cursor: default;
+    }
+
+    .lightbox-caption {
+      margin-top: 0.85rem;
+      color: #f8fafc;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-align: center;
+      background: rgba(22, 31, 51, 0.85);
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.5rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: rgba(22, 31, 51, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      z-index: 3001;
+    }
+
+    .lightbox-close:hover {
+      background-color: var(--accent-orange);
+      border-color: var(--accent-orange);
+      transform: scale(1.08);
+    }
+
+    .lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: rgba(22, 31, 51, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      z-index: 3001;
+    }
+
+    .lightbox-nav.visible {
+      display: flex;
+    }
+
+    .lightbox-nav:hover {
+      background-color: var(--accent-orange);
+      border-color: var(--accent-orange);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .lightbox-prev {
+      left: 1.25rem;
+    }
+
+    .lightbox-next {
+      right: 1.25rem;
+    }
+
+    @media (max-width: 640px) {
+      .lightbox-nav {
+        width: 38px;
+        height: 38px;
+        font-size: 0.95rem;
+      }
+      .lightbox-prev { left: 0.65rem; }
+      .lightbox-next { right: 0.65rem; }
+    }
+
+    .creative-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+      margin-top: 1rem;
+      align-items: start;
+    }
+
+    .creative-thumb-link {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-main);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .creative-thumb-link:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-orange);
+    }
+
+    .creative-thumb-link img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border: none !important;
+      border-radius: 0 !important;
+      display: block;
+    }
+
+    .creative-thumb-badge {
+      position: static;
+      background-color: rgba(15, 23, 42, 0.75);
+      border-top: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.6rem 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    [data-theme="light"] .creative-thumb-badge {
+      background-color: #f1f5f9;
+    }
+
+    .creative-thumb-link:hover .creative-thumb-badge {
+      background-color: var(--accent-orange);
+      color: #ffffff;
+    }
+
+    .opt-flow-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+
+    .opt-step-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 0.65rem;
+      padding: 0.75rem 0.6rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .opt-step-card:hover {
+      border-color: var(--accent-orange);
+      transform: translateY(-2px);
+    }
+
+    .opt-step-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--accent-orange);
+      letter-spacing: 0.5px;
+    }
+
+    .opt-step-text {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    @media (max-width: 768px) {
+      .opt-flow-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .creative-grid-3,
+      .lp-grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-overview-grid,
+      .modal-achievements-list {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-topbar {
+        padding: 0.75rem 1rem;
+      }
+
+      .modal-inner-container {
+        padding: 1.25rem 1rem 3.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 4rem 0;
+      }
+
+      .edu-grid,
+      .contact-list {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .avatar-ring {
+        width: 250px;
+        height: 250px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .logo {
+        font-size: 1.15rem;
+      }
+
+      .control-btn span.btn-text {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       HEADER & THANH ĐIỀU HƯỚNG (STICKY NAVIGATION)
+       ========================================================================== -->
+  <header id="header">
+    <div class="container nav-wrapper">
+      <!-- Logo bên trái -->
+      <a href="#home" class="logo">PHƯƠNG DUY<span>.</span></a>
+
+      <!-- Menu chính ở giữa (Đúng thứ tự yêu cầu) -->
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active" data-i18n="nav_home">Trang chủ</a></li>
+          <li><a href="#about" data-i18n="nav_about">Giới thiệu</a></li>
+          <li><a href="#experience" data-i18n="nav_exp">Kinh nghiệm</a></li>
+          <li><a href="#education" data-i18n="nav_edu">Học vấn & Giải thưởng</a></li>
+          <li><a href="#projects" data-i18n="nav_projects">Dự án & Minh chứng</a></li>
+          <li><a href="#skills" data-i18n="nav_skills">Kỹ năng</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Liên hệ</a></li>
+        </ul>
+      </nav>
+
+      <!-- Cụm nút chuyển ngôn ngữ VIE/ENG + Sáng/Tối bên phải -->
+      <div class="header-controls">
+        <button id="langToggle" class="control-btn" aria-label="Switch Language" title="Chuyển đổi ngôn ngữ VIE / ENG">
+          <!-- Icon quốc kỳ Việt Nam mặc định (JS sẽ tự đổi sang cờ Anh khi bấm) -->
+          <span id="flagContainer" class="flag-icon">
+            <svg viewBox="0 0 30 20" width="18" height="13"><rect width="30" height="20" fill="#da251d"/><polygon points="15,4 11.47,14.85 20.71,8.15 9.29,8.15 18.53,14.85" fill="#ffff00"/></svg>
+          </span>
+          <span id="langLabel">VIE</span>
+        </button>
+
+        <button id="themeToggle" class="control-btn" aria-label="Toggle Dark/Light Mode" title="Chế độ Sáng / Tối">
+          <i id="themeIcon" class="fa-solid fa-moon theme-icon"></i>
+          <span id="themeLabel" class="btn-text" data-i18n="theme_dark">Tối</span>
+        </button>
+
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       1. TRANG CHỦ (HERO SECTION)
+       ========================================================================== -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <!-- Cột trái: Ảnh đại diện (Rê chuột vào ảnh để tải trực tiếp avt.png hoặc đặt avt.png cùng thư mục khi upload hosting) -->
+      <div class="hero-image-wrapper">
+        <div class="avatar-ring">
+          <img
+            id="avatarPreview"
+            src="avt.png.jpg"
+            onerror="if(!this.dataset.step){this.dataset.step='1';this.src='avt.png';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='avt.jpg';}else{this.onerror=null;this.src='https://placehold.co/400x400/1e3a8a/ffffff?text=PHUONG+DUY';}"
+            style="object-position: center 15%; background-color: #ffffff;"
+            alt="Nguyễn Lê Phương Duy - Digital Marketing Specialist"
+          />
+          <label for="avatarInput" class="avatar-upload-btn" title="Chọn ảnh chân dung từ máy tính">
+            <i class="fa-solid fa-camera" style="font-size: 1.5rem; color: var(--accent-orange);"></i>
+            <span>Tải ảnh avt.png</span>
+          </label>
+          <input type="file" id="avatarInput" accept="image/*" style="display: none;" />
+        </div>
+        <div class="exp-floating-badge">
+          <i class="fa-solid fa-rocket"></i>
+          <span data-i18n="hero_exp_badge">1.5+ Năm Thực Chiến</span>
+        </div>
+      </div>
+
+      <!-- Cột phải: Thông tin ứng tuyển & CTA -->
+      <div class="hero-content">
+        <div class="role-badge">
+          <i class="fa-solid fa-bullhorn"></i>
+          <span>DIGITAL MARKETING SPECIALIST</span>
+        </div>
+
+        <h1 class="hero-title">
+          NGUYỄN LÊ <br /><span>PHƯƠNG DUY</span>
+        </h1>
+
+        <p class="hero-tagline" data-i18n="hero_tagline">
+          Tối ưu hiệu suất quảng cáo đa kênh &amp; Ứng dụng AI/Automation thúc đẩy tăng trưởng doanh thu thực tế cho doanh nghiệp.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#experience" class="btn btn-primary">
+            <i class="fa-solid fa-briefcase"></i>
+            <span data-i18n="hero_cta_projects">Xem Kinh Nghiệm &amp; Dự Án</span>
+          </a>
+          <!-- Bạn có thể đổi href="#contact" thành link file CV PDF trên Google Drive nếu muốn tải trực tiếp -->
+          <a href="#contact" class="btn btn-outline">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span data-i18n="hero_cta_contact">Tải CV / Liên hệ ứng tuyển</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       2. GIỚI THIỆU (ABOUT ME)
+       ========================================================================== -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle" data-i18n="about_sub">TỔNG QUAN HỒ SƠ</span>
+        <h2 class="section-title" data-i18n="about_title">Về tôi</h2>
+      </div>
+
+      <p class="about-text" data-i18n="about_desc">
+        Tốt nghiệp chuyên ngành Quản trị Marketing tại Đại học Tài chính - Marketing (UFM) với GPA 3.59/4.0, tôi có hơn 1.5 năm kinh nghiệm thực chiến triển khai Performance Marketing, Content Marketing và vận hành Digital Marketing đa kênh. Thế mạnh của tôi là tư duy phân tích dữ liệu, tối ưu tỷ lệ chuyển đổi (CRO) và tiên phong ứng dụng AI, Marketing Automation vào quy trình vận hành nhằm tiết kiệm chi phí nhân sự và bứt phá doanh thu bền vững cho doanh nghiệp.
+      </p>
+
+      <!-- 4 Thẻ chỉ số nổi bật từ CV (Hiệu ứng đếm số khi cuộn tới) -->
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-wallet"></i></div>
+          <div class="stat-number" data-target="100" data-prefix="80 - " data-suffix=" Tr/tháng">80 - 100 Tr/tháng</div>
+          <div class="stat-label" data-i18n="stat_1">Ngân sách Ads quản lý</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+          <div class="stat-number" data-target="2.1" data-decimals="1" data-suffix="x">2.1x</div>
+          <div class="stat-label" data-i18n="stat_2">ROAS trung bình chiến dịch</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-bullseye"></i></div>
+          <div class="stat-number" data-target="22.9" data-decimals="1" data-suffix="%">22.9%</div>
+          <div class="stat-label" data-i18n="stat_3">Tỷ lệ chuyển đổi Landing Page</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-comments-dollar"></i></div>
+          <div class="stat-number" data-target="12" data-suffix=".000đ/tin">12.000đ/tin</div>
+          <div class="stat-label" data-i18n="stat_4">Tối ưu Cost Per Message</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       3. KINH NGHIỆM LÀM VIỆC (WORK EXPERIENCE)
+       ========================================================================== -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle" data-i18n="exp_sub">HÀNH TRÌNH THỰC CHIẾN</span>
+        <h2 class="section-title" data-i18n="exp_title">Kinh nghiệm làm việc</h2>
+      </div>
+
+      <div class="timeline">
+        <!-- Cột mốc 1: COVIKO CO. LTD -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card" onclick="openExpModal(0)">
+            <div class="timeline-header">
+              <div>
+                <h3 class="company-name">COVIKO CO. LTD</h3>
+                <div class="job-role">Digital Marketing Specialist</div>
+              </div>
+              <span class="job-period"><i class="fa-regular fa-calendar"></i> 02/2026 – 12/2026</span>
+            </div>
+            <p class="job-context" data-i18n="exp_1_ctx">Phụ trách vận hành Digital Marketing cho 2 thương hiệu mỹ phẩm MiinSkin &amp; Pekah</p>
+            <ul class="job-list">
+              <li data-i18n="exp_1_b1">
+                <span class="highlight-metric">Facebook Ads Doanh số &amp; Tin nhắn:</span> Quản lý ngân sách <span class="highlight-metric">80–100 triệu đồng/tháng</span>, duy trì hiệu suất ổn định với <span class="highlight-metric">CIR ~48%, ROAS 2.1x</span>; tối ưu chi phí tin nhắn trung bình còn <span class="highlight-metric">12.000đ/mess</span>.
+              </li>
+              <li data-i18n="exp_1_b2">
+                <span class="highlight-metric">Vận hành Webshop &amp; Landing Page:</span> Tăng trưởng doanh thu Webshop <span class="highlight-metric">+15%</span>, kiểm soát CIR ở mức <span class="highlight-metric">13%</span>; trực tiếp xây dựng và tối ưu 5+ Landing Page nâng tỷ lệ chuyển đổi đạt <span class="highlight-metric">22.9%</span>.
+              </li>
+              <li data-i18n="exp_1_b3">
+                <span class="highlight-metric">Marketing Automation &amp; AI:</span> Xây dựng quy trình báo cáo chỉ số Ads Manager thời gian thực qua API, đăng bài tự động bằng AI Agent, Seeding tự động bằng Mini App và gửi báo cáo tuần/quý tự động giúp tối ưu năng suất Team Ads.
+              </li>
+            </ul>
+            <div class="exp-detail-trigger">
+              <span data-i18n="exp_click_hint"><i class="fa-regular fa-images"></i> Click để xem chi tiết mô tả, thành tựu &amp; hình ảnh</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột mốc 2: NGÔI NHÀ ANNA CO. LTD - JOTUN STUDIO -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card" onclick="openExpModal(1)">
+            <div class="timeline-header">
+              <div>
+                <h3 class="company-name">NGÔI NHÀ ANNA CO. LTD – JOTUN STUDIO</h3>
+                <div class="job-role">Content Marketing Intern</div>
+              </div>
+              <span class="job-period"><i class="fa-regular fa-calendar"></i> 10/2025 – 12/2025</span>
+            </div>
+            <p class="job-context" data-i18n="exp_2_ctx">Đại lý cấp 1 thương hiệu sơn Dulux – Jotun (Ngành vật liệu xây dựng)</p>
+            <ul class="job-list">
+              <li data-i18n="exp_2_b1">
+                <span class="highlight-metric">Chiến lược Content &amp; Video ngắn:</span> Xây dựng kế hoạch Content Pillar/Angle hàng tháng; trực tiếp sản xuất <span class="highlight-metric">40+ video</span> trên Facebook, TikTok, YouTube đạt hơn <span class="highlight-metric">3.000+ lượt xem organic</span>.
+              </li>
+              <li data-i18n="exp_2_b2">
+                <span class="highlight-metric">Tăng trưởng Local SEO:</span> Thúc đẩy tăng <span class="highlight-metric">+375% lượng đánh giá trên Google Maps</span> thông qua các chiến dịch tương tác và ưu đãi khách hàng tại điểm bán.
+              </li>
+              <li data-i18n="exp_2_b3">
+                <span class="highlight-metric">Tổ chức sự kiện B2B:</span> Lên kịch bản, điều phối hậu cần và tổ chức thành công <span class="highlight-metric">2 buổi Mini Talkshow</span> quy mô 30–50 khách mời (thầu, thợ xây dựng).
+              </li>
+            </ul>
+            <div class="exp-detail-trigger">
+              <span data-i18n="exp_click_hint"><i class="fa-regular fa-images"></i> Click để xem chi tiết mô tả, thành tựu &amp; hình ảnh</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột mốc 3: GARDEN TERRA -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card" onclick="openExpModal(2)">
+            <div class="timeline-header">
+              <div>
+                <h3 class="company-name">GARDEN TERRA</h3>
+                <div class="job-role">Marketing Collaborator</div>
+              </div>
+              <span class="job-period"><i class="fa-regular fa-calendar"></i> 04/2025 – 07/2025</span>
+            </div>
+            <p class="job-context" data-i18n="exp_3_ctx">Startup mô hình bể cây thủy sinh &amp; không gian xanh</p>
+            <ul class="job-list">
+              <li data-i18n="exp_3_b1">
+                <span class="highlight-metric">Xây dựng nhận diện thương hiệu:</span> Tham gia thiết kế bộ nhận diện (CIP Logo) và định hình tuyến nội dung truyền thông đa kênh từ giai đoạn khởi đầu.
+              </li>
+              <li data-i18n="exp_3_b2">
+                <span class="highlight-metric">Phát triển cộng đồng Organic:</span> Tăng trưởng Fanpage từ 50 lên <span class="highlight-metric">400+ followers (+700%)</span> trong 3 tháng; xây dựng kênh TikTok đạt <span class="highlight-metric">1.200+ followers</span>.
+              </li>
+              <li data-i18n="exp_3_b3">
+                <span class="highlight-metric">Tổ chức Workshop trải nghiệm:</span> Lập kế hoạch và vận hành thành công <span class="highlight-metric">2 Workshop</span> (20–30 người tham dự/buổi) với ngân sách tối ưu ~5 triệu đồng/sự kiện.
+              </li>
+            </ul>
+            <div class="exp-detail-trigger">
+              <span data-i18n="exp_click_hint"><i class="fa-regular fa-images"></i> Click để xem chi tiết mô tả, thành tựu &amp; hình ảnh</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4. HỌC VẤN, GIẢI THƯỞNG & CHỨNG CHỈ (EDUCATION, AWARDS & CERTIFICATIONS)
+       ========================================================================== -->
+  <section id="education">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle" data-i18n="edu_sub">NỀN TẢNG KIẾN THỨC</span>
+        <h2 class="section-title" data-i18n="edu_title">Học vấn &amp; Giải thưởng</h2>
+      </div>
+
+      <div class="edu-grid">
+        <!-- Cột trái: Học vấn & Giải thưởng -->
+        <div>
+          <h3 class="edu-column-title">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span data-i18n="edu_col_1">Học vấn &amp; Giải thưởng</span>
+          </h3>
+
+          <div class="edu-card">
+            <div class="edu-meta">2022 – 2026</div>
+            <h4 data-i18n="edu_uni_name">Đại học Tài chính – Marketing (UFM)</h4>
+            <p class="edu-desc" data-i18n="edu_uni_desc">
+              Cử nhân chuyên ngành Quản trị Marketing — <strong>GPA: 3.59 / 4.0 (Loại Giỏi)</strong>
+            </p>
+            <div class="cert-proof-group">
+              <button type="button" class="cert-proof-btn" onclick="openImageLightbox('bangtotnghiep.png', 'Bằng Tốt Nghiệp Cử Nhân — Đại học Tài chính - Marketing (UFM)')">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span data-i18n="btn_proof_degree">Xem bằng tốt nghiệp</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="edu-card">
+            <div class="edu-meta">2026</div>
+            <h4 data-i18n="edu_course_name">Khóa học Thực chiến Meta Fishing – KStudy Khóa 4</h4>
+            <p class="edu-desc" data-i18n="edu_course_desc">
+              Chuyên sâu kỹ thuật tối ưu quảng cáo Facebook Ads, phân tích phễu chuyển đổi và tối ưu ngân sách.
+            </p>
+          </div>
+
+          <div class="edu-card">
+            <div class="edu-meta" data-i18n="edu_awards_tag">Danh hiệu &amp; Giải thưởng tiêu biểu</div>
+            <ul class="award-list">
+              <li>
+                <i class="fa-solid fa-trophy"></i>
+                <span data-i18n="award_1"><strong>Sinh viên 5 tốt</strong> cấp Trường Đại học Tài chính – Marketing (2025)</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-star"></i>
+                <span data-i18n="award_1_5">Danh hiệu <strong>Sinh viên Giỏi Toàn Khóa</strong> (2024 – 2025)</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-award"></i>
+                <span data-i18n="award_2">Giải thưởng <strong>Chiến lược gia Marketing Tài Năng</strong> (2024)</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-medal"></i>
+                <span data-i18n="award_3">Cá nhân đóng góp tích cực Đoàn – Hội Khoa Marketing UFM (2023)</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Cột phải: Chứng chỉ chuyên môn & Ngoại ngữ -->
+        <div>
+          <h3 class="edu-column-title">
+            <i class="fa-solid fa-certificate"></i>
+            <span data-i18n="edu_col_2">Chứng chỉ Chuyên môn &amp; Ngoại ngữ</span>
+          </h3>
+
+          <div class="cert-item">
+            <div class="cert-icon"><i class="fa-solid fa-language"></i></div>
+            <div class="cert-info">
+              <h4>Chứng chỉ TOEIC: 735</h4>
+              <p data-i18n="cert_1">Kỹ năng Listening &amp; Reading — Đọc hiểu tài liệu chuyên ngành &amp; làm việc quốc tế.</p>
+              <div class="cert-proof-group">
+                <button type="button" class="cert-proof-btn" onclick="openImageLightbox('TOEIC.jpg', 'Chứng chỉ Tiếng Anh Quốc tế TOEIC: 735')">
+                  <i class="fa-solid fa-language"></i>
+                  <span data-i18n="btn_proof_toeic">Xem chứng chỉ TOEIC</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-item">
+            <div class="cert-icon"><i class="fa-solid fa-comments"></i></div>
+            <div class="cert-info">
+              <h4>Chứng chỉ APTIS ESOL: B2</h4>
+              <p data-i18n="cert_2">Thành thạo 4 kỹ năng: Nghe, Nói, Đọc, Viết theo khung tham chiếu Châu Âu.</p>
+              <div class="cert-proof-group">
+                <button type="button" class="cert-proof-btn" onclick="openImageLightbox('APTIS.png', 'Chứng chỉ Tiếng Anh Quốc tế APTIS ESOL: B2')">
+                  <i class="fa-solid fa-comments"></i>
+                  <span data-i18n="btn_proof_aptis">Xem chứng chỉ APTIS</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-item">
+            <div class="cert-icon"><i class="fa-solid fa-file-excel"></i></div>
+            <div class="cert-info">
+              <h4>Microsoft Office Specialist (MOS)</h4>
+              <p data-i18n="cert_4">Chứng chỉ quốc tế Word &amp; Excel — Xử lý dữ liệu và lập báo cáo chuyên nghiệp.</p>
+              <div class="cert-proof-group">
+                <button type="button" class="cert-proof-btn" onclick="openImageLightbox('Mos Excel.jpg', 'Chứng chỉ Quốc tế MOS Excel')">
+                  <i class="fa-solid fa-file-excel"></i>
+                  <span data-i18n="btn_proof_excel">Chứng chỉ Excel</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </button>
+                <button type="button" class="cert-proof-btn" onclick="openImageLightbox('Mos Word.jpg', 'Chứng chỉ Quốc tế MOS Word')">
+                  <i class="fa-solid fa-file-word"></i>
+                  <span data-i18n="btn_proof_word">Chứng chỉ Word</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       5. DỰ ÁN & MINH CHỨNG (PROJECTS & PROOF)
+       ========================================================================== -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle" data-i18n="proj_sub">CASE STUDY &amp; KẾT QUẢ THỰC TẾ</span>
+        <h2 class="section-title" data-i18n="proj_title">Dự án &amp; Minh chứng</h2>
+      </div>
+
+      <!-- Bộ lọc danh mục dự án -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Tất cả (6)</button>
+        <button class="filter-btn" data-filter="performance" data-i18n="filter_perf">Performance &amp; Web</button>
+        <button class="filter-btn" data-filter="automation" data-i18n="filter_auto">AI &amp; Automation</button>
+        <button class="filter-btn" data-filter="content" data-i18n="filter_content">Content &amp; Branding</button>
+      </div>
+
+      <!-- Grid 6 Dự án tiêu biểu -->
+      <div class="projects-grid">
+        <!-- Dự án 1 -->
+        <article class="project-card" data-category="performance">
+          <div class="project-thumb">
+            <img src="https://placehold.co/600x400/1e3a8a/ffffff?text=Facebook+Ads+ROAS+2.1x" alt="Facebook Ads MiinSkin & Pekah" />
+            <div class="project-overlay">
+              <span class="project-category-badge">Performance Ads</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title" data-i18n="p1_title">Tối ưu Hiệu suất Facebook Ads — MiinSkin &amp; Pekah</h3>
+            <p class="project-summary" data-i18n="p1_desc">
+              Quản lý ngân sách 80–100 triệu/tháng cho chiến dịch Sales &amp; Messages, duy trì ROAS 2.1x (CIR ~48%) và tối ưu chi phí tin nhắn còn 12.000đ/mess.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Meta Ads Manager</span>
+              <span class="tag">ROAS 2.1x</span>
+              <span class="tag">12k/Mess</span>
+            </div>
+            <button class="btn-proof" onclick="openProjectModal(0)">
+              <i class="fa-solid fa-eye"></i>
+              <span data-i18n="btn_view_proof">Xem minh chứng / Chi tiết</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Dự án 2 -->
+        <article class="project-card" data-category="automation">
+          <div class="project-thumb">
+            <img src="https://placehold.co/600x400/0f172a/f97316?text=Marketing+Automation+API" alt="Marketing Automation System" />
+            <div class="project-overlay">
+              <span class="project-category-badge">AI &amp; Automation</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title" data-i18n="p2_title">Hệ thống Marketing Automation &amp; Báo cáo API Real-time</h3>
+            <p class="project-summary" data-i18n="p2_desc">
+              Tự động hóa đổ dữ liệu Ads Manager theo thời gian thực qua API, triển khai AI Agent đăng bài, Mini App Seeding và tự động gửi báo cáo tuần/quý.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Meta Graph API</span>
+              <span class="tag">AI Agent</span>
+              <span class="tag">Mini App Seeding</span>
+            </div>
+            <button class="btn-proof" onclick="openProjectModal(1)">
+              <i class="fa-solid fa-eye"></i>
+              <span data-i18n="btn_view_proof">Xem minh chứng / Chi tiết</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Dự án 3 -->
+        <article class="project-card" data-category="performance">
+          <div class="project-thumb">
+            <img src="https://placehold.co/600x400/1e3a8a/38bdf8?text=Landing+Page+CR+22.9%25" alt="Webshop & Landing Page CRO" />
+            <div class="project-overlay">
+              <span class="project-category-badge">Web &amp; CRO</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title" data-i18n="p3_title">Tối ưu Chuyển đổi Webshop &amp; 5+ Landing Page</h3>
+            <p class="project-summary" data-i18n="p3_desc">
+              Thiết kế &amp; tối ưu trải nghiệm 5+ Landing Page bán hàng đạt tỷ lệ chuyển đổi (CR) 22.9%; vận hành 2 Webshop tăng trưởng doanh thu +15% với CIR chỉ 13%.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Landing Page CRO</span>
+              <span class="tag">CR 22.9%</span>
+              <span class="tag">CIR 13%</span>
+            </div>
+            <button class="btn-proof" onclick="openProjectModal(2)">
+              <i class="fa-solid fa-eye"></i>
+              <span data-i18n="btn_view_proof">Xem minh chứng / Chi tiết</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Dự án 4 -->
+        <article class="project-card" data-category="content">
+          <div class="project-thumb">
+            <img src="https://placehold.co/600x400/312e81/f97316?text=40%2B+Videos+%26+%2B375%25+Maps" alt="Jotun Studio Content & Local SEO" />
+            <div class="project-overlay">
+              <span class="project-category-badge">Content &amp; Local SEO</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title" data-i18n="p4_title">Chiến dịch Video Đa Kênh &amp; Google Maps — Jotun Studio</h3>
+            <p class="project-summary" data-i18n="p4_desc">
+              Sản xuất 40+ video ngắn trên TikTok, Reels, Shorts đạt 3.000+ organic views; tăng +375% đánh giá Google Maps và tổ chức 2 Mini Talkshow 30–50 khách.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Short-form Video</span>
+              <span class="tag">Google Maps SEO</span>
+              <span class="tag">Mini Talkshow</span>
+            </div>
+            <button class="btn-proof" onclick="openProjectModal(3)">
+              <i class="fa-solid fa-eye"></i>
+              <span data-i18n="btn_view_proof">Xem minh chứng / Chi tiết</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Dự án 5 -->
+        <article class="project-card" data-category="content">
+          <div class="project-thumb">
+            <img src="https://placehold.co/600x400/064e3b/ffffff?text=Garden+Terra+%2B700%25+Organic" alt="Garden Terra Branding & Workshop" />
+            <div class="project-overlay">
+              <span class="project-category-badge">Branding &amp; Event</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title" data-i18n="p5_title">Xây dựng Thương hiệu &amp; Tổ chức Workshop — Garden Terra</h3>
+            <p class="project-summary" data-i18n="p5_desc">
+              Xây dựng CIP Logo, tăng trưởng Fanpage Organic +700% (50 lên 400+ followers), phát triển TikTok 1.200+ followers và tổ chức 2 Workshop ngân sách 5 triệu.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Brand Identity</span>
+              <span class="tag">TikTok 1.2K+</span>
+              <span class="tag">Workshop Event</span>
+            </div>
+            <button class="btn-proof" onclick="openProjectModal(4)">
+              <i class="fa-solid fa-eye"></i>
+              <span data-i18n="btn_view_proof">Xem minh chứng / Chi tiết</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Dự án 6 -->
+        <article class="project-card" data-category="automation">
+          <div class="project-thumb">
+            <img src="https://placehold.co/600x400/0f172a/38bdf8?text=Meta+for+Developers+%26+Graph+API" alt="Ứng dụng Meta for Developers & Graph API" />
+            <div class="project-overlay">
+              <span class="project-category-badge">Meta App &amp; API</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title" data-i18n="p6_title">Phát triển Ứng dụng Meta for Developers &amp; Graph API</h3>
+            <p class="project-summary" data-i18n="p6_desc">
+              Trực tiếp khởi tạo và quản trị ứng dụng doanh nghiệp trên Meta for Developers (Chế độ Hoạt động), liên kết thành công 32 quyền Graph API truy xuất dữ liệu Real-time chính xác 100%.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Meta for Developers</span>
+              <span class="tag">Graph API Explorer</span>
+              <span class="tag">32 Permissions</span>
+            </div>
+            <button class="btn-proof" onclick="openProjectModal(5)">
+              <i class="fa-solid fa-eye"></i>
+              <span data-i18n="btn_view_proof">Xem minh chứng / Chi tiết</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       6. KỸ NĂNG CHUYÊN MÔN (SKILLS)
+       ========================================================================== -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle" data-i18n="skills_sub">NĂNG LỰC CỐT LÕI</span>
+        <h2 class="section-title" data-i18n="skills_title">Kỹ năng chuyên môn</h2>
+      </div>
+
+      <div class="skills-grid">
+        <!-- Skill 1 -->
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fa-solid fa-bullseye"></i></div>
+          <h3 data-i18n="sk_1_title">Performance Marketing</h3>
+          <p data-i18n="sk_1_desc">Triển khai &amp; tối ưu chiến dịch Facebook Ads (Sales, Messages), kiểm soát chặt chẽ CPM, CPC, CTR, CPA, ROAS và CIR.</p>
+          <div class="skill-tools">
+            <span class="tool-badge">Meta Business Suite</span>
+            <span class="tool-badge">Facebook Ads</span>
+            <span class="tool-badge">A/B Testing</span>
+          </div>
+        </div>
+
+        <!-- Skill 2 -->
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fa-solid fa-pen-nib"></i></div>
+          <h3 data-i18n="sk_2_title">Content &amp; Social Media</h3>
+          <p data-i18n="sk_2_desc">Xây dựng Content Pillar/Angle đa kênh, viết bài quảng cáo chuyển đổi cao, sản xuất video ngắn và vận hành Seeding.</p>
+          <div class="skill-tools">
+            <span class="tool-badge">Content Pillar</span>
+            <span class="tool-badge">TikTok / Reels</span>
+            <span class="tool-badge">Social Seeding</span>
+          </div>
+        </div>
+
+        <!-- Skill 3 -->
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fa-solid fa-robot"></i></div>
+          <h3 data-i18n="sk_3_title">AI &amp; Marketing Automation</h3>
+          <p data-i18n="sk_3_desc">Ứng dụng AI tối ưu quy trình sáng tạo, kết nối API báo cáo Ads tự động, triển khai AI Agent đăng bài &amp; Mini App.</p>
+          <div class="skill-tools">
+            <span class="tool-badge">ChatGPT &amp; Gemini</span>
+            <span class="tool-badge">Ads API</span>
+            <span class="tool-badge">AI Agent</span>
+          </div>
+        </div>
+
+        <!-- Skill 4 -->
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fa-solid fa-laptop-code"></i></div>
+          <h3 data-i18n="sk_4_title">Web &amp; Conversion Optimization</h3>
+          <p data-i18n="sk_4_desc">Vận hành Webshop thương mại điện tử, thiết kế &amp; tối ưu UX/UI Landing Page (CR 22.9%) và tối ưu SEO cơ bản.</p>
+          <div class="skill-tools">
+            <span class="tool-badge">Landing Page</span>
+            <span class="tool-badge">CRO</span>
+            <span class="tool-badge">Basic SEO</span>
+          </div>
+        </div>
+
+        <!-- Skill 5 -->
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fa-solid fa-chart-pie"></i></div>
+          <h3 data-i18n="sk_5_title">Phân tích dữ liệu &amp; Báo cáo</h3>
+          <p data-i18n="sk_5_desc">Theo dõi KPI doanh thu – chi phí, phân tích hành vi khách hàng và trực quan hóa dữ liệu báo cáo tự động.</p>
+          <div class="skill-tools">
+            <span class="tool-badge">Google Sheets</span>
+            <span class="tool-badge">Power BI</span>
+            <span class="tool-badge">Excel (MOS)</span>
+          </div>
+        </div>
+
+        <!-- Skill 6 -->
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <h3 data-i18n="sk_6_title">Thiết kế &amp; Tổ chức sự kiện</h3>
+          <p data-i18n="sk_6_desc">Thiết kế ấn phẩm truyền thông, dựng video ngắn thu hút; lập kế hoạch và điều phối sự kiện Workshop/Talkshow.</p>
+          <div class="skill-tools">
+            <span class="tool-badge">Canva</span>
+            <span class="tool-badge">CapCut</span>
+            <span class="tool-badge">Event Planning</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       7. LIÊN HỆ ỨNG TUYỂN (CONTACT)
+       ========================================================================== -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle" data-i18n="contact_sub">SẴN SÀNG ĐỒNG HÀNH</span>
+        <h2 class="section-title" data-i18n="contact_title">Liên hệ ứng tuyển</h2>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Thông tin liên hệ trực tiếp cho Nhà tuyển dụng -->
+        <div class="contact-info-box">
+          <h3 data-i18n="contact_heading">Kết nối với Phương Duy</h3>
+          <p data-i18n="contact_intro">
+            Tôi luôn sẵn sàng trao đổi về cơ hội hợp tác ở vị trí <strong>Digital Marketing Specialist / Performance Marketing</strong>. Anh/Chị Nhà tuyển dụng có thể liên hệ trực tiếp qua các kênh dưới đây.
+          </p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <div class="contact-item-left">
+                <div class="contact-item-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div>
+                  <div class="contact-item-label">Email</div>
+                  <div class="contact-item-value" id="emailText">nlpduy2208@gmail.com</div>
+                </div>
+              </div>
+              <button class="copy-btn" onclick="copyText('nlpduy2208@gmail.com', this)" title="Sao chép Email">
+                <i class="fa-regular fa-copy"></i> Copy
+              </button>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-left">
+                <div class="contact-item-icon"><i class="fa-solid fa-phone"></i></div>
+                <div>
+                  <div class="contact-item-label" data-i18n="contact_phone_label">Điện thoại / Zalo</div>
+                  <div class="contact-item-value" id="phoneText">0366009501</div>
+                </div>
+              </div>
+              <button class="copy-btn" onclick="copyText('0366009501', this)" title="Sao chép SĐT">
+                <i class="fa-regular fa-copy"></i> Copy
+              </button>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-left">
+                <div class="contact-item-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div>
+                  <div class="contact-item-label" data-i18n="contact_addr_label">Địa chỉ</div>
+                  <div class="contact-item-value" data-i18n="contact_addr_val">Gò Vấp, TP. Hồ Chí Minh</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-left">
+                <div class="contact-item-icon"><i class="fa-brands fa-facebook-f"></i></div>
+                <div>
+                  <div class="contact-item-label">Facebook Cá nhân</div>
+                  <a href="https://www.facebook.com/phuong.duyy22" target="_blank" rel="noopener" class="contact-item-value" style="color: var(--accent-orange);">
+                    facebook.com/phuong.duyy22 <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.75rem;"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-item" style="grid-column: 1 / -1;">
+              <div class="contact-item-left">
+                <div class="contact-item-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+                <div>
+                  <div class="contact-item-label">LinkedIn Profile</div>
+                  <a href="https://linkedin.com" target="_blank" rel="noopener" class="contact-item-value" style="color: var(--primary-blue);">
+                    Nguyễn Lê Phương Duy <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.75rem;"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        &copy; <span id="currentYear">2026</span> <strong>Nguyễn Lê Phương Duy</strong> | Digital Marketing Specialist. All rights reserved.
+      </div>
+
+      <div class="social-links">
+        <a href="https://www.facebook.com/phuong.duyy22" target="_blank" rel="noopener" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <!-- Thay link LinkedIn của bạn vào href bên dưới -->
+        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="mailto:nlpduy2208@gmail.com" aria-label="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       MODAL POPUP HIỂN THỊ MINH CHỨNG DỰ ÁN & KINH NGHIỆM (FULL-SCREEN)
+       ========================================================================== -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="modal-box">
+      <!-- Thanh tiêu đề cố định trên cùng khi cuộn toàn màn hình -->
+      <div class="modal-topbar">
+        <div class="modal-topbar-inner">
+          <div class="modal-topbar-left">
+            <span class="project-category-badge" id="modalCategory">Category</span>
+            <h3 id="modalTitle" style="font-size: clamp(1.15rem, 2.2vw, 1.55rem); margin: 0;">Project Title</h3>
+            <span id="modalSubRole" style="color: var(--accent-orange); font-weight: 600; font-size: 0.92rem; display: none;"></span>
+          </div>
+          <button class="modal-close" id="closeModalBtn" aria-label="Close Modal">
+            <i class="fa-solid fa-xmark"></i>
+            <span data-i18n="btn_close_modal">Đóng</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-inner-container">
+        <!-- Ảnh minh chứng chi tiết (Dashboard / Ads Manager / Report) -->
+        <div id="modalImageWrapper" style="position: relative; margin: 1.25rem 0;">
+          <img
+            id="modalImage"
+            class="modal-proof-img"
+            style="margin: 0;"
+            src=""
+            alt="Minh chứng"
+          />
+        </div>
+
+        <!-- Khối chỉ số thành tựu nổi bật đặt trên đầu -->
+        <div id="modalTopMetrics" class="modal-metrics-banner" style="display: none;">
+          <h4 id="modalTopMetricsLabel"><i class="fa-solid fa-trophy"></i> Thành tựu chính</h4>
+          <ul id="modalTopMetricsList" class="modal-achievements-list"></ul>
+        </div>
+
+        <!-- Bộ ảnh minh chứng cho Kinh nghiệm làm việc -->
+        <div id="modalGalleryWrapper" style="display: none;">
+          <div id="modalGallery" class="modal-gallery"></div>
+          <div id="modalGalleryCaption" class="proof-group-caption" style="display: none;"></div>
+        </div>
+
+        <div class="modal-overview-grid">
+          <div class="modal-section full-span" id="modalSec1Box">
+            <h4 id="modalSec1Label"><i class="fa-solid fa-flag"></i> Bối cảnh &amp; Mục tiêu</h4>
+            <p id="modalChallenge"></p>
+          </div>
+
+          <div class="modal-section">
+            <h4 id="modalSec2Label"><i class="fa-solid fa-gears"></i> Giải pháp triển khai</h4>
+            <p id="modalSolution"></p>
+            <ul id="modalSec2List" class="modal-sub-list" style="display: none;"></ul>
+          </div>
+
+          <div class="modal-section">
+            <h4 id="modalSec3Label"><i class="fa-solid fa-chart-column"></i> Kết quả &amp; Chỉ số đạt được</h4>
+            <p id="modalResult" style="color: var(--text-primary); font-weight: 600;"></p>
+            <ul id="modalAchievementsList" class="modal-achievements-list" style="display: none; grid-template-columns: 1fr;"></ul>
+            <ul id="modalSec3Bullets" class="modal-sub-list" style="display: none;"></ul>
+          </div>
+        </div>
+
+        <!-- Khối Triển khai chi tiết (Ads Manager & Creative A/B Testing) -->
+        <div id="modalExecutionSection" class="modal-execution-box" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       LIGHTBOX PHÓNG TO HÌNH ẢNH KHI CLICK
+       ========================================================================== -->
+  <div class="lightbox-backdrop" id="imageLightbox">
+    <button class="lightbox-close" id="closeLightboxBtn" aria-label="Đóng ảnh phóng to">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrevBtn" aria-label="Ảnh trước">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <button class="lightbox-nav lightbox-next" id="lightboxNextBtn" aria-label="Ảnh tiếp theo">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="Phóng to hình ảnh" />
+    <div id="lightboxCaption" class="lightbox-caption"></div>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT: XỬ LÝ THEME, SONG NGỮ VIE/ENG, MODAL, ĐẾM SỐ & FORM
+       ========================================================================== -->
+  <script>
+    // 1. CẬP NHẬT NĂM HIỆN TẠI Ở FOOTER & TẢI ẢNH ĐẠI DIỆN TRỰC TIẾP
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    const avatarPreview = document.getElementById('avatarPreview');
+    const avatarInput = document.getElementById('avatarInput');
+    const savedAvatar = localStorage.getItem('portfolio_avatar');
+    if (savedAvatar) {
+      avatarPreview.src = savedAvatar;
+    }
+
+    avatarInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        avatarPreview.src = ev.target.result;
+        try {
+          localStorage.setItem('portfolio_avatar', ev.target.result);
+        } catch (err) {}
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // 2. DỮ LIỆU SONG NGỮ (TIẾNG VIỆT - TIẾNG ANH)
+    const translations = {
+      vi: {
+        nav_home: "Trang chủ",
+        nav_about: "Giới thiệu",
+        nav_exp: "Kinh nghiệm",
+        nav_edu: "Học vấn & Giải thưởng",
+        nav_projects: "Dự án & Minh chứng",
+        nav_skills: "Kỹ năng",
+        nav_contact: "Liên hệ",
+        theme_dark: "Tối",
+        theme_light: "Sáng",
+        hero_exp_badge: "1.5+ Năm Thực Chiến",
+        hero_tagline: "Tối ưu hiệu suất quảng cáo đa kênh & Ứng dụng AI/Automation thúc đẩy tăng trưởng doanh thu thực tế cho doanh nghiệp.",
+        hero_cta_projects: "Xem Kinh Nghiệm & Dự Án",
+        hero_cta_contact: "Tải CV / Liên hệ ứng tuyển",
+        about_sub: "TỔNG QUAN HỒ SƠ",
+        about_title: "Về tôi",
+        about_desc: "Tốt nghiệp chuyên ngành Quản trị Marketing tại Đại học Tài chính - Marketing (UFM) với GPA 3.59/4.0, tôi có hơn 1.5 năm kinh nghiệm thực chiến triển khai Performance Marketing, Content Marketing và vận hành Digital Marketing đa kênh. Thế mạnh của tôi là tư duy phân tích dữ liệu, tối ưu tỷ lệ chuyển đổi (CRO) và tiên phong ứng dụng AI, Marketing Automation vào quy trình vận hành nhằm tiết kiệm chi phí nhân sự và bứt phá doanh thu bền vững cho doanh nghiệp.",
+        stat_1: "Ngân sách Ads quản lý",
+        stat_2: "ROAS trung bình chiến dịch",
+        stat_3: "Tỷ lệ chuyển đổi Landing Page",
+        stat_4: "Tối ưu Cost Per Message",
+        exp_sub: "HÀNH TRÌNH THỰC CHIẾN",
+        exp_title: "Kinh nghiệm làm việc",
+        exp_1_ctx: "Phụ trách vận hành Digital Marketing cho 2 thương hiệu mỹ phẩm MiinSkin & Pekah",
+        exp_1_b1: "<span class='highlight-metric'>Facebook Ads Doanh số & Tin nhắn:</span> Quản lý ngân sách <span class='highlight-metric'>80–100 triệu đồng/tháng</span>, duy trì hiệu suất ổn định với <span class='highlight-metric'>CIR ~48%, ROAS 2.1x</span>; tối ưu chi phí tin nhắn trung bình còn <span class='highlight-metric'>12.000đ/mess</span>.",
+        exp_1_b2: "<span class='highlight-metric'>Vận hành Webshop & Landing Page:</span> Tăng trưởng doanh thu Webshop <span class='highlight-metric'>+15%</span>, kiểm soát CIR ở mức <span class='highlight-metric'>13%</span>; trực tiếp xây dựng và tối ưu 5+ Landing Page nâng tỷ lệ chuyển đổi đạt <span class='highlight-metric'>22.9%</span>.",
+        exp_1_b3: "<span class='highlight-metric'>Marketing Automation & AI:</span> Xây dựng quy trình báo cáo chỉ số Ads Manager thời gian thực qua API, đăng bài tự động bằng AI Agent, Seeding tự động bằng Mini App và gửi báo cáo tuần/quý tự động giúp tối ưu năng suất Team Ads.",
+        exp_2_ctx: "Đại lý cấp 1 thương hiệu sơn Dulux – Jotun (Ngành vật liệu xây dựng)",
+        exp_2_b1: "<span class='highlight-metric'>Chiến lược Content & Video ngắn:</span> Xây dựng kế hoạch Content Pillar/Angle hàng tháng; trực tiếp sản xuất <span class='highlight-metric'>40+ video</span> trên Facebook, TikTok, YouTube đạt hơn <span class='highlight-metric'>3.000+ lượt xem organic</span>.",
+        exp_2_b2: "<span class='highlight-metric'>Tăng trưởng Local SEO:</span> Thúc đẩy tăng <span class='highlight-metric'>+375% lượng đánh giá trên Google Maps</span> thông qua các chiến dịch tương tác và ưu đãi khách hàng tại điểm bán.",
+        exp_2_b3: "<span class='highlight-metric'>Tổ chức sự kiện B2B:</span> Lên kịch bản, điều phối hậu cần và tổ chức thành công <span class='highlight-metric'>2 buổi Mini Talkshow</span> quy mô 30–50 khách mời (thầu, thợ xây dựng).",
+        exp_3_ctx: "Startup mô hình bể cây thủy sinh & không gian xanh",
+        exp_3_b1: "<span class='highlight-metric'>Xây dựng nhận diện thương hiệu:</span> Tham gia thiết kế bộ nhận diện (CIP Logo) và định hình tuyến nội dung truyền thông đa kênh từ giai đoạn khởi đầu.",
+        exp_3_b2: "<span class='highlight-metric'>Phát triển cộng đồng Organic:</span> Tăng trưởng Fanpage từ 50 lên <span class='highlight-metric'>400+ followers (+700%)</span> trong 3 tháng; xây dựng kênh TikTok đạt <span class='highlight-metric'>1.200+ followers</span>.",
+        exp_3_b3: "<span class='highlight-metric'>Tổ chức Workshop trải nghiệm:</span> Lập kế hoạch và vận hành thành công <span class='highlight-metric'>2 Workshop</span> (20–30 người tham dự/buổi) với ngân sách tối ưu ~5 triệu đồng/sự kiện.",
+        exp_click_hint: "<i class='fa-regular fa-images'></i> Click để xem chi tiết mô tả, thành tựu & hình ảnh",
+        edu_sub: "NỀN TẢNG KIẾN THỨC",
+        edu_title: "Học vấn & Giải thưởng",
+        edu_col_1: "Học vấn & Giải thưởng",
+        edu_uni_name: "Đại học Tài chính – Marketing (UFM)",
+        edu_uni_desc: "Cử nhân chuyên ngành Quản trị Marketing — <strong>GPA: 3.59 / 4.0 (Loại Giỏi)</strong>",
+        edu_course_name: "Khóa học Thực chiến Meta Fishing – KStudy Khóa 4",
+        edu_course_desc: "Chuyên sâu kỹ thuật tối ưu quảng cáo Facebook Ads, phân tích phễu chuyển đổi và tối ưu ngân sách.",
+        edu_awards_tag: "Danh hiệu & Giải thưởng tiêu biểu",
+        award_1: "<strong>Sinh viên 5 tốt</strong> cấp Trường Đại học Tài chính – Marketing (2025)",
+        award_1_5: "Danh hiệu <strong>Sinh viên Giỏi Toàn Khóa</strong> (2024 – 2025)",
+        award_2: "Giải thưởng <strong>Chiến lược gia Marketing Tài Năng</strong> (2024)",
+        award_3: "Cá nhân đóng góp tích cực Đoàn – Hội Khoa Marketing UFM (2023)",
+        edu_col_2: "Chứng chỉ Chuyên môn & Ngoại ngữ",
+        cert_1: "Kỹ năng Listening & Reading — Đọc hiểu tài liệu chuyên ngành & làm việc quốc tế.",
+        cert_2: "Thành thạo 4 kỹ năng: Nghe, Nói, Đọc, Viết theo khung tham chiếu Châu Âu.",
+        cert_3: "Hoàn thành xuất sắc với điểm số <strong>57/60</strong> — Tư duy Inbound & Chiến lược số.",
+        cert_4: "Chứng chỉ quốc tế Word & Excel — Xử lý dữ liệu và lập báo cáo chuyên nghiệp.",
+        btn_proof_degree: "Xem bằng tốt nghiệp",
+        btn_proof_toeic: "Xem chứng chỉ TOEIC",
+        btn_proof_aptis: "Xem chứng chỉ APTIS",
+        btn_proof_hubspot: "Xem chứng chỉ HubSpot",
+        btn_proof_excel: "Chứng chỉ Excel",
+        btn_proof_word: "Chứng chỉ Word",
+        btn_close_modal: "Đóng",
+        proj_sub: "CASE STUDY & KẾT QUẢ THỰC TẾ",
+        proj_title: "Dự án & Minh chứng",
+        filter_all: "Tất cả (6)",
+        filter_perf: "Performance & Web",
+        filter_auto: "AI & Automation",
+        filter_content: "Content & Branding",
+        btn_view_proof: "Xem minh chứng / Chi tiết",
+        p1_title: "Tối ưu Hiệu suất Facebook Ads — MiinSkin & Pekah",
+        p1_desc: "Quản lý ngân sách 80–100 triệu/tháng cho chiến dịch Sales & Messages, duy trì ROAS 2.1x (CIR ~48%) và tối ưu chi phí tin nhắn còn 12.000đ/mess.",
+        p2_title: "Hệ thống Marketing Automation & Báo cáo API Real-time",
+        p2_desc: "Tự động hóa đổ dữ liệu Ads Manager theo thời gian thực qua API, triển khai AI Agent đăng bài, Mini App Seeding và tự động gửi báo cáo tuần/quý.",
+        p3_title: "Tối ưu Chuyển đổi Webshop & 5+ Landing Page",
+        p3_desc: "Thiết kế & tối ưu trải nghiệm 5+ Landing Page bán hàng đạt tỷ lệ chuyển đổi (CR) 22.9%; vận hành 2 Webshop tăng trưởng doanh thu +15% với CIR chỉ 13%.",
+        p4_title: "Chiến dịch Video Đa Kênh & Google Maps — Jotun Studio",
+        p4_desc: "Sản xuất 40+ video ngắn trên TikTok, Reels, Shorts đạt 3.000+ organic views; tăng +375% đánh giá Google Maps và tổ chức 2 Mini Talkshow 30–50 khách.",
+        p5_title: "Xây dựng Thương hiệu & Tổ chức Workshop — Garden Terra",
+        p5_desc: "Xây dựng CIP Logo, tăng trưởng Fanpage Organic +700% (50 lên 400+ followers), phát triển TikTok 1.200+ followers và tổ chức 2 Workshop ngân sách 5 triệu.",
+        p6_title: "Phát triển Ứng dụng Meta for Developers & Graph API",
+        p6_desc: "Trực tiếp khởi tạo và quản trị ứng dụng doanh nghiệp trên Meta for Developers (Chế độ Hoạt động), liên kết thành công 32 quyền Graph API truy xuất dữ liệu Real-time chính xác 100%.",
+        skills_sub: "NĂNG LỰC CỐT LÕI",
+        skills_title: "Kỹ năng chuyên môn",
+        sk_1_title: "Performance Marketing",
+        sk_1_desc: "Triển khai & tối ưu chiến dịch Facebook Ads (Sales, Messages), kiểm soát chặt chẽ CPM, CPC, CTR, CPA, ROAS và CIR.",
+        sk_2_title: "Content & Social Media",
+        sk_2_desc: "Xây dựng Content Pillar/Angle đa kênh, viết bài quảng cáo chuyển đổi cao, sản xuất video ngắn và vận hành Seeding.",
+        sk_3_title: "AI & Marketing Automation",
+        sk_3_desc: "Ứng dụng AI tối ưu quy trình sáng tạo, kết nối API báo cáo Ads tự động, triển khai AI Agent đăng bài & Mini App.",
+        sk_4_title: "Web & Conversion Optimization",
+        sk_4_desc: "Vận hành Webshop thương mại điện tử, thiết kế & tối ưu UX/UI Landing Page (CR 22.9%) và tối ưu SEO cơ bản.",
+        sk_5_title: "Phân tích dữ liệu & Báo cáo",
+        sk_5_desc: "Theo dõi KPI doanh thu – chi phí, phân tích hành vi khách hàng và trực quan hóa dữ liệu báo cáo tự động.",
+        sk_6_title: "Thiết kế & Tổ chức sự kiện",
+        sk_6_desc: "Thiết kế ấn phẩm truyền thông, dựng video ngắn thu hút; lập kế hoạch và điều phối sự kiện Workshop/Talkshow.",
+        contact_sub: "SẴN SÀNG ĐỒNG HÀNH",
+        contact_title: "Liên hệ ứng tuyển",
+        contact_heading: "Kết nối với Phương Duy",
+        contact_intro: "Tôi luôn sẵn sàng trao đổi về cơ hội hợp tác ở vị trí <strong>Digital Marketing Specialist / Performance Marketing</strong>. Anh/Chị Nhà tuyển dụng có thể liên hệ trực tiếp qua các kênh dưới đây.",
+        contact_phone_label: "Điện thoại / Zalo",
+        contact_addr_label: "Địa chỉ",
+        contact_addr_val: "Gò Vấp, TP. Hồ Chí Minh",
+        modal_challenge_lbl: "<i class='fa-solid fa-flag'></i> Bối cảnh & Mục tiêu",
+        modal_solution_lbl: "<i class='fa-solid fa-gears'></i> Giải pháp triển khai",
+        modal_result_lbl: "<i class='fa-solid fa-chart-column'></i> Kết quả & Chỉ số đạt được"
+      },
+      en: {
+        nav_home: "Home",
+        nav_about: "About",
+        nav_exp: "Experience",
+        nav_edu: "Education & Awards",
+        nav_projects: "Projects & Proof",
+        nav_skills: "Skills",
+        nav_contact: "Contact",
+        theme_dark: "Dark",
+        theme_light: "Light",
+        hero_exp_badge: "1.5+ Years Hands-on",
+        hero_tagline: "Optimizing multi-channel ad performance & applying AI/Automation to drive measurable revenue growth for businesses.",
+        hero_cta_projects: "View Experience & Projects",
+        hero_cta_contact: "Download CV / Hire Me",
+        about_sub: "PROFILE SUMMARY",
+        about_title: "About Me",
+        about_desc: "Graduated in Marketing Management from University of Finance - Marketing (UFM) with a GPA of 3.59/4.0, I bring over 1.5 years of hands-on experience in Performance Marketing, Content Marketing, and multi-channel Digital operations. My core strengths lie in data analytics, Conversion Rate Optimization (CRO), and pioneering AI & Marketing Automation workflows to reduce operational costs and scale sustainable business revenue.",
+        stat_1: "Monthly Ad Spend Managed",
+        stat_2: "Average Campaign ROAS",
+        stat_3: "Landing Page Conversion Rate",
+        stat_4: "Optimized Cost Per Message",
+        exp_sub: "CAREER JOURNEY",
+        exp_title: "Work Experience",
+        exp_1_ctx: "Managed Digital Marketing operations for 2 cosmetic brands: MiinSkin & Pekah",
+        exp_1_b1: "<span class='highlight-metric'>Facebook Ads (Sales & Messages):</span> Managed <span class='highlight-metric'>80–100M VND/month</span> ad spend, maintaining consistent performance with <span class='highlight-metric'>~48% CIR and 2.1x ROAS</span>; optimized average cost per message down to <span class='highlight-metric'>12,000 VND/mess</span>.",
+        exp_1_b2: "<span class='highlight-metric'>Webshop & Landing Page CRO:</span> Grew Webshop revenue by <span class='highlight-metric'>+15%</span> while maintaining CIR at <span class='highlight-metric'>13%</span>; built and optimized 5+ Landing Pages achieving a <span class='highlight-metric'>22.9% conversion rate</span>.",
+        exp_1_b3: "<span class='highlight-metric'>Marketing Automation & AI:</span> Built real-time Ads Manager API reporting pipelines, automated social posting via AI Agents, automated seeding via Mini Apps, and scheduled weekly/quarterly automated reports to boost Ads Team productivity.",
+        exp_2_ctx: "Tier-1 Distributor of Dulux – Jotun Paints (Construction Materials Industry)",
+        exp_2_b1: "<span class='highlight-metric'>Content Strategy & Short Videos:</span> Planned monthly Content Pillars/Angles; produced <span class='highlight-metric'>40+ videos</span> across Facebook, TikTok, and YouTube generating <span class='highlight-metric'>3,000+ organic views</span>.",
+        exp_2_b2: "<span class='highlight-metric'>Local SEO Growth:</span> Boosted <span class='highlight-metric'>Google Maps reviews by +375%</span> through customer engagement and point-of-sale promotional campaigns.",
+        exp_2_b3: "<span class='highlight-metric'>B2B Event Execution:</span> Scripted, coordinated logistics, and successfully hosted <span class='highlight-metric'>2 Mini Talkshows</span> for 30–50 contractors and builders.",
+        exp_3_ctx: "Aquascaping Terrarium & Green Space Startup",
+        exp_3_b1: "<span class='highlight-metric'>Brand Identity Building:</span> Co-developed the Corporate Identity Program (CIP Logo) and established multi-channel social communication guidelines from scratch.",
+        exp_3_b2: "<span class='highlight-metric'>Organic Community Growth:</span> Grew Fanpage organically from 50 to <span class='highlight-metric'>400+ followers (+700%)</span> in 3 months; scaled TikTok channel to <span class='highlight-metric'>1,200+ followers</span>.",
+        exp_3_b3: "<span class='highlight-metric'>Experiential Workshops:</span> Planned and executed <span class='highlight-metric'>2 Workshops</span> (20–30 attendees/session) within a lean budget of ~5M VND per event.",
+        exp_click_hint: "<i class='fa-regular fa-images'></i> Click to view detailed description, achievements & photos",
+        edu_sub: "ACADEMIC BACKGROUND",
+        edu_title: "Education & Awards",
+        edu_col_1: "Education & Honors",
+        edu_uni_name: "University of Finance – Marketing (UFM)",
+        edu_uni_desc: "Bachelor of Marketing Management — <strong>GPA: 3.59 / 4.0 (Very Good)</strong>",
+        edu_course_name: "Meta Fishing Practical Course – KStudy Cohort 4",
+        edu_course_desc: "Advanced training in Facebook Ads optimization, conversion funnel analytics, and budget scaling.",
+        edu_awards_tag: "Honors & Awards",
+        award_1: "<strong>Student of 5 Merits</strong> — University of Finance – Marketing (2025)",
+        award_1_5: "<strong>Excellent Student of the Full Course</strong> Title (2024 – 2025)",
+        award_2: "<strong>Talented Marketing Strategist</strong> Award (2024)",
+        award_3: "Active Contributor — Faculty of Marketing Youth Union & Student Association (2023)",
+        edu_col_2: "Certifications & Languages",
+        cert_1: "Listening & Reading — Proficient in reading industry documentation & international communication.",
+        cert_2: "CEFR B2 certified across all 4 skills: Listening, Speaking, Reading, and Writing.",
+        cert_3: "Graduated with a score of <strong>57/60</strong> — Inbound methodology & digital strategy.",
+        cert_4: "International Word & Excel certification — Data processing & professional reporting.",
+        btn_proof_degree: "View Bachelor's Degree",
+        btn_proof_toeic: "View TOEIC Certificate",
+        btn_proof_aptis: "View APTIS Certificate",
+        btn_proof_hubspot: "View HubSpot Certificate",
+        btn_proof_excel: "Excel Certificate",
+        btn_proof_word: "Word Certificate",
+        btn_close_modal: "Close",
+        proj_sub: "CASE STUDIES & PROVEN METRICS",
+        proj_title: "Projects & Proof",
+        filter_all: "All (6)",
+        filter_perf: "Performance & Web",
+        filter_auto: "AI & Automation",
+        filter_content: "Content & Branding",
+        btn_view_proof: "View Proof / Details",
+        p1_title: "Facebook Ads Performance Optimization — MiinSkin & Pekah",
+        p1_desc: "Managed 80–100M VND/month ad spend across Sales & Messages campaigns, maintaining 2.1x ROAS (~48% CIR) and optimizing message cost to 12,000 VND.",
+        p2_title: "Marketing Automation & Real-time API Reporting System",
+        p2_desc: "Automated real-time Ads Manager reporting via API, deployed AI Agents for auto-posting, Mini App Seeding, and automated weekly/quarterly reports.",
+        p3_title: "Webshop & 5+ Landing Pages Conversion Optimization",
+        p3_desc: "Designed & optimized 5+ high-converting Landing Pages achieving 22.9% CR; operated 2 Webshops with +15% revenue growth and 13% CIR.",
+        p4_title: "Multi-Channel Video & Google Maps SEO — Jotun Studio",
+        p4_desc: "Produced 40+ short videos on TikTok, Reels, Shorts (3,000+ organic views); grew Google Maps reviews by +375% and hosted 2 Mini Talkshows.",
+        p5_title: "Brand Building & Workshop Execution — Garden Terra",
+        p5_desc: "Developed CIP Logo, grew Fanpage organically by +700% (50 to 400+ followers), scaled TikTok to 1,200+ followers, and hosted 2 Workshops.",
+        p6_title: "Meta for Developers App & Graph API Integration",
+        p6_desc: "Directly created and managed Live business apps on Meta for Developers, authenticating 32 Graph API permissions for 100% accurate real-time data retrieval.",
+        skills_sub: "CORE COMPETENCIES",
+        skills_title: "Professional Skills",
+        sk_1_title: "Performance Marketing",
+        sk_1_desc: "Executing & optimizing Facebook Ads (Sales, Messages), closely monitoring CPM, CPC, CTR, CPA, ROAS, and CIR.",
+        sk_2_title: "Content & Social Media",
+        sk_2_desc: "Developing multi-channel Content Pillars/Angles, high-converting ad copywriting, short video production, and social seeding.",
+        sk_3_title: "AI & Marketing Automation",
+        sk_3_desc: "Applying AI to streamline creative workflows, API automated ad reporting, AI Agent auto-posting & Mini App seeding.",
+        sk_4_title: "Web & Conversion Optimization",
+        sk_4_desc: "Managing e-commerce Webshops, designing & optimizing Landing Page UX/UI (22.9% CR) and foundational SEO.",
+        sk_5_title: "Data Analytics & Reporting",
+        sk_5_desc: "Tracking revenue-cost KPIs, analyzing customer behavior, and building automated visual dashboards.",
+        sk_6_title: "Design & Event Management",
+        sk_6_desc: "Designing marketing visuals, editing engaging short videos; planning and coordinating offline Workshops/Talkshows.",
+        contact_sub: "READY TO CONTRIBUTE",
+        contact_title: "Contact for Hiring",
+        contact_heading: "Connect with Phuong Duy",
+        contact_intro: "I am actively open to opportunities as a <strong>Digital Marketing Specialist / Performance Marketing</strong>. Recruiters and Hiring Managers can reach me directly via the channels below.",
+        contact_phone_label: "Phone / Zalo",
+        contact_addr_label: "Location",
+        contact_addr_val: "Go Vap District, Ho Chi Minh City",
+        modal_challenge_lbl: "<i class='fa-solid fa-flag'></i> Context & Objective",
+        modal_solution_lbl: "<i class='fa-solid fa-gears'></i> Execution & Solution",
+        modal_result_lbl: "<i class='fa-solid fa-chart-column'></i> Results & Key Metrics"
+      }
+    };
+
+    // 3. DỮ LIỆU CHI TIẾT MODAL MINH CHỨNG DỰ ÁN (BẠN CÓ THỂ THAY LINK ẢNH MINH CHỨNG TẠI ĐÂY)
+    const projectDetails = [
+      {
+        category: "Performance Ads",
+        image: "report thang 10.png.png",
+        fallbackImage: "report thang 10.png",
+        vi: {
+          title: "Tối ưu Hiệu suất Facebook Ads — MiinSkin & Pekah",
+          challenge: "Quản lý ngân sách quảng cáo 80–100 triệu đồng/tháng cho 2 thương hiệu mỹ phẩm cạnh tranh cao trên nền tảng Meta, yêu cầu duy trì tỷ lệ chi phí quảng cáo trên doanh thu (CIR) dưới 50%.",
+          solution: "Phân tách cấu trúc chiến dịch Sales & Messages, liên tục A/B testing creative (hình ảnh, video review), tối ưu tệp đối tượng theo hành vi mua hàng và phối hợp đồng bộ với Landing Page chuyển đổi cao.",
+          result: "Quản lý ngân sách 80–100 triệu đồng/tháng | ROAS trung bình 2.1x | CIR duy trì ~48% | Chi phí tin nhắn tối ưu còn 12.000đ/mess."
+        },
+        en: {
+          title: "Facebook Ads Performance Optimization — MiinSkin & Pekah",
+          challenge: "Managed 80–100M VND/month ad spend across 2 competitive cosmetic brands on Meta, requiring Cost-to-Income Ratio (CIR) to stay below 50%.",
+          solution: "Segmented Sales & Messages campaign structures, conducted continuous A/B testing on creatives, refined high-intent audiences, and aligned ads with high-converting Landing Pages.",
+          result: "Managed 80–100M VND/month ad spend | 2.1x Average ROAS | ~48% CIR | Optimized message cost down to 12,000 VND/mess."
+        }
+      },
+      {
+        category: "AI & Automation",
+        image: "DASHBOARD ADS TỰ ĐỘNG.png",
+        fallbackImage: "DASHBOARD ADS TỰ ĐỘNG.png.png",
+        images: [
+          "DASHBOARD ADS TỰ ĐỘNG.png",
+          "SOURCE CODE DASHBOARD.png"
+        ],
+        imageAlts: [
+          "Giao diện Dashboard báo cáo Ads tự động real-time",
+          "Source code đồng bộ dữ liệu API & tự động hóa báo cáo"
+        ],
+        vi: {
+          title: "Hệ thống Marketing Automation & Báo cáo API Real-time",
+          challenge: "Team Ads tốn nhiều thời gian tổng hợp số liệu thủ công từ nhiều tài khoản quảng cáo, đăng bài lặp lại và theo dõi báo cáo định kỳ.",
+          solution: "Xây dựng luồng kết nối API tự động đồng bộ chỉ số Ads Manager theo thời gian thực; thiết lập AI Agent tự động lên nội dung & đăng bài, Mini App tự động hóa Seeding và kịch bản gửi báo cáo tuần/quý qua email.",
+          result: "Tiết kiệm hàng giờ thao tác thủ công mỗi tuần, cập nhật biến động chỉ số CPA/ROAS theo thời gian thực giúp ra quyết định tối ưu ngân sách kịp thời."
+        },
+        en: {
+          title: "Marketing Automation & Real-time API Reporting System",
+          challenge: "The Ads Team spent excessive hours manually aggregating metrics across multiple ad accounts, scheduling repetitive posts, and compiling periodic reports.",
+          solution: "Built real-time Ads Manager API reporting pipelines, deployed AI Agents for automated content posting, Mini App Seeding workflows, and scheduled weekly/quarterly email reporting.",
+          result: "Saved hours of manual work weekly and enabled real-time CPA/ROAS monitoring for faster budget optimization decisions."
+        }
+      },
+      {
+        category: "Web & CRO",
+        image: "Landing Page AIDA.jpg",
+        galleryClass: "lp-grid-3",
+        videos: [
+          "LandingPage_Demo.mp4",
+          "LandingPage_Demo2.mp4",
+          "LandingPage_Demo3.mp4"
+        ],
+        videoAlts: [
+          "Demo Landing Page 1 (00:46)",
+          "Demo Landing Page 2 (00:06)",
+          "Demo Landing Page 3 (00:30)"
+        ],
+        vi: {
+          title: "Tối ưu Chuyển đổi Webshop & 5+ Landing Page",
+          challenge: "Tỷ lệ khách thoát trang cao khi truy cập từ quảng cáo, cần tối ưu trải nghiệm mua sắm trên Webshop và Landing Page để tối đa hóa doanh thu trên mỗi lượt click.",
+          solution: "Thiết kế lại bố cục 5+ Landing Page tập trung vào USP sản phẩm, feedback thực tế, nút CTA nổi bật và rút gọn form đặt hàng; kết hợp tối ưu SEO và nội dung blog trên 2 Webshop.",
+          result: "Tỷ lệ chuyển đổi (CR) Landing Page đạt 22.9% | Doanh thu Webshop tăng trưởng +15% | Kiểm soát CIR Webshop ở mức cực thấp 13%."
+        },
+        en: {
+          title: "Webshop & 5+ Landing Pages Conversion Optimization",
+          challenge: "High bounce rates from paid traffic required UX/UI optimization across Webshops and Landing Pages to maximize revenue per click.",
+          solution: "Redesigned 5+ Landing Pages focusing on product USPs, social proof, clear CTAs, and streamlined checkout forms; improved SEO and blog content across 2 Webshops.",
+          result: "Landing Page Conversion Rate reached 22.9% | Webshop revenue grew +15% | Maintained an ultra-low 13% CIR."
+        }
+      },
+      {
+        category: "Content & Local SEO",
+        image: "VIDEO SOCIAL NGOINHAANNA.png",
+        imageLinks: [
+          {
+            img: "VIDEO SOCIAL NGOINHAANNA.png",
+            url: "https://www.tiktok.com/@ngoinhaanna?is_from_webapp=1&sender_device=pc",
+            labelVi: "Kênh TikTok @ngoinhaanna (40+ Videos)",
+            labelEn: "TikTok Channel @ngoinhaanna (40+ Videos)"
+          },
+          {
+            img: "GG MAPS NGOINHAANNA.png",
+            url: "https://maps.app.goo.gl/eLj7PTFKnWX7FnTb8",
+            labelVi: "Google Maps Jotun Studio (+375% Đánh giá)",
+            labelEn: "Google Maps Jotun Studio (+375% Reviews)"
+          }
+        ],
+        vi: {
+          title: "Chiến dịch Video Đa Kênh & Google Maps — Jotun Studio",
+          challenge: "Gia tăng nhận diện thương hiệu đại lý sơn Dulux – Jotun tại khu vực địa phương và thu hút tệp khách hàng B2B (thầu, thợ xây dựng).",
+          solution: "Xây dựng Content Pillar chuyên sâu kiến thức phối màu & thi công; sản xuất 40+ video ngắn trên TikTok, Facebook Reels, YouTube Shorts; triển khai ưu đãi khuyến khích khách đánh giá Google Maps và tổ chức Mini Talkshow.",
+          result: "Đạt 3.000+ lượt xem organic | Tăng +375% lượng đánh giá trên Google Maps | Tổ chức thành công 2 Mini Talkshow quy mô 30–50 khách/buổi."
+        },
+        en: {
+          title: "Multi-Channel Video & Google Maps SEO — Jotun Studio",
+          challenge: "Needed to strengthen local brand awareness for a Tier-1 Dulux – Jotun paint distributor and engage B2B contractors/builders.",
+          solution: "Developed educational Content Pillars, produced 40+ short videos across TikTok, Reels, and Shorts, launched Google Maps review incentives, and organized offline Mini Talkshows.",
+          result: "3,000+ organic video views | +375% growth in Google Maps reviews | Successfully hosted 2 Mini Talkshows with 30–50 attendees each."
+        }
+      },
+      {
+        category: "Branding & Event",
+        image: "KHÁCH MỜI TẠI WORKSHOP GARDEN TERRA.jpg",
+        galleryClass: "lp-grid-3",
+        images: [
+          "SOCIAL POST GARDEN TERRA.jpg",
+          "PLAN WORKSHOP GARDEN TERRA.jpg",
+          "KHÁCH MỜI TẠI WORKSHOP GARDEN TERRA.jpg"
+        ],
+        imageAlts: [
+          "Social Post truyền thông Garden Terra",
+          "Kế hoạch tổ chức Workshop Garden Terra",
+          "Khách mời tham gia trải nghiệm tại Workshop Garden Terra"
+        ],
+        vi: {
+          title: "Xây dựng Thương hiệu & Tổ chức Workshop — Garden Terra",
+          challenge: "Startup bể cây thủy sinh mới thành lập với độ nhận diện thấp và ngân sách marketing hạn chế.",
+          solution: "Tham gia thiết kế bộ nhận diện CIP Logo, xây dựng tuyến nội dung chữa lành & chăm sóc cây thủy sinh trên Fanpage/TikTok, đồng thời tổ chức Workshop trải nghiệm tự tay làm bể thủy sinh.",
+          result: "Fanpage tăng trưởng organic +700% (từ 50 lên 400+ followers trong 3 tháng) | TikTok đạt 1.200+ followers | Tổ chức 2 Workshop (20–30 khách/buổi) với chi phí tối ưu ~5 triệu/sự kiện."
+        },
+        en: {
+          title: "Brand Building & Workshop Execution — Garden Terra",
+          challenge: "Early-stage aquascaping startup with low brand awareness and a tight marketing budget.",
+          solution: "Co-created the CIP Logo, produced engaging care-guide content across Fanpage & TikTok, and coordinated hands-on terrarium-making Workshops.",
+          result: "+700% organic Fanpage growth (50 to 400+ followers in 3 months) | 1,200+ TikTok followers | Hosted 2 Workshops (20–30 guests each) at ~5M VND/event."
+        }
+      },
+      {
+        category: "Meta App & API",
+        image: "2 App Meta for Developer.png",
+        images: [
+          "2 App Meta for Developer.png",
+          "source code full quyền.png"
+        ],
+        imageAlts: [
+          "Ứng dụng tự phát triển trên Meta for Developers (Chế độ Hoạt động) — Trực tiếp khởi tạo và quản trị các ứng dụng doanh nghiệp trên Meta for Developers để liên kết API chính thống cho hệ thống Extension.",
+          "Graph API Explorer – Xác thực quyền & truy xuất dữ liệu Real-Time — Liên kết thành công 32 quyền truy cập (ads_management, pages_show_list, read_page_mailboxes, catalog_management...) đảm bảo dữ liệu chính xác 100%."
+        ],
+        vi: {
+          title: "Bằng chứng Ứng dụng trên Meta for Developers & Graph API",
+          challenge: "Cần kết nối API chính thống từ Meta để đồng bộ dữ liệu quảng cáo, quản lý Page và vận hành hệ thống Extension nội bộ một cách ổn định, bảo mật và chính xác theo thời gian thực.",
+          solution: "Trực tiếp khởi tạo và quản trị các ứng dụng doanh nghiệp trên Meta for Developers (Chế độ Hoạt động); cấu hình và xác thực thành công 32 quyền truy cập trên Graph API Explorer (ads_management, pages_show_list, read_page_mailboxes, catalog_management...).",
+          result: "Ứng dụng vận hành ổn định ở Chế độ Hoạt động (Live Mode) | Xác thực thành công 32 quyền Graph API | Truy xuất dữ liệu Real-Time chính xác 100%."
+        },
+        en: {
+          title: "Meta for Developers App & Graph API Integration",
+          challenge: "Required official Meta API connectivity to synchronize ad metrics, manage Pages, and power internal Extension tools securely and accurately in real time.",
+          solution: "Directly created and managed Live business apps on Meta for Developers; configured and authenticated 32 permissions via Graph API Explorer (ads_management, pages_show_list, read_page_mailboxes, catalog_management...).",
+          result: "Apps running in Live Mode | Authenticated 32 Graph API permissions | 100% accurate real-time data retrieval."
+        }
+      }
+    ];
+
+    // 3B. DỮ LIỆU CHI TIẾT MODAL KINH NGHIỆM LÀM VIỆC (THAY LINK ẢNH THỰC TẾ CỦA TỪNG CÔNG TY TẠI ĐÂY)
+    const experienceDetails = [
+      {
+        period: "02/2026 – 12/2026",
+        company: "COVIKO CO. LTD",
+        images: [
+          "tongchitieu1.jpg",
+          "tongchitieu2.jpg"
+        ],
+        imageAlts: [
+          "Tổng chi tiêu 2/2026 - 20/11/2026 (1)",
+          "Tổng chi tiêu 2/2026 - 20/11/2026 (2)"
+        ],
+        customLayout: true,
+        vi: {
+          role: "Digital Marketing Specialist (Thương hiệu MiinSkin & Pekah)",
+          galleryCaption: "Tổng chi tiêu 2/2026 - 20/11/2026",
+          topMetricsTitle: "<i class='fa-solid fa-trophy'></i> Thành tựu chính",
+          topMetrics: [
+            "Quản lý Ngân Sách trung bình 80-100 triệu VNĐ",
+            "Doanh thu cao nhất ghi nhận 219 triệu",
+            "CIR thấp nhất ghi nhận 47%",
+            "Đạt KPI 6 tháng liên tiếp",
+            "Tăng trưởng doanh thu 15% MoM"
+          ],
+          description: "Chịu trách nhiệm hoạch định, triển khai và tối ưu toàn diện các kênh Digital Marketing (Facebook Ads, Webshop, Landing Page và hệ thống Marketing Automation) cho 2 thương hiệu mỹ phẩm Hàn Quốc MiinSkin và Pekah.",
+          sec2Title: "<i class='fa-solid fa-list-check'></i> Bài toán & Phạm vi vận hành",
+          responsibilities: "Quản lý đồng thời nhiều chiến dịch cho 2 thương hiệu, đòi hỏi tối ưu hiệu suất quảng cáo, tỷ lệ chuyển đổi và hiệu quả vận hành.",
+          sec2Bullets: [
+            "<strong>Hiệu suất:</strong> Kiểm soát chi phí quảng cáo và nâng cao chuyển đổi.",
+            "<strong>Chuyển đổi:</strong> Đồng bộ quảng cáo, Landing Page và hành vi mua hàng.",
+            "<strong>Vận hành:</strong> Giảm thao tác báo cáo và quản lý thủ công.",
+            "<strong>Mục tiêu:</strong> Xây dựng quy trình Digital Marketing hiệu quả, đo lường được và có khả năng mở rộng."
+          ],
+          sec3Title: "<i class='fa-solid fa-chess-knight'></i> Insight khách hàng & chiến lược",
+          sec3Bullets: [
+            "<strong>Thu hút:</strong> Đồng bộ tệp khách hàng, thông điệp và creative theo ý định mua.",
+            "<strong>Chuyển đổi:</strong> Tối ưu Landing Page, luồng mua hàng và tracking.",
+            "<strong>Tự động hóa:</strong> Tự động hóa báo cáo Ads và quy trình vận hành."
+          ],
+          execution: {
+            heading: "<i class='fa-solid fa-rocket'></i> Triển khai",
+            campaignsTitle: "Quản lý 20-25 chiến dịch/ngày",
+            adsSharedCaption: "Các TKQC test + scale hằng ngày",
+            adsImages: [
+              "daily ads coviko 14.jpg",
+              "daily ads coviko 19.jpg",
+              "daily ads coviko 21.jpg",
+              "daily ads coviko 22.jpg"
+            ],
+            adsAlts: [
+              "Các TKQC test + scale hằng ngày (1)",
+              "Các TKQC test + scale hằng ngày (2)",
+              "Các TKQC test + scale hằng ngày (3)",
+              "Các TKQC test + scale hằng ngày (4)"
+            ],
+            creativeTitle: "Chiến lược Creative & A/B Testing",
+            creativeDesc: "Phát triển và thử nghiệm creative quảng cáo theo nhiều nhu cầu khách hàng và góc độ truyền thông khác nhau.",
+            testingLabel: "Các yếu tố thử nghiệm:",
+            testingItems: [
+              "Hook 3 giây đầu và thông điệp quảng cáo",
+              "Định dạng creative và ý tưởng hình ảnh",
+              "Phân khúc đối tượng mục tiêu",
+              "Cấu trúc & thiết lập chiến dịch"
+            ],
+            creativeThumbs: [
+              {
+                img: "Creative Testing_1.jpg",
+                url: "https://www.facebook.com/share/p/1CyL3UaQMz/",
+                label: "Creative 1 (Review Ranking)"
+              },
+              {
+                img: "Creative Testing_2.png",
+                url: "https://www.facebook.com/share/p/1Evt2vJEV6/",
+                label: "Creative 2 (Sale Image)"
+              },
+              {
+                img: "Creative Testing_3.jpg",
+                url: "https://www.facebook.com/share/v/1DisEF7dEG/",
+                label: "Creative 3 (Sale Video)"
+              }
+            ],
+            optProcessTitle: "Quy trình tối ưu hóa",
+            optSteps: [
+              { num: "01", text: "Phát hiện điểm nghẽn hiệu suất" },
+              { num: "02", text: "Đặt giả thuyết tối ưu" },
+              { num: "03", text: "Chạy thử nghiệm biến thể" },
+              { num: "04", text: "Phân tích dữ liệu & kết quả" },
+              { num: "05", text: "Triển khai & nhân rộng" }
+            ],
+            lpTitle: "Landing Page & đo lường chuyển đổi",
+            lpDesc: "Thiết kế và tối ưu Landing Page nhằm nâng cao trải nghiệm mua hàng và tỷ lệ chuyển đổi.",
+            lpItems: [
+              "<strong>Tối ưu nội dung:</strong> Cải thiện cấu trúc và cách trình bày.",
+              "<strong>Đồng bộ thông điệp:</strong> Nhất quán từ quảng cáo đến trang đích.",
+              "<strong>Đo lường:</strong> Thiết lập Meta Pixel & Conversions API (CAPI).",
+              "<strong>Phân tích:</strong> Theo dõi sự kiện chuyển đổi và hành vi khách hàng để tối ưu."
+            ],
+            lpImages: [
+              {
+                img: "Landing Page AIDA.jpg",
+                url: "https://www.reviewmyphamhan.com/sale-serum-duong-trang-miinskin-han-quoc",
+                label: "Landing Page AIDA"
+              },
+              {
+                img: "Landing Page dạng TMĐT.jpg",
+                url: "https://www.reviewmyphamhan.com/flash-sale-miinskin-432",
+                label: "Landing Page dạng TMĐT"
+              },
+              {
+                img: "Thankyou Page.png",
+                url: "https://www.reviewmyphamhan.com/miinskin-xac-nhan-don-hang-thanh-cong",
+                label: "Thankyou Page"
+              }
+            ],
+            automation: {
+              title: "Marketing Automation",
+              desc: "Tự phát triển các ứng dụng dựa trên đúng bài toán vận hành marketing thực tế.",
+              apps: [
+                {
+                  name: "Ứng dụng 1: Hệ thống Báo cáo Quảng cáo Tự động",
+                  desc: "Xây dựng hệ thống tự động đồng bộ dữ liệu quảng cáo và xuất báo cáo hiệu suất chi tiết hằng ngày.",
+                  bullets: [
+                    "Tự động đồng bộ dữ liệu quảng cáo theo ngày",
+                    "Chuẩn hoá cấu trúc bảng báo cáo hiệu suất real-time",
+                    "Theo dõi KPI hằng ngày trực quan",
+                    "Hỗ trợ phân tích nhanh từng nhóm chiến dịch"
+                  ],
+                  images: [
+                    "DASHBOARD ADS TỰ ĐỘNG.png",
+                    "SOURCE CODE DASHBOARD.png"
+                  ],
+                  imageAlts: [
+                    "Giao diện Dashboard báo cáo Ads tự động real-time",
+                    "Source code đồng bộ dữ liệu API & tự động hóa báo cáo"
+                  ]
+                },
+                {
+                  name: "Ứng dụng 2: Quản lý Page bán tự động",
+                  desc: "Phát triển ứng dụng chuyên biệt cho các tác vụ tương tác và vận hành cộng đồng lặp lại.",
+                  bullets: [
+                    "Tự động hoá các tác vụ vận hành lặp lại (seeding, đăng bài, trả lời tin nhắn)",
+                    "Hoạt động nhờ gọi API Access Token từ Meta",
+                    "Chuẩn hoá cách triển khai vận hành hằng ngày"
+                  ],
+                  images: [
+                    "seeding tự động.png",
+                    "source code seeding tự động.png"
+                  ],
+                  imageAlts: [
+                    "Giao diện công cụ quản lý Page & Seeding tự động",
+                    "Source code tích hợp API Access Token & luồng vận hành"
+                  ]
+                },
+                {
+                  name: "Ứng dụng 3: Đăng bài tự động bằng Agent",
+                  desc: "Xây dựng AI Agent vận hành khép kín quy trình sáng tạo hình ảnh/caption, học xu hướng thiết kế và tự động lên lịch đăng bài đa nền tảng mỗi ngày.",
+                  bullets: [
+                    "<strong>Kết nối & Cấp quyền:</strong> Tích hợp và xác thực quyền truy cập đồng bộ giữa Google Sheets, Pinterest và Meta Business Suite.",
+                    "<strong>Daily Workflow (09:00 AM):</strong> Tự động quét Google Sheet kiểm tra trạng thái duyệt; tự động lên lịch đăng các bài đã duyệt lên Meta Business Suite. Với các bài chưa duyệt, Agent đọc ghi chú phản hồi để tự động tinh chỉnh lại Ảnh/Caption.",
+                    "<strong>Daily Workflow (10:00 AM):</strong> Tự động truy cập Pinterest thu thập & phân tích 10 design templates mới nhất theo bộ keyword cho sẵn để nâng cấp thẩm mỹ và bố cục.",
+                    "<strong>Daily Workflow (10:30 AM):</strong> Tự động tạo bộ ảnh & caption mới cho ngày hôm sau dựa trên kiến thức vừa học và cập nhật lên Sheet chờ duyệt (lặp lại tự động mỗi ngày)."
+                  ],
+                  gridClass: "lp-grid-3",
+                  images: [
+                    "Sheet duyệt daily post.png",
+                    "Giao diện Agent Daily post.png",
+                    "Giao diện tự động lên lịch trên Business Suite.jpg"
+                  ],
+                  imageAlts: [
+                    "1. Google Sheet quản lý & duyệt nội dung tự động",
+                    "2. Giao diện Agent học 10 design templates & xử lý Daily Post",
+                    "3. Tự động lên lịch đăng bài trên Meta Business Suite"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        en: {
+          role: "Digital Marketing Specialist (MiinSkin & Pekah Brands)",
+          galleryCaption: "Total Ad Spend 2/2026 - 20/11/2026",
+          topMetricsTitle: "<i class='fa-solid fa-trophy'></i> Key Achievements",
+          topMetrics: [
+            "Managed 80–100M VND average monthly ad spend",
+            "Peak monthly revenue recorded at 219M VND",
+            "Lowest CIR recorded at 47%",
+            "Achieved KPI targets for 6 consecutive months",
+            "15% Month-over-Month (MoM) revenue growth"
+          ],
+          description: "Responsible for planning, executing, and optimizing full-funnel Digital Marketing channels (Facebook Ads, Webshop, Landing Pages, and Marketing Automation systems) for two Korean cosmetic brands: MiinSkin and Pekah.",
+          sec2Title: "<i class='fa-solid fa-list-check'></i> Operational Scope & Challenges",
+          responsibilities: "Simultaneously managing multiple campaigns across 2 brands, requiring continuous optimization of ad performance, conversion rates, and operational efficiency.",
+          sec2Bullets: [
+            "<strong>Performance:</strong> Control advertising costs while maximizing conversions.",
+            "<strong>Conversion:</strong> Align ad messaging, Landing Pages, and customer purchase behavior.",
+            "<strong>Operations:</strong> Eliminate manual reporting and repetitive campaign management tasks.",
+            "<strong>Objective:</strong> Build an effective, measurable, and scalable Digital Marketing workflow."
+          ],
+          sec3Title: "<i class='fa-solid fa-chess-knight'></i> Customer Insight & Strategy",
+          sec3Bullets: [
+            "<strong>Acquisition:</strong> Align target audiences, messaging, and creatives with purchase intent.",
+            "<strong>Conversion:</strong> Optimize Landing Pages, checkout flows, and event tracking.",
+            "<strong>Automation:</strong> Automate Ads reporting and daily operational workflows."
+          ],
+          execution: {
+            heading: "<i class='fa-solid fa-rocket'></i> Execution & Implementation",
+            campaignsTitle: "Managing 20–25 active campaigns/day",
+            adsSharedCaption: "Daily Testing & Scaling Ad Accounts",
+            adsImages: [
+              "daily ads coviko 14.jpg",
+              "daily ads coviko 19.jpg",
+              "daily ads coviko 21.jpg",
+              "daily ads coviko 22.jpg"
+            ],
+            adsAlts: [
+              "Daily Testing & Scaling Ad Accounts (1)",
+              "Daily Testing & Scaling Ad Accounts (2)",
+              "Daily Testing & Scaling Ad Accounts (3)",
+              "Daily Testing & Scaling Ad Accounts (4)"
+            ],
+            creativeTitle: "Creative Strategy & A/B Testing",
+            creativeDesc: "Developing and testing ad creatives tailored to diverse customer needs and communication angles.",
+            testingLabel: "Testing Variables:",
+            testingItems: [
+              "First 3-second hook and ad copy messaging",
+              "Creative formats and visual concepts",
+              "Target audience segmentation",
+              "Campaign structure & technical setup"
+            ],
+            creativeThumbs: [
+              {
+                img: "Creative Testing_1.jpg",
+                url: "https://www.facebook.com/share/p/1CyL3UaQMz/",
+                label: "Creative 1 (Review Ranking)"
+              },
+              {
+                img: "Creative Testing_2.png",
+                url: "https://www.facebook.com/share/p/1Evt2vJEV6/",
+                label: "Creative 2 (Sale Image)"
+              },
+              {
+                img: "Creative Testing_3.jpg",
+                url: "https://www.facebook.com/share/v/1DisEF7dEG/",
+                label: "Creative 3 (Sale Video)"
+              }
+            ],
+            optProcessTitle: "Optimization Workflow",
+            optSteps: [
+              { num: "01", text: "Identify performance bottlenecks" },
+              { num: "02", text: "Formulate optimization hypotheses" },
+              { num: "03", text: "Run variant experiments" },
+              { num: "04", text: "Analyze data & test results" },
+              { num: "05", text: "Deploy & scale winning setups" }
+            ],
+            lpTitle: "Landing Page & Conversion Tracking",
+            lpDesc: "Designed and optimized Landing Pages to enhance the shopping experience and maximize conversion rates.",
+            lpItems: [
+              "<strong>Content Optimization:</strong> Improved page layout, hierarchy, and visual presentation.",
+              "<strong>Message Alignment:</strong> Maintained consistency from ad creatives to landing pages.",
+              "<strong>Tracking Setup:</strong> Configured Meta Pixel & Conversions API (CAPI).",
+              "<strong>Behavioral Analytics:</strong> Monitored conversion events and user behavior for continuous optimization."
+            ],
+            lpImages: [
+              {
+                img: "Landing Page AIDA.jpg",
+                url: "https://www.reviewmyphamhan.com/sale-serum-duong-trang-miinskin-han-quoc",
+                label: "Landing Page AIDA"
+              },
+              {
+                img: "Landing Page dạng TMĐT.jpg",
+                url: "https://www.reviewmyphamhan.com/flash-sale-miinskin-432",
+                label: "Landing Page dạng TMĐT"
+              },
+              {
+                img: "Thankyou Page.png",
+                url: "https://www.reviewmyphamhan.com/miinskin-xac-nhan-don-hang-thanh-cong",
+                label: "Thankyou Page"
+              }
+            ],
+            automation: {
+              title: "Marketing Automation",
+              desc: "Self-developed internal applications tailored to real-world marketing operational bottlenecks.",
+              apps: [
+                {
+                  name: "App 1: Automated Advertising Reporting System",
+                  desc: "Built an automated system to synchronize ad data and generate detailed daily performance reports.",
+                  bullets: [
+                    "Automated daily synchronization of advertising data",
+                    "Standardized real-time performance report table structure",
+                    "Visual daily KPI tracking dashboard",
+                    "Supports rapid analysis across individual campaign groups"
+                  ],
+                  images: [
+                    "DASHBOARD ADS TỰ ĐỘNG.png",
+                    "SOURCE CODE DASHBOARD.png"
+                  ],
+                  imageAlts: [
+                    "Real-time Automated Ads Reporting Dashboard",
+                    "API Data Sync & Automation Source Code"
+                  ]
+                },
+                {
+                  name: "App 2: Semi-Automated Page Management",
+                  desc: "Developed a specialized application for repetitive community engagement and page operations.",
+                  bullets: [
+                    "Automated repetitive operational tasks (seeding, posting, message replies)",
+                    "Powered by Meta API Access Token integration",
+                    "Standardized daily page operation workflows"
+                  ],
+                  images: [
+                    "seeding tự động.png",
+                    "source code seeding tự động.png"
+                  ],
+                  imageAlts: [
+                    "Semi-Automated Page & Seeding Manager Interface",
+                    "Meta API Access Token & Workflow Source Code"
+                  ]
+                },
+                {
+                  name: "App 3: Automated Posting via AI Agent",
+                  desc: "Built an end-to-end AI Agent automating visual/caption generation, design trend learning, and daily cross-platform post scheduling.",
+                  bullets: [
+                    "<strong>Integrations & Permissions:</strong> Connected and authorized seamless API access across Google Sheets, Pinterest, and Meta Business Suite.",
+                    "<strong>Daily Workflow (09:00 AM):</strong> Scans Google Sheets for approval status and schedules approved posts on Meta Business Suite. For unapproved items, the Agent reads feedback notes and regenerates Images/Captions.",
+                    "<strong>Daily Workflow (10:00 AM):</strong> Crawls Pinterest to study and extract 10 top-performing design templates based on preset keywords to upgrade visual skills.",
+                    "<strong>Daily Workflow (10:30 AM):</strong> Automatically generates fresh visuals and captions for the next day and updates the Sheet for review (repeats daily)."
+                  ],
+                  gridClass: "lp-grid-3",
+                  images: [
+                    "Sheet duyệt daily post.png",
+                    "Giao diện Agent Daily post.png",
+                    "Giao diện tự động lên lịch trên Business Suite.jpg"
+                  ],
+                  imageAlts: [
+                    "1. Automated Google Sheet Approval Workflow",
+                    "2. AI Agent Interface & Pinterest 10 Templates Learning",
+                    "3. Meta Business Suite Auto-Scheduler"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        period: "10/2025 – 12/2025",
+        company: "NGÔI NHÀ ANNA CO. LTD – JOTUN STUDIO",
+        imageLinks: [
+          {
+            img: "VIDEO SOCIAL NGOINHAANNA.png",
+            url: "https://www.tiktok.com/@ngoinhaanna?is_from_webapp=1&sender_device=pc",
+            labelVi: "Kênh TikTok @ngoinhaanna (40+ Videos)",
+            labelEn: "TikTok Channel @ngoinhaanna (40+ Videos)"
+          },
+          {
+            img: "GG MAPS NGOINHAANNA.png",
+            url: "https://maps.app.goo.gl/eLj7PTFKnWX7FnTb8",
+            labelVi: "Google Maps Jotun Studio (+375% Đánh giá)",
+            labelEn: "Google Maps Jotun Studio (+375% Reviews)"
+          }
+        ],
+        vi: {
+          role: "Content Marketing Intern (Đại lý cấp 1 sơn Dulux – Jotun)",
+          description: "Phụ trách sáng tạo nội dung đa nền tảng, tăng trưởng Local SEO và tổ chức sự kiện B2B cho đại lý cấp 1 phân phối sơn Dulux – Jotun.",
+          responsibilities: "Lập kế hoạch Content Pillar/Angle hàng tháng; trực tiếp lên kịch bản, quay dựng video ngắn tư vấn phối màu và kỹ thuật thi công trên TikTok, Reels, Shorts; triển khai chiến dịch đánh giá Google Maps và điều phối hậu cần sự kiện.",
+          achievements: [
+            "Sản xuất 40+ video ngắn đạt hơn 3.000+ lượt xem tự nhiên (organic views).",
+            "Thúc đẩy tăng +375% lượng đánh giá tích cực trên Google Maps tại điểm bán.",
+            "Tổ chức thành công 2 buổi Mini Talkshow quy mô 30–50 khách mời B2B (thầu, thợ xây dựng)."
+          ]
+        },
+        en: {
+          role: "Content Marketing Intern (Tier-1 Dulux – Jotun Distributor)",
+          description: "Responsible for multi-platform content creation, Local SEO growth, and B2B event coordination for a Tier-1 Dulux – Jotun paint distributor.",
+          responsibilities: "Planned monthly Content Pillars/Angles; filmed and edited short videos on color consultation and painting techniques across TikTok, Reels, and Shorts; executed Google Maps review campaigns and event logistics.",
+          achievements: [
+            "Produced 40+ short-form videos generating 3,000+ organic views.",
+            "Boosted positive Google Maps reviews by +375% at the retail showroom.",
+            "Successfully hosted 2 Mini Talkshows for 30–50 B2B contractors and builders."
+          ]
+        }
+      },
+      {
+        period: "04/2025 – 07/2025",
+        company: "GARDEN TERRA",
+        galleryClass: "lp-grid-3",
+        images: [
+          "SOCIAL POST GARDEN TERRA.jpg",
+          "PLAN WORKSHOP GARDEN TERRA.jpg",
+          "KHÁCH MỜI TẠI WORKSHOP GARDEN TERRA.jpg"
+        ],
+        imageAlts: [
+          "Social Post truyền thông Garden Terra",
+          "Kế hoạch tổ chức Workshop Garden Terra",
+          "Khách mời tham gia trải nghiệm tại Workshop Garden Terra"
+        ],
+        vi: {
+          role: "Marketing Collaborator (Startup Bể cây thủy sinh)",
+          description: "Đồng hành cùng đội ngũ sáng lập xây dựng nền tảng thương hiệu, phát triển cộng đồng khách hàng yêu thích không gian xanh từ giai đoạn đầu và tổ chức các buổi trải nghiệm thực tế.",
+          responsibilities: "Tham gia thiết kế bộ nhận diện thương hiệu (CIP Logo), xây dựng tuyến nội dung chăm sóc cây thủy sinh trên Fanpage & TikTok, đồng thời lập kế hoạch truyền thông và vận hành Workshop cuối tuần.",
+          achievements: [
+            "Tăng trưởng Fanpage tự nhiên +700% (từ 50 lên 400+ followers) chỉ trong 3 tháng.",
+            "Xây dựng kênh TikTok từ con số 0 đạt hơn 1.200+ followers.",
+            "Tổ chức thành công 2 buổi Workshop trải nghiệm (20–30 khách/buổi) với ngân sách tối ưu ~5 triệu đồng/sự kiện."
+          ]
+        },
+        en: {
+          role: "Marketing Collaborator (Aquascaping Terrarium Startup)",
+          description: "Partnered with the founding team to build brand identity, grow an organic green-living community from scratch, and execute hands-on workshops.",
+          responsibilities: "Co-designed the Corporate Identity Program (CIP Logo), created terrarium care content across Fanpage & TikTok, and managed marketing & operations for weekend workshops.",
+          achievements: [
+            "Grew Fanpage organically by +700% (from 50 to 400+ followers) within 3 months.",
+            "Built the TikTok channel from scratch to over 1,200+ followers.",
+            "Executed 2 experiential Workshops (20–30 attendees/session) within a lean ~5M VND/event budget."
+          ]
+        }
+      }
+    ];
+
+    // 4. QUẢN LÝ CHẾ ĐỘ SÁNG / TỐI (MẶC ĐỊNH: DARK MODE)
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    let currentLang = localStorage.getItem('portfolio_lang') || 'vi';
+    let currentTheme = localStorage.getItem('portfolio_theme') || 'dark';
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      localStorage.setItem('portfolio_theme', theme);
+      if (theme === 'dark') {
+        themeIcon.className = 'fa-solid fa-moon theme-icon';
+        themeLabel.setAttribute('data-i18n', 'theme_dark');
+        themeLabel.textContent = translations[currentLang].theme_dark;
+      } else {
+        themeIcon.className = 'fa-solid fa-sun theme-icon';
+        themeLabel.setAttribute('data-i18n', 'theme_light');
+        themeLabel.textContent = translations[currentLang].theme_light;
+      }
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      applyTheme(currentTheme);
+    });
+
+    // 5. QUẢN LÝ NGÔN NGỮ VIE / ENG + ICON QUỐC KỲ (MẶC ĐỊNH: VIE)
+    const langToggleBtn = document.getElementById('langToggle');
+    const langLabel = document.getElementById('langLabel');
+    const flagContainer = document.getElementById('flagContainer');
+
+    const flagVN = `<svg viewBox="0 0 30 20" width="18" height="13"><rect width="30" height="20" fill="#da251d"/><polygon points="15,4 11.47,14.85 20.71,8.15 9.29,8.15 18.53,14.85" fill="#ffff00"/></svg>`;
+    const flagUK = `<svg viewBox="0 0 60 30" width="18" height="13"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>`;
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('portfolio_lang', lang);
+      htmlEl.setAttribute('lang', lang);
+
+      if (lang === 'vi') {
+        langLabel.textContent = 'VIE';
+        flagContainer.innerHTML = flagVN;
+      } else {
+        langLabel.textContent = 'ENG';
+        flagContainer.innerHTML = flagUK;
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+
+      themeLabel.textContent = currentTheme === 'dark' ? translations[lang].theme_dark : translations[lang].theme_light;
+    }
+
+    langToggleBtn.addEventListener('click', () => {
+      const nextLang = currentLang === 'vi' ? 'en' : 'vi';
+      applyLanguage(nextLang);
+    });
+
+    applyTheme(currentTheme);
+    applyLanguage(currentLang);
+
+    // 6. MOBILE MENU & STICKY HEADER SCROLL EFFECT
+    const header = document.getElementById('header');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 30) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+
+      const sections = document.querySelectorAll('section');
+      let currentSectionId = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 120;
+        if (window.scrollY >= top) {
+          currentSectionId = sec.getAttribute('id');
+        }
+      });
+
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentSectionId}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    mobileMenuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // 7. HIỆU ỨNG ĐẾM SỐ (COUNTER ANIMATION) KHI CUỘN TỚI SECTION ABOUT
+    let countersStarted = false;
+    const statsGrid = document.getElementById('statsGrid');
+
+    function runCounters() {
+      const counters = document.querySelectorAll('.stat-number');
+      counters.forEach(counter => {
+        const target = parseFloat(counter.getAttribute('data-target'));
+        const prefix = counter.getAttribute('data-prefix') || '';
+        const suffix = counter.getAttribute('data-suffix') || '';
+        const decimals = parseInt(counter.getAttribute('data-decimals') || '0', 10);
+        const duration = 1400;
+        const startTime = performance.now();
+
+        function update(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const easeOut = 1 - Math.pow(1 - progress, 3);
+          const currentVal = (target * easeOut).toFixed(decimals);
+          counter.textContent = `${prefix}${currentVal}${suffix}`;
+          if (progress < 1) {
+            requestAnimationFrame(update);
+          } else {
+            counter.textContent = `${prefix}${target.toFixed(decimals)}${suffix}`;
+          }
+        }
+        requestAnimationFrame(update);
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !countersStarted) {
+          countersStarted = true;
+          runCounters();
+        }
+      });
+    }, { threshold: 0.35 });
+
+    if (statsGrid) observer.observe(statsGrid);
+
+    // 8. BỘ LỌC DỰ ÁN (PROJECT FILTER)
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        projectCards.forEach(card => {
+          const cat = card.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 9. MODAL POPUP CHI TIẾT MINH CHỨNG DỰ ÁN & KINH NGHIỆM LÀM VIỆC
+    const projectModal = document.getElementById('projectModal');
+    const modalBoxEl = projectModal.querySelector('.modal-box');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    let activeProjectIndex = null;
+
+    function closeFullModal() {
+      projectModal.querySelectorAll('video').forEach(v => v.pause());
+      projectModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    window.openProjectModal = function(index) {
+      activeProjectIndex = index;
+      const item = projectDetails[index];
+      const data = item[currentLang];
+      document.getElementById('modalCategory').textContent = item.category;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalSubRole').style.display = 'none';
+
+      const savedProjImg = localStorage.getItem(`portfolio_proj_img_${index}`);
+      const modalImgWrapper = document.getElementById('modalImageWrapper');
+      const modalImg = document.getElementById('modalImage');
+      const galleryWrapperEl = document.getElementById('modalGalleryWrapper');
+      const galleryEl = document.getElementById('modalGallery');
+      const galleryCaptionEl = document.getElementById('modalGalleryCaption');
+
+      if (!savedProjImg && item.videos && item.videos.length > 0) {
+        modalImgWrapper.style.display = 'none';
+        galleryWrapperEl.className = '';
+        galleryEl.className = item.galleryClass || 'lp-grid-3';
+        galleryEl.innerHTML = item.videos
+          .map((src, i) => {
+            const altText = (item.videoAlts && item.videoAlts[i]) ? item.videoAlts[i] : `${data.title} - Demo ${i + 1}`;
+            const movFallback = src.replace(/\.mp4$/i, '.mov');
+            return `
+              <figure class="proof-figure">
+                <video controls playsinline preload="metadata">
+                  <source src="${src}" type="video/mp4" />
+                  <source src="${movFallback}" type="video/quicktime" />
+                </video>
+                <figcaption class="proof-caption"><i class="fa-solid fa-play" style="font-size: 0.7rem; color: var(--accent-orange); margin-right: 4px;"></i> ${altText}</figcaption>
+              </figure>
+            `;
+          })
+          .join('');
+        galleryCaptionEl.style.display = 'none';
+        galleryEl.style.display = 'grid';
+        galleryWrapperEl.style.display = 'block';
+      } else if (!savedProjImg && item.imageLinks && item.imageLinks.length > 0) {
+        modalImgWrapper.style.display = 'none';
+        galleryWrapperEl.className = '';
+        galleryEl.className = item.galleryClass || 'modal-gallery';
+        galleryEl.innerHTML = item.imageLinks
+          .map((linkItem, i) => {
+            const labelText = currentLang === 'vi'
+              ? (linkItem.labelVi || linkItem.label || `Minh chứng ${i + 1}`)
+              : (linkItem.labelEn || linkItem.label || `Proof ${i + 1}`);
+            const jpgFallback = linkItem.img.replace(/\.png$/i, '.jpg');
+            return `
+              <a href="${linkItem.url}" target="_blank" rel="noopener" class="creative-thumb-link">
+                <img src="${linkItem.img}" alt="${labelText}" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='${jpgFallback}';}" />
+                <span class="creative-thumb-badge">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> ${labelText}
+                </span>
+              </a>
+            `;
+          })
+          .join('');
+        galleryCaptionEl.style.display = 'none';
+        galleryEl.style.display = 'grid';
+        galleryWrapperEl.style.display = 'block';
+      } else if (!savedProjImg && item.images && item.images.length > 0) {
+        modalImgWrapper.style.display = 'none';
+        galleryWrapperEl.className = '';
+        galleryEl.className = item.galleryClass || 'modal-gallery';
+        galleryEl.innerHTML = item.images
+          .map((src, i) => {
+            const altText = (item.imageAlts && item.imageAlts[i]) ? item.imageAlts[i] : `${data.title} - Minh chứng ${i + 1}`;
+            const jpgFallback = src.replace(/\.png$/i, '.jpg');
+            return `
+              <figure class="proof-figure">
+                <img src="${src}" alt="${altText}" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='${jpgFallback}';}" />
+                <figcaption class="proof-caption">${altText}</figcaption>
+              </figure>
+            `;
+          })
+          .join('');
+        galleryCaptionEl.style.display = 'none';
+        galleryEl.style.display = 'grid';
+        galleryWrapperEl.style.display = 'block';
+      } else {
+        galleryWrapperEl.style.display = 'none';
+        modalImg.onerror = function() {
+          if (item.fallbackImage && !this.dataset.triedFallback) {
+            this.dataset.triedFallback = '1';
+            this.src = item.fallbackImage;
+          } else {
+            this.onerror = null;
+            this.src = 'https://placehold.co/1000x520/161f33/f97316?text=Chua+tim+thay+anh+minh+chung';
+          }
+        };
+        delete modalImg.dataset.triedFallback;
+        modalImg.src = savedProjImg || item.image;
+        modalImgWrapper.style.display = 'block';
+      }
+
+      document.getElementById('modalTopMetrics').style.display = 'none';
+      document.getElementById('modalSec2List').style.display = 'none';
+      document.getElementById('modalSec3Bullets').style.display = 'none';
+      document.getElementById('modalExecutionSection').style.display = 'none';
+
+      document.getElementById('modalSec1Label').innerHTML = translations[currentLang].modal_challenge_lbl;
+      document.getElementById('modalSec2Label').innerHTML = translations[currentLang].modal_solution_lbl;
+      document.getElementById('modalSec3Label').innerHTML = translations[currentLang].modal_result_lbl;
+
+      document.getElementById('modalChallenge').textContent = data.challenge;
+      document.getElementById('modalSolution').textContent = data.solution;
+
+      const resultEl = document.getElementById('modalResult');
+      resultEl.textContent = data.result;
+      resultEl.style.display = 'block';
+      document.getElementById('modalAchievementsList').style.display = 'none';
+
+      modalBoxEl.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+      projectModal.classList.add('open');
+    };
+
+    window.openExpModal = function(index) {
+      activeProjectIndex = null;
+      const item = experienceDetails[index];
+      const data = item[currentLang];
+
+      document.getElementById('modalCategory').textContent = item.period;
+      document.getElementById('modalTitle').textContent = item.company;
+
+      const subRoleEl = document.getElementById('modalSubRole');
+      if (data.role) {
+        subRoleEl.textContent = data.role;
+        subRoleEl.style.display = 'block';
+      } else {
+        subRoleEl.style.display = 'none';
+      }
+
+      const modalImgWrapper = document.getElementById('modalImageWrapper');
+      const modalImg = document.getElementById('modalImage');
+      modalImg.src = '';
+      modalImgWrapper.style.display = 'none';
+
+      const topMetricsBox = document.getElementById('modalTopMetrics');
+      const topMetricsLabel = document.getElementById('modalTopMetricsLabel');
+      const topMetricsList = document.getElementById('modalTopMetricsList');
+      if (data.topMetrics && data.topMetrics.length > 0) {
+        topMetricsLabel.innerHTML = data.topMetricsTitle || (currentLang === 'vi'
+          ? "<i class='fa-solid fa-trophy'></i> Thành tựu chính"
+          : "<i class='fa-solid fa-trophy'></i> Key Achievements");
+        topMetricsList.innerHTML = data.topMetrics.map(m => `<li>${m}</li>`).join('');
+        topMetricsBox.style.display = 'block';
+      } else {
+        topMetricsBox.style.display = 'none';
+      }
+
+      const galleryWrapperEl = document.getElementById('modalGalleryWrapper');
+      const galleryEl = document.getElementById('modalGallery');
+      const galleryCaptionEl = document.getElementById('modalGalleryCaption');
+
+      if (item.imageLinks && item.imageLinks.length > 0) {
+        galleryWrapperEl.className = '';
+        galleryEl.className = item.galleryClass || 'modal-gallery';
+        galleryEl.innerHTML = item.imageLinks
+          .map((linkItem, i) => {
+            const labelText = currentLang === 'vi'
+              ? (linkItem.labelVi || linkItem.label || `Minh chứng ${i + 1}`)
+              : (linkItem.labelEn || linkItem.label || `Proof ${i + 1}`);
+            const jpgFallback = linkItem.img.replace(/\.png$/i, '.jpg');
+            return `
+              <a href="${linkItem.url}" target="_blank" rel="noopener" class="creative-thumb-link">
+                <img src="${linkItem.img}" alt="${labelText}" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='${jpgFallback}';}" />
+                <span class="creative-thumb-badge">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> ${labelText}
+                </span>
+              </a>
+            `;
+          })
+          .join('');
+        galleryCaptionEl.style.display = 'none';
+        galleryEl.style.display = 'grid';
+        galleryWrapperEl.style.display = 'block';
+      } else if (item.images && item.images.length > 0) {
+        if (data.galleryCaption) {
+          galleryWrapperEl.className = 'proof-group-box';
+          galleryEl.innerHTML = item.images
+            .map((src, i) => {
+              const altText = (item.imageAlts && item.imageAlts[i]) ? item.imageAlts[i] : data.galleryCaption;
+              return `<img src="${src}" alt="${altText}" />`;
+            })
+            .join('');
+          galleryCaptionEl.textContent = data.galleryCaption;
+          galleryCaptionEl.style.display = 'block';
+        } else {
+          galleryWrapperEl.className = '';
+          galleryEl.className = item.galleryClass || 'modal-gallery';
+          galleryEl.innerHTML = item.images
+            .map((src, i) => {
+              const altText = (item.imageAlts && item.imageAlts[i]) ? item.imageAlts[i] : `${item.company} - Minh chứng ${i + 1}`;
+              return `
+                <figure class="proof-figure">
+                  <img src="${src}" alt="${altText}" />
+                  <figcaption class="proof-caption">${altText}</figcaption>
+                </figure>
+              `;
+            })
+            .join('');
+          galleryCaptionEl.style.display = 'none';
+        }
+        galleryEl.style.display = 'grid';
+        galleryWrapperEl.style.display = 'block';
+      } else {
+        galleryWrapperEl.style.display = 'none';
+      }
+
+      document.getElementById('modalSec1Label').innerHTML = currentLang === 'vi'
+        ? "<i class='fa-solid fa-briefcase'></i> Mô tả vai trò & Bối cảnh"
+        : "<i class='fa-solid fa-briefcase'></i> Role Description & Context";
+      document.getElementById('modalChallenge').textContent = data.description;
+
+      document.getElementById('modalSec2Label').innerHTML = data.sec2Title || (currentLang === 'vi'
+        ? "<i class='fa-solid fa-list-check'></i> Nhiệm vụ chuyên môn chính"
+        : "<i class='fa-solid fa-list-check'></i> Key Responsibilities");
+      document.getElementById('modalSolution').textContent = data.responsibilities;
+
+      const sec2ListEl = document.getElementById('modalSec2List');
+      if (data.sec2Bullets && data.sec2Bullets.length > 0) {
+        sec2ListEl.innerHTML = data.sec2Bullets.map(b => `<li>${b}</li>`).join('');
+        sec2ListEl.style.display = 'flex';
+      } else {
+        sec2ListEl.style.display = 'none';
+      }
+
+      document.getElementById('modalResult').style.display = 'none';
+      const achListEl = document.getElementById('modalAchievementsList');
+      const sec3BulletsEl = document.getElementById('modalSec3Bullets');
+
+      if (data.sec3Bullets && data.sec3Bullets.length > 0) {
+        document.getElementById('modalSec3Label').innerHTML = data.sec3Title;
+        achListEl.style.display = 'none';
+        sec3BulletsEl.innerHTML = data.sec3Bullets.map(b => `<li>${b}</li>`).join('');
+        sec3BulletsEl.style.display = 'flex';
+      } else {
+        document.getElementById('modalSec3Label').innerHTML = currentLang === 'vi'
+          ? "<i class='fa-solid fa-trophy'></i> Thành tựu nổi bật đạt được"
+          : "<i class='fa-solid fa-trophy'></i> Key Achievements";
+        sec3BulletsEl.style.display = 'none';
+        achListEl.innerHTML = data.achievements.map(ach => `<li>${ach}</li>`).join('');
+        achListEl.style.display = 'flex';
+      }
+
+      const execSectionEl = document.getElementById('modalExecutionSection');
+      if (data.execution) {
+        const ex = data.execution;
+        const adsHtml = ex.adsSharedCaption
+          ? `
+            <div class="proof-group-box" style="margin: 0.75rem 0 0;">
+              <div class="ads-grid-4">
+                ${ex.adsImages.map((src, i) => {
+                  const altText = (ex.adsAlts && ex.adsAlts[i]) ? ex.adsAlts[i] : ex.adsSharedCaption;
+                  return `<img src="${src}" alt="${altText}" />`;
+                }).join('')}
+              </div>
+              <div class="proof-group-caption">${ex.adsSharedCaption}</div>
+            </div>
+          `
+          : `
+            <div class="ads-grid-4">
+              ${ex.adsImages.map((src, i) => {
+                const altText = (ex.adsAlts && ex.adsAlts[i]) ? ex.adsAlts[i] : `Ads Manager ${i + 1}`;
+                return `
+                  <figure class="proof-figure">
+                    <img src="${src}" alt="${altText}" />
+                    <figcaption class="proof-caption">${altText}</figcaption>
+                  </figure>
+                `;
+              }).join('')}
+            </div>
+          `;
+        const testingHtml = ex.testingItems
+          .map(t => `<li>${t}</li>`)
+          .join('');
+        const thumbsHtml = ex.creativeThumbs
+          .map((item, i) => `
+            <a href="${item.url}" target="_blank" rel="noopener" class="creative-thumb-link">
+              <img src="${item.img}" alt="Creative ${i + 1}" />
+              <span class="creative-thumb-badge">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> ${item.label}
+              </span>
+            </a>
+          `)
+          .join('');
+        const optStepsHtml = ex.optSteps
+          ? ex.optSteps
+              .map(step => `
+                <div class="opt-step-card">
+                  <span class="opt-step-num">${step.num}.</span>
+                  <span class="opt-step-text">${step.text}</span>
+                </div>
+              `)
+              .join('')
+          : '';
+        const lpItemsHtml = ex.lpItems
+          ? ex.lpItems.map(item => `<li>${item}</li>`).join('')
+          : '';
+        const lpImagesHtml = ex.lpImages
+          ? ex.lpImages
+              .map((item, i) => {
+                if (typeof item === 'object' && item.url) {
+                  return `
+                    <a href="${item.url}" target="_blank" rel="noopener" class="creative-thumb-link">
+                      <img src="${item.img}" alt="${item.label || `Landing Page ${i + 1}`}" />
+                      <span class="creative-thumb-badge">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> ${item.label}
+                      </span>
+                    </a>
+                  `;
+                }
+                return `<img src="${item}" alt="Landing Page & Tracking ${i + 1}" />`;
+              })
+              .join('')
+          : '';
+        const automationHtml = ex.automation
+          ? `
+          <div class="exec-sub-block" style="margin-top: 1rem; margin-bottom: 0; border-color: rgba(249, 115, 22, 0.35);">
+            <h5><i class="fa-solid fa-robot"></i> ${ex.automation.title}</h5>
+            <p>${ex.automation.desc}</p>
+            <div style="display: flex; flex-direction: column; gap: 0.9rem; margin-top: 0.75rem;">
+              ${ex.automation.apps.map(app => `
+                <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 0.75rem; padding: 1rem;">
+                  <div style="font-weight: 700; font-size: 0.92rem; color: var(--accent-orange); margin-bottom: 0.35rem;">
+                    ${app.name}
+                  </div>
+                  ${app.desc ? `<p style="font-size: 0.88rem; margin-bottom: 0.5rem;">${app.desc}</p>` : ''}
+                  ${app.bullets && app.bullets.length > 0 ? `
+                    <ul class="modal-sub-list">
+                      ${app.bullets.map(b => `<li>${b}</li>`).join('')}
+                    </ul>
+                  ` : ''}
+                  ${app.images && app.images.length > 0 ? `
+                    <div class="${app.gridClass || 'ads-grid-4'}">
+                      ${app.images.map((src, idx) => {
+                        const altText = (app.imageAlts && app.imageAlts[idx]) ? app.imageAlts[idx] : `${app.name} - ${idx + 1}`;
+                        return `
+                          <figure class="proof-figure">
+                            <img src="${src}" alt="${altText}" />
+                            <figcaption class="proof-caption">${altText}</figcaption>
+                          </figure>
+                        `;
+                      }).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          `
+          : '';
+
+        execSectionEl.innerHTML = `
+          <h4>${ex.heading}</h4>
+          <div class="exec-sub-block">
+            <h5><i class="fa-solid fa-layer-group"></i> ${ex.campaignsTitle}</h5>
+            ${adsHtml}
+          </div>
+          <div class="exec-sub-block">
+            <h5><i class="fa-solid fa-wand-magic-sparkles"></i> ${ex.creativeTitle}</h5>
+            <p>${ex.creativeDesc}</p>
+            <div class="exec-testing-label">${ex.testingLabel}</div>
+            <ul class="modal-sub-list">${testingHtml}</ul>
+            <div class="creative-grid-3">${thumbsHtml}</div>
+          </div>
+          ${optStepsHtml ? `
+          <div class="exec-sub-block">
+            <h5><i class="fa-solid fa-arrows-spin"></i> ${ex.optProcessTitle}</h5>
+            <div class="opt-flow-grid">${optStepsHtml}</div>
+          </div>
+          ` : ''}
+          ${ex.lpTitle ? `
+          <div class="exec-sub-block">
+            <h5><i class="fa-solid fa-laptop-code"></i> ${ex.lpTitle}</h5>
+            <p>${ex.lpDesc}</p>
+            <ul class="modal-sub-list">${lpItemsHtml}</ul>
+            <div class="lp-grid-3">${lpImagesHtml}</div>
+          </div>
+          ` : ''}
+          ${automationHtml}
+        `;
+        execSectionEl.style.display = 'block';
+      } else {
+        execSectionEl.style.display = 'none';
+      }
+
+      modalBoxEl.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+      projectModal.classList.add('open');
+    };
+
+    closeModalBtn.addEventListener('click', closeFullModal);
+
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) {
+        closeFullModal();
+      }
+    });
+
+    // 9B. LIGHTBOX PHÓNG TO TẤT CẢ HÌNH ẢNH KHI CLICK + LƯỚT XEM THEO NHÓM
+    const imageLightbox = document.getElementById('imageLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+    const lightboxPrevBtn = document.getElementById('lightboxPrevBtn');
+    const lightboxNextBtn = document.getElementById('lightboxNextBtn');
+
+    let lightboxGroup = [];
+    let lightboxCurrentIndex = 0;
+
+    function renderLightboxSlide() {
+      if (!lightboxGroup.length) return;
+      const current = lightboxGroup[lightboxCurrentIndex];
+      lightboxImg.src = current.src;
+
+      const counterPrefix = lightboxGroup.length > 1
+        ? `[${lightboxCurrentIndex + 1} / ${lightboxGroup.length}] `
+        : '';
+      const fallbackHint = currentLang === 'vi'
+        ? 'Nhấn ESC hoặc click ra ngoài để đóng'
+        : 'Press ESC or click outside to close';
+
+      lightboxCaption.textContent = current.caption
+        ? `${counterPrefix}${current.caption}`
+        : `${counterPrefix}${fallbackHint}`;
+      lightboxCaption.style.display = 'block';
+
+      if (lightboxGroup.length > 1) {
+        lightboxPrevBtn.classList.add('visible');
+        lightboxNextBtn.classList.add('visible');
+      } else {
+        lightboxPrevBtn.classList.remove('visible');
+        lightboxNextBtn.classList.remove('visible');
+      }
+    }
+
+    window.navigateLightbox = function(step) {
+      if (lightboxGroup.length <= 1) return;
+      lightboxCurrentIndex = (lightboxCurrentIndex + step + lightboxGroup.length) % lightboxGroup.length;
+      renderLightboxSlide();
+    };
+
+    window.openImageLightbox = function(src, altText, groupList = null, startIndex = 0) {
+      if (!src) return;
+      if (groupList && groupList.length > 0) {
+        lightboxGroup = groupList;
+        lightboxCurrentIndex = startIndex;
+      } else {
+        lightboxGroup = [{ src, caption: altText || '' }];
+        lightboxCurrentIndex = 0;
+      }
+      renderLightboxSlide();
+      imageLightbox.classList.add('open');
+    };
+
+    lightboxPrevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      navigateLightbox(-1);
+    });
+
+    lightboxNextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      navigateLightbox(1);
+    });
+
+    // Lắng nghe click trên mọi hình ảnh minh chứng (gom nhóm tự động theo từng cụm ảnh)
+    document.addEventListener('click', (e) => {
+      const clickedImg = e.target.closest('img');
+      if (!clickedImg) return;
+      if (clickedImg.id === 'lightboxImg' || clickedImg.id === 'avatarPreview') return;
+      if (clickedImg.closest('.creative-thumb-link')) return;
+
+      e.stopPropagation();
+
+      const groupContainer = clickedImg.closest('.modal-gallery, .ads-grid-4, .lp-grid-3');
+      if (groupContainer) {
+        const groupImgs = Array.from(groupContainer.querySelectorAll('img')).filter(
+          img => !img.closest('.creative-thumb-link')
+        );
+        const groupList = groupImgs.map(img => ({
+          src: img.src,
+          caption: img.alt || ''
+        }));
+        const startIdx = Math.max(0, groupImgs.indexOf(clickedImg));
+        openImageLightbox(clickedImg.src, clickedImg.alt, groupList, startIdx);
+      } else {
+        openImageLightbox(clickedImg.src, clickedImg.alt);
+      }
+    });
+
+    closeLightboxBtn.addEventListener('click', () => {
+      imageLightbox.classList.remove('open');
+    });
+
+    imageLightbox.addEventListener('click', (e) => {
+      if (e.target === imageLightbox) {
+        imageLightbox.classList.remove('open');
+      }
+    });
+
+    // Hỗ trợ vuốt trái/phải trên thiết bị cảm ứng khi đang mở Lightbox
+    let touchStartX = 0;
+    imageLightbox.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    imageLightbox.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 45) {
+        navigateLightbox(diff > 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    document.addEventListener('keydown', (e) => {
+      if (imageLightbox.classList.contains('open')) {
+        if (e.key === 'Escape') {
+          imageLightbox.classList.remove('open');
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          navigateLightbox(1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          navigateLightbox(-1);
+        }
+      } else if (e.key === 'Escape' && projectModal.classList.contains('open')) {
+        closeFullModal();
+      }
+    });
+
+    // 10. COPY NHANH EMAIL / SĐT (DÙNG EXEC-COMMAND TƯƠNG THÍCH MỌI IFRAME)
+    window.copyText = function(text, btnEl) {
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const originalHTML = btnEl.innerHTML;
+      btnEl.innerHTML = `<i class="fa-solid fa-check"></i> Copied`;
+      setTimeout(() => {
+        btnEl.innerHTML = originalHTML;
+      }, 1800);
+    };
+  </script>
+</body>
+</html>
