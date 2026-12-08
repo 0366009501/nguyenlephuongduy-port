@@ -1585,6 +1585,18 @@
       display: block;
     }
 
+    .lp-edit-showcase {
+      margin-top: 1.15rem;
+    }
+
+    .lp-edit-showcase img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: contain;
+      background-color: var(--bg-main);
+      display: block;
+    }
+
     /* Hiệu ứng con trỏ & hover cho tất cả ảnh có thể phóng to */
     .zoomable-img,
     .project-thumb img,
@@ -1999,8 +2011,8 @@
 
         <div class="stat-card">
           <div class="stat-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
-          <div class="stat-number" data-target="2.1" data-decimals="1" data-suffix="x">2.1x</div>
-          <div class="stat-label" data-i18n="stat_2">ROAS trung bình chiến dịch</div>
+          <div class="stat-number" data-target="2.5" data-decimals="1" data-prefix="2.1x - " data-suffix="x">2.1x - 2.5x</div>
+          <div class="stat-label" data-i18n="stat_2">CIR trung bình</div>
         </div>
 
         <div class="stat-card">
@@ -2161,6 +2173,18 @@
             <p class="edu-desc" data-i18n="edu_course_desc">
               Chuyên sâu kỹ thuật tối ưu quảng cáo Facebook Ads, phân tích phễu chuyển đổi và tối ưu ngân sách.
             </p>
+            <div class="cert-proof-group">
+              <button type="button" class="cert-proof-btn" onclick="openImageLightbox('COMPLETE KSTUDY COURSE.png', 'Hoàn thành Khóa học Thực chiến Meta Fishing – KStudy Khóa 4', [{src: 'COMPLETE KSTUDY COURSE.png', caption: 'Hoàn thành Khóa học Thực chiến Meta Fishing – KStudy Khóa 4'}, {src: 'KSTUDY COMMUNITY.png', caption: 'Cộng đồng Học viên Thực chiến KStudy'}], 0)">
+                <i class="fa-solid fa-certificate"></i>
+                <span data-i18n="btn_proof_kstudy_course">Khóa học Meta Fishing</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </button>
+              <button type="button" class="cert-proof-btn" onclick="openImageLightbox('KSTUDY COMMUNITY.png', 'Cộng đồng Học viên Thực chiến KStudy', [{src: 'COMPLETE KSTUDY COURSE.png', caption: 'Hoàn thành Khóa học Thực chiến Meta Fishing – KStudy Khóa 4'}, {src: 'KSTUDY COMMUNITY.png', caption: 'Cộng đồng Học viên Thực chiến KStudy'}], 1)">
+                <i class="fa-solid fa-users"></i>
+                <span data-i18n="btn_proof_kstudy_comm">Cộng đồng KStudy</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </button>
+            </div>
           </div>
 
           <div class="edu-card">
@@ -2224,6 +2248,36 @@
           </div>
 
           <div class="cert-item">
+            <div class="cert-icon"><i class="fa-solid fa-bullhorn"></i></div>
+            <div class="cert-info">
+              <h4>Digital Marketing Certified — HubSpot Academy</h4>
+              <p data-i18n="cert_3">Hoàn thành xuất sắc với điểm số <strong>57/60</strong> — Tư duy Inbound &amp; Chiến lược số.</p>
+              <div class="cert-proof-group">
+                <button type="button" class="cert-proof-btn" onclick="openImageLightbox('chungchihubspot.png', 'Chứng chỉ Digital Marketing Certified — HubSpot Academy (57/60)')">
+                  <i class="fa-solid fa-certificate"></i>
+                  <span data-i18n="btn_proof_hubspot">Xem chứng chỉ HubSpot</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-item">
+            <div class="cert-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <div class="cert-info">
+              <h4>Google Analytics Certification — Google Skillshop</h4>
+              <p data-i18n="cert_ga">Phân tích lưu lượng truy cập website, đo lường chuyển đổi và tối ưu hiệu suất chiến dịch trên GA4.</p>
+              <div class="cert-proof-group">
+                <button type="button" class="cert-proof-btn" onclick="openImageLightbox('chung chi google analytics.png', 'Chứng chỉ Google Analytics Certification — Google Skillshop')">
+                  <i class="fa-solid fa-certificate"></i>
+                  <span data-i18n="btn_proof_ga">Xem chứng chỉ Google Analytics</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-item">
             <div class="cert-icon"><i class="fa-solid fa-file-excel"></i></div>
             <div class="cert-info">
               <h4>Microsoft Office Specialist (MOS)</h4>
@@ -2270,7 +2324,7 @@
         <!-- Dự án 1 -->
         <article class="project-card" data-category="performance">
           <div class="project-thumb">
-            <img src="https://placehold.co/600x400/1e3a8a/ffffff?text=Facebook+Ads+ROAS+2.1x" alt="Facebook Ads MiinSkin & Pekah" />
+            <img src="https://placehold.co/600x400/1e3a8a/ffffff?text=Facebook+Ads+ROAS+2.3x" alt="Facebook Ads MiinSkin & Pekah" />
             <div class="project-overlay">
               <span class="project-category-badge">Performance Ads</span>
             </div>
@@ -2278,11 +2332,11 @@
           <div class="project-body">
             <h3 class="project-title" data-i18n="p1_title">Tối ưu Hiệu suất Facebook Ads — MiinSkin &amp; Pekah</h3>
             <p class="project-summary" data-i18n="p1_desc">
-              Quản lý ngân sách 80–100 triệu/tháng cho chiến dịch Sales &amp; Messages, duy trì ROAS 2.1x (CIR ~48%) và tối ưu chi phí tin nhắn còn 12.000đ/mess.
+              Quản lý ngân sách 80–100 triệu/tháng cho chiến dịch Sales &amp; Messages, duy trì ROAS 2.3x (CIR dưới 48%) và tối ưu chi phí tin nhắn còn 12.000đ/mess.
             </p>
             <div class="project-tags">
               <span class="tag">Meta Ads Manager</span>
-              <span class="tag">ROAS 2.1x</span>
+              <span class="tag">ROAS 2.3x</span>
               <span class="tag">12k/Mess</span>
             </div>
             <button class="btn-proof" onclick="openProjectModal(0)">
@@ -2343,22 +2397,22 @@
         </article>
 
         <!-- Dự án 4 -->
-        <article class="project-card" data-category="content">
+        <article class="project-card" data-category="performance">
           <div class="project-thumb">
-            <img src="https://placehold.co/600x400/312e81/f97316?text=40%2B+Videos+%26+%2B375%25+Maps" alt="Jotun Studio Content & Local SEO" />
+            <img src="https://placehold.co/600x400/1e3a8a/f97316?text=MiinSkin+Laos+Market" alt="Triển khai MiinSkin tại thị trường Lào" />
             <div class="project-overlay">
-              <span class="project-category-badge">Content &amp; Local SEO</span>
+              <span class="project-category-badge">Cross-Border Market</span>
             </div>
           </div>
           <div class="project-body">
-            <h3 class="project-title" data-i18n="p4_title">Chiến dịch Video Đa Kênh &amp; Google Maps — Jotun Studio</h3>
+            <h3 class="project-title" data-i18n="p4_title">Triển khai Thương hiệu MiinSkin tại Thị trường Lào</h3>
             <p class="project-summary" data-i18n="p4_desc">
-              Sản xuất 40+ video ngắn trên TikTok, Reels, Shorts đạt 3.000+ organic views; tăng +375% đánh giá Google Maps và tổ chức 2 Mini Talkshow 30–50 khách.
+              Hoạch định và triển khai chiến dịch Digital Marketing mở rộng thị trường Lào cho thương hiệu mỹ phẩm MiinSkin, bản địa hóa nội dung và tối ưu hiệu suất chuyển đổi.
             </p>
             <div class="project-tags">
-              <span class="tag">Short-form Video</span>
-              <span class="tag">Google Maps SEO</span>
-              <span class="tag">Mini Talkshow</span>
+              <span class="tag">MiinSkin Laos</span>
+              <span class="tag">Cross-Border Ads</span>
+              <span class="tag">Market Expansion</span>
             </div>
             <button class="btn-proof" onclick="openProjectModal(3)">
               <i class="fa-solid fa-eye"></i>
@@ -2748,7 +2802,7 @@
         about_title: "Về tôi",
         about_desc: "Tốt nghiệp chuyên ngành Quản trị Marketing tại Đại học Tài chính - Marketing (UFM) với GPA 3.59/4.0, tôi có hơn 1.5 năm kinh nghiệm thực chiến triển khai Performance Marketing, Content Marketing và vận hành Digital Marketing đa kênh. Thế mạnh của tôi là tư duy phân tích dữ liệu, tối ưu tỷ lệ chuyển đổi (CRO) và tiên phong ứng dụng AI, Marketing Automation vào quy trình vận hành nhằm tiết kiệm chi phí nhân sự và bứt phá doanh thu bền vững cho doanh nghiệp.",
         stat_1: "Ngân sách Ads quản lý",
-        stat_2: "ROAS trung bình chiến dịch",
+        stat_2: "ROAS trung bình",
         stat_3: "Tỷ lệ chuyển đổi Landing Page",
         stat_4: "Tối ưu Cost Per Message",
         exp_sub: "HÀNH TRÌNH THỰC CHIẾN",
@@ -2782,11 +2836,15 @@
         cert_1: "Kỹ năng Listening & Reading — Đọc hiểu tài liệu chuyên ngành & làm việc quốc tế.",
         cert_2: "Thành thạo 4 kỹ năng: Nghe, Nói, Đọc, Viết theo khung tham chiếu Châu Âu.",
         cert_3: "Hoàn thành xuất sắc với điểm số <strong>57/60</strong> — Tư duy Inbound & Chiến lược số.",
+        cert_ga: "Phân tích lưu lượng truy cập website, đo lường chuyển đổi và tối ưu hiệu suất chiến dịch trên GA4.",
         cert_4: "Chứng chỉ quốc tế Word & Excel — Xử lý dữ liệu và lập báo cáo chuyên nghiệp.",
         btn_proof_degree: "Xem bằng tốt nghiệp",
+        btn_proof_kstudy_course: "Khóa học Meta Fishing",
+        btn_proof_kstudy_comm: "Cộng đồng KStudy",
         btn_proof_toeic: "Xem chứng chỉ TOEIC",
         btn_proof_aptis: "Xem chứng chỉ APTIS",
         btn_proof_hubspot: "Xem chứng chỉ HubSpot",
+        btn_proof_ga: "Xem chứng chỉ Google Analytics",
         btn_proof_excel: "Chứng chỉ Excel",
         btn_proof_word: "Chứng chỉ Word",
         btn_close_modal: "Đóng",
@@ -2798,13 +2856,13 @@
         filter_content: "Content & Branding",
         btn_view_proof: "Xem minh chứng / Chi tiết",
         p1_title: "Tối ưu Hiệu suất Facebook Ads — MiinSkin & Pekah",
-        p1_desc: "Quản lý ngân sách 80–100 triệu/tháng cho chiến dịch Sales & Messages, duy trì ROAS 2.1x (CIR ~48%) và tối ưu chi phí tin nhắn còn 12.000đ/mess.",
+        p1_desc: "Quản lý ngân sách 80–100 triệu/tháng cho chiến dịch Sales & Messages, duy trì ROAS 2.3x (CIR dưới 48%) và tối ưu chi phí tin nhắn còn 12.000đ/mess.",
         p2_title: "Hệ thống Marketing Automation & Báo cáo API Real-time",
         p2_desc: "Tự động hóa đổ dữ liệu Ads Manager theo thời gian thực qua API, triển khai AI Agent đăng bài, Mini App Seeding và tự động gửi báo cáo tuần/quý.",
         p3_title: "Tối ưu Chuyển đổi Webshop & 5+ Landing Page",
         p3_desc: "Thiết kế & tối ưu trải nghiệm 5+ Landing Page bán hàng đạt tỷ lệ chuyển đổi (CR) 22.9%; vận hành 2 Webshop tăng trưởng doanh thu +15% với CIR chỉ 13%.",
-        p4_title: "Chiến dịch Video Đa Kênh & Google Maps — Jotun Studio",
-        p4_desc: "Sản xuất 40+ video ngắn trên TikTok, Reels, Shorts đạt 3.000+ organic views; tăng +375% đánh giá Google Maps và tổ chức 2 Mini Talkshow 30–50 khách.",
+        p4_title: "Triển khai Thương hiệu MiinSkin tại Thị trường Lào",
+        p4_desc: "Hoạch định và triển khai chiến dịch Digital Marketing mở rộng thị trường Lào cho thương hiệu mỹ phẩm MiinSkin, bản địa hóa nội dung và tối ưu hiệu suất chuyển đổi.",
         p5_title: "Xây dựng Thương hiệu & Tổ chức Workshop — Garden Terra",
         p5_desc: "Xây dựng CIP Logo, tăng trưởng Fanpage Organic +700% (50 lên 400+ followers), phát triển TikTok 1.200+ followers và tổ chức 2 Workshop ngân sách 5 triệu.",
         p6_title: "Phát triển Ứng dụng Meta for Developers & Graph API",
@@ -2850,51 +2908,55 @@
         hero_cta_contact: "Download CV / Hire Me",
         about_sub: "PROFILE SUMMARY",
         about_title: "About Me",
-        about_desc: "Graduated in Marketing Management from University of Finance - Marketing (UFM) with a GPA of 3.59/4.0, I bring over 1.5 years of hands-on experience in Performance Marketing, Content Marketing, and multi-channel Digital operations. My core strengths lie in data analytics, Conversion Rate Optimization (CRO), and pioneering AI & Marketing Automation workflows to reduce operational costs and scale sustainable business revenue.",
-        stat_1: "Monthly Ad Spend Managed",
-        stat_2: "Average Campaign ROAS",
+        about_desc: "Graduated in Marketing Management from the University of Finance - Marketing (UFM) with a 3.59/4.0 GPA, I bring over 1.5 years of hands-on experience in Performance Marketing, Content Marketing, and multi-channel Digital Marketing operations. My core strengths lie in data-driven analytics, Conversion Rate Optimization (CRO), and pioneering AI & Marketing Automation workflows to reduce operational overhead and drive sustainable revenue growth.",
+        stat_1: "Ad Budget Managed",
+        stat_2: "Average ROAS",
         stat_3: "Landing Page Conversion Rate",
         stat_4: "Optimized Cost Per Message",
-        exp_sub: "CAREER JOURNEY",
+        exp_sub: "HANDS-ON JOURNEY",
         exp_title: "Work Experience",
-        exp_1_ctx: "Managed Digital Marketing operations for 2 cosmetic brands: MiinSkin & Pekah",
-        exp_1_b1: "<span class='highlight-metric'>Facebook Ads (Sales & Messages):</span> Managed <span class='highlight-metric'>80–100M VND/month</span> ad spend, maintaining consistent performance with <span class='highlight-metric'>~48% CIR and 2.1x ROAS</span>; optimized average cost per message down to <span class='highlight-metric'>12,000 VND/mess</span>.",
-        exp_1_b2: "<span class='highlight-metric'>Webshop & Landing Page CRO:</span> Grew Webshop revenue by <span class='highlight-metric'>+15%</span> while maintaining CIR at <span class='highlight-metric'>13%</span>; built and optimized 5+ Landing Pages achieving a <span class='highlight-metric'>22.9% conversion rate</span>.",
-        exp_1_b3: "<span class='highlight-metric'>Marketing Automation & AI:</span> Built real-time Ads Manager API reporting pipelines, automated social posting via AI Agents, automated seeding via Mini Apps, and scheduled weekly/quarterly automated reports to boost Ads Team productivity.",
-        exp_2_ctx: "Tier-1 Distributor of Dulux – Jotun Paints (Construction Materials Industry)",
+        exp_1_ctx: "Managed end-to-end Digital Marketing for two cosmetic brands: MiinSkin & Pekah",
+        exp_1_b1: "<span class='highlight-metric'>Facebook Sales & Messages Ads:</span> Managed <span class='highlight-metric'>80–100M VND/month</span> ad spend, maintaining stable performance at <span class='highlight-metric'>~48% CIR, 2.1x ROAS</span>; optimized average Cost Per Message down to <span class='highlight-metric'>12,000 VND/mess</span>.",
+        exp_1_b2: "<span class='highlight-metric'>Webshop & Landing Page Operations:</span> Grew Webshop revenue by <span class='highlight-metric'>+15%</span> while keeping CIR at <span class='highlight-metric'>13%</span>; built and optimized 5+ Landing Pages reaching a <span class='highlight-metric'>22.9% conversion rate</span>.",
+        exp_1_b3: "<span class='highlight-metric'>Marketing Automation & AI:</span> Built real-time Ads Manager API reporting dashboards, automated posting via AI Agents, semi-automated Page seeding via Mini Apps, and scheduled weekly/quarterly email reports.",
+        exp_2_ctx: "Tier-1 Dulux – Jotun Paint Distributor (Construction Materials Industry)",
         exp_2_b1: "<span class='highlight-metric'>Content Strategy & Short Videos:</span> Planned monthly Content Pillars/Angles; produced <span class='highlight-metric'>40+ videos</span> across Facebook, TikTok, and YouTube generating <span class='highlight-metric'>3,000+ organic views</span>.",
-        exp_2_b2: "<span class='highlight-metric'>Local SEO Growth:</span> Boosted <span class='highlight-metric'>Google Maps reviews by +375%</span> through customer engagement and point-of-sale promotional campaigns.",
-        exp_2_b3: "<span class='highlight-metric'>B2B Event Execution:</span> Scripted, coordinated logistics, and successfully hosted <span class='highlight-metric'>2 Mini Talkshows</span> for 30–50 contractors and builders.",
-        exp_3_ctx: "Aquascaping Terrarium & Green Space Startup",
-        exp_3_b1: "<span class='highlight-metric'>Brand Identity Building:</span> Co-developed the Corporate Identity Program (CIP Logo) and established multi-channel social communication guidelines from scratch.",
-        exp_3_b2: "<span class='highlight-metric'>Organic Community Growth:</span> Grew Fanpage organically from 50 to <span class='highlight-metric'>400+ followers (+700%)</span> in 3 months; scaled TikTok channel to <span class='highlight-metric'>1,200+ followers</span>.",
-        exp_3_b3: "<span class='highlight-metric'>Experiential Workshops:</span> Planned and executed <span class='highlight-metric'>2 Workshops</span> (20–30 attendees/session) within a lean budget of ~5M VND per event.",
-        exp_click_hint: "<i class='fa-regular fa-images'></i> Click to view detailed description, achievements & photos",
-        edu_sub: "ACADEMIC BACKGROUND",
+        exp_2_b2: "<span class='highlight-metric'>Local SEO Growth:</span> Boosted <span class='highlight-metric'>+375% positive reviews on Google Maps</span> through interactive in-store customer engagement campaigns.",
+        exp_2_b3: "<span class='highlight-metric'>B2B Event Execution:</span> Scripted, coordinated logistics, and hosted <span class='highlight-metric'>2 Mini Talkshows</span> for 30–50 B2B contractors and builders.",
+        exp_3_ctx: "Aquascaping Terrarium & Green Living Startup",
+        exp_3_b1: "<span class='highlight-metric'>Brand Identity Development:</span> Co-designed the Corporate Identity Program (CIP Logo) and shaped multi-channel brand storytelling from day one.",
+        exp_3_b2: "<span class='highlight-metric'>Organic Community Growth:</span> Scaled Fanpage from 50 to <span class='highlight-metric'>400+ followers (+700%)</span> in 3 months; grew TikTok channel to <span class='highlight-metric'>1,200+ followers</span>.",
+        exp_3_b3: "<span class='highlight-metric'>Experiential Workshops:</span> Planned and executed <span class='highlight-metric'>2 Workshops</span> (20–30 attendees/session) within an optimized ~5M VND/event budget.",
+        exp_click_hint: "<i class='fa-regular fa-images'></i> Click to view detailed description, achievements & proof",
+        edu_sub: "KNOWLEDGE FOUNDATION",
         edu_title: "Education & Awards",
-        edu_col_1: "Education & Honors",
+        edu_col_1: "Education & Awards",
         edu_uni_name: "University of Finance – Marketing (UFM)",
-        edu_uni_desc: "Bachelor of Marketing Management — <strong>GPA: 3.59 / 4.0 (Very Good)</strong>",
-        edu_course_name: "Meta Fishing Practical Course – KStudy Cohort 4",
-        edu_course_desc: "Advanced training in Facebook Ads optimization, conversion funnel analytics, and budget scaling.",
-        edu_awards_tag: "Honors & Awards",
-        award_1: "<strong>Student of 5 Merits</strong> — University of Finance – Marketing (2025)",
-        award_1_5: "<strong>Excellent Student of the Full Course</strong> Title (2024 – 2025)",
+        edu_uni_desc: "Bachelor of Marketing Management — <strong>GPA: 3.59 / 4.0 (Distinction)</strong>",
+        edu_course_name: "Meta Fishing Practical Course – KStudy Batch 4",
+        edu_course_desc: "Advanced Facebook Ads optimization, conversion funnel analytics, and budget scaling.",
+        edu_awards_tag: "Honors & Key Awards",
+        award_1: "<strong>Five-Good Student</strong> Title at University of Finance – Marketing (2025)",
+        award_1_5: "<strong>Excellent Student of the Academic Year</strong> Title (2024 – 2025)",
         award_2: "<strong>Talented Marketing Strategist</strong> Award (2024)",
-        award_3: "Active Contributor — Faculty of Marketing Youth Union & Student Association (2023)",
-        edu_col_2: "Certifications & Languages",
-        cert_1: "Listening & Reading — Proficient in reading industry documentation & international communication.",
-        cert_2: "CEFR B2 certified across all 4 skills: Listening, Speaking, Reading, and Writing.",
-        cert_3: "Graduated with a score of <strong>57/60</strong> — Inbound methodology & digital strategy.",
-        cert_4: "International Word & Excel certification — Data processing & professional reporting.",
+        award_3: "Active Contributor to Youth Union – Marketing Faculty Association at UFM (2023)",
+        edu_col_2: "Professional & Language Certifications",
+        cert_1: "Listening & Reading Skills — Proficient in reading industry materials & international communication.",
+        cert_2: "Proficient across all 4 skills (Listening, Speaking, Reading, Writing) under CEFR standards.",
+        cert_3: "Graduated with honors scoring <strong>57/60</strong> — Inbound methodology & digital strategy.",
+        cert_ga: "Website traffic analytics, conversion tracking, and campaign performance optimization on GA4.",
+        cert_4: "International Word & Excel certifications — Data processing and professional reporting.",
         btn_proof_degree: "View Bachelor's Degree",
+        btn_proof_kstudy_course: "Meta Fishing Course",
+        btn_proof_kstudy_comm: "KStudy Community",
         btn_proof_toeic: "View TOEIC Certificate",
         btn_proof_aptis: "View APTIS Certificate",
         btn_proof_hubspot: "View HubSpot Certificate",
+        btn_proof_ga: "View Google Analytics Certificate",
         btn_proof_excel: "Excel Certificate",
         btn_proof_word: "Word Certificate",
         btn_close_modal: "Close",
-        proj_sub: "CASE STUDIES & PROVEN METRICS",
+        proj_sub: "CASE STUDIES & REAL PROOF",
         proj_title: "Projects & Proof",
         filter_all: "All (6)",
         filter_perf: "Performance & Web",
@@ -2902,45 +2964,45 @@
         filter_content: "Content & Branding",
         btn_view_proof: "View Proof / Details",
         p1_title: "Facebook Ads Performance Optimization — MiinSkin & Pekah",
-        p1_desc: "Managed 80–100M VND/month ad spend across Sales & Messages campaigns, maintaining 2.1x ROAS (~48% CIR) and optimizing message cost to 12,000 VND.",
+        p1_desc: "Managed 80–100M VND/month ad spend for Sales & Messages campaigns, maintaining 2.3x ROAS (CIR under 48%) and optimizing Cost Per Message down to 12,000 VND.",
         p2_title: "Marketing Automation & Real-time API Reporting System",
-        p2_desc: "Automated real-time Ads Manager reporting via API, deployed AI Agents for auto-posting, Mini App Seeding, and automated weekly/quarterly reports.",
+        p2_desc: "Automated real-time Ads Manager data syncing via API, deployed AI Agents for daily posting, Mini App seeding, and automated weekly/quarterly reporting.",
         p3_title: "Webshop & 5+ Landing Pages Conversion Optimization",
-        p3_desc: "Designed & optimized 5+ high-converting Landing Pages achieving 22.9% CR; operated 2 Webshops with +15% revenue growth and 13% CIR.",
-        p4_title: "Multi-Channel Video & Google Maps SEO — Jotun Studio",
-        p4_desc: "Produced 40+ short videos on TikTok, Reels, Shorts (3,000+ organic views); grew Google Maps reviews by +375% and hosted 2 Mini Talkshows.",
+        p3_desc: "Designed & optimized 5+ high-converting Landing Pages achieving a 22.9% Conversion Rate (CR); grew 2 Webshops revenue by +15% with just 13% CIR.",
+        p4_title: "MiinSkin Brand Expansion in the Laos Market",
+        p4_desc: "Planned and executed cross-border Digital Marketing campaigns to expand MiinSkin into Laos, localizing content and optimizing conversion performance.",
         p5_title: "Brand Building & Workshop Execution — Garden Terra",
-        p5_desc: "Developed CIP Logo, grew Fanpage organically by +700% (50 to 400+ followers), scaled TikTok to 1,200+ followers, and hosted 2 Workshops.",
+        p5_desc: "Created CIP Logo, grew Fanpage organically by +700% (50 to 400+ followers), scaled TikTok to 1,200+ followers, and hosted 2 Workshops on a 5M VND budget.",
         p6_title: "Meta for Developers App & Graph API Integration",
         p6_desc: "Directly created and managed Live business apps on Meta for Developers, authenticating 32 Graph API permissions for 100% accurate real-time data retrieval.",
         skills_sub: "CORE COMPETENCIES",
         skills_title: "Professional Skills",
         sk_1_title: "Performance Marketing",
-        sk_1_desc: "Executing & optimizing Facebook Ads (Sales, Messages), closely monitoring CPM, CPC, CTR, CPA, ROAS, and CIR.",
+        sk_1_desc: "Executing & optimizing Facebook Ads (Sales, Messages), closely controlling CPM, CPC, CTR, CPA, ROAS, and CIR.",
         sk_2_title: "Content & Social Media",
-        sk_2_desc: "Developing multi-channel Content Pillars/Angles, high-converting ad copywriting, short video production, and social seeding.",
+        sk_2_desc: "Building multi-channel Content Pillars/Angles, writing high-converting ad copy, producing short videos, and managing seeding.",
         sk_3_title: "AI & Marketing Automation",
-        sk_3_desc: "Applying AI to streamline creative workflows, API automated ad reporting, AI Agent auto-posting & Mini App seeding.",
+        sk_3_desc: "Leveraging AI to streamline creative workflows, connecting Ads API reporting, and deploying AI Agents & Mini Apps.",
         sk_4_title: "Web & Conversion Optimization",
-        sk_4_desc: "Managing e-commerce Webshops, designing & optimizing Landing Page UX/UI (22.9% CR) and foundational SEO.",
+        sk_4_desc: "Operating e-commerce Webshops, designing & optimizing Landing Page UX/UI (22.9% CR), and implementing Basic SEO.",
         sk_5_title: "Data Analytics & Reporting",
-        sk_5_desc: "Tracking revenue-cost KPIs, analyzing customer behavior, and building automated visual dashboards.",
+        sk_5_desc: "Tracking revenue-cost KPIs, analyzing customer behavior, and building automated visual reporting dashboards.",
         sk_6_title: "Design & Event Management",
-        sk_6_desc: "Designing marketing visuals, editing engaging short videos; planning and coordinating offline Workshops/Talkshows.",
-        contact_sub: "READY TO CONTRIBUTE",
-        contact_title: "Contact for Hiring",
+        sk_6_desc: "Designing marketing visuals, editing engaging short-form videos, and planning/coordinating Workshops & Talkshows.",
+        contact_sub: "READY TO COLLABORATE",
+        contact_title: "Contact & Hiring",
         contact_heading: "Connect with Phuong Duy",
-        contact_intro: "I am actively open to opportunities as a <strong>Digital Marketing Specialist / Performance Marketing</strong>. Recruiters and Hiring Managers can reach me directly via the channels below.",
+        contact_intro: "I am open to opportunities as a <strong>Digital Marketing Specialist / Performance Marketing</strong>. Recruiters and Hiring Managers can reach out directly via the channels below.",
         contact_phone_label: "Phone / Zalo",
         contact_addr_label: "Location",
-        contact_addr_val: "Go Vap District, Ho Chi Minh City",
-        modal_challenge_lbl: "<i class='fa-solid fa-flag'></i> Context & Objective",
-        modal_solution_lbl: "<i class='fa-solid fa-gears'></i> Execution & Solution",
+        contact_addr_val: "Go Vap, Ho Chi Minh City",
+        modal_challenge_lbl: "<i class='fa-solid fa-flag'></i> Context & Objectives",
+        modal_solution_lbl: "<i class='fa-solid fa-gears'></i> Implementation & Solution",
         modal_result_lbl: "<i class='fa-solid fa-chart-column'></i> Results & Key Metrics"
       }
     };
 
-    // 3. DỮ LIỆU CHI TIẾT MODAL MINH CHỨNG DỰ ÁN (BẠN CÓ THỂ THAY LINK ẢNH MINH CHỨNG TẠI ĐÂY)
+    // 3. DỮ LIỆU CHI TIẾT MODAL MINH CHỨNG DỰ ÁN (ĐỒNG BỘ ĐÚNG THỨ TỰ 6 THẺ DỰ ÁN)
     const projectDetails = [
       {
         category: "Performance Ads",
@@ -2948,28 +3010,29 @@
         fallbackImage: "report thang 10.png",
         vi: {
           title: "Tối ưu Hiệu suất Facebook Ads — MiinSkin & Pekah",
-          challenge: "Quản lý ngân sách quảng cáo 80–100 triệu đồng/tháng cho 2 thương hiệu mỹ phẩm cạnh tranh cao trên nền tảng Meta, yêu cầu duy trì tỷ lệ chi phí quảng cáo trên doanh thu (CIR) dưới 50%.",
-          solution: "Phân tách cấu trúc chiến dịch Sales & Messages, liên tục A/B testing creative (hình ảnh, video review), tối ưu tệp đối tượng theo hành vi mua hàng và phối hợp đồng bộ với Landing Page chuyển đổi cao.",
-          result: "Quản lý ngân sách 80–100 triệu đồng/tháng | ROAS trung bình 2.1x | CIR duy trì ~48% | Chi phí tin nhắn tối ưu còn 12.000đ/mess."
+          imageAlt: "Báo cáo hiệu suất Facebook Ads Tháng 10 — MiinSkin & Pekah",
+          challenge: "Quản lý ngân sách quảng cáo 80–100 triệu đồng/tháng cho 2 thương hiệu mỹ phẩm Hàn Quốc (MiinSkin & Pekah) trong thị trường cạnh tranh cao trên nền tảng Meta, yêu cầu duy trì tỷ lệ chi phí quảng cáo trên doanh thu (CIR) ổn định dưới 48% và tăng trưởng doanh thu bền vững.",
+          solution: "Phân tách cấu trúc chiến dịch Sales & Messages (vận hành 20–25 chiến dịch/ngày), liên tục A/B testing creative (hook 3 giây đầu, hình ảnh, video review), tối ưu tệp đối tượng theo hành vi mua hàng và đồng bộ thông điệp với Landing Page chuyển đổi cao.",
+          result: "Quản lý ngân sách 80–100 triệu đồng/tháng | Doanh thu cao nhất đạt 219 triệu/tháng | CIR thấp nhất 33,6% (trung bình ~48%, ROAS 2.1x–2.3x) | Tối ưu chi phí tin nhắn còn 12.000đ/mess & đạt KPI 6 tháng liên tiếp."
         },
         en: {
           title: "Facebook Ads Performance Optimization — MiinSkin & Pekah",
-          challenge: "Managed 80–100M VND/month ad spend across 2 competitive cosmetic brands on Meta, requiring Cost-to-Income Ratio (CIR) to stay below 50%.",
-          solution: "Segmented Sales & Messages campaign structures, conducted continuous A/B testing on creatives, refined high-intent audiences, and aligned ads with high-converting Landing Pages.",
-          result: "Managed 80–100M VND/month ad spend | 2.1x Average ROAS | ~48% CIR | Optimized message cost down to 12,000 VND/mess."
+          imageAlt: "October Facebook Ads Performance Report — MiinSkin & Pekah",
+          challenge: "Managing an 80–100M VND/month ad budget for two Korean cosmetic brands (MiinSkin & Pekah) in a highly competitive Meta landscape while keeping Cost-to-Income Ratio (CIR) under 48% and driving sustainable revenue growth.",
+          solution: "Segmented Sales & Messages campaign structures (managing 20–25 active campaigns/day), ran continuous creative A/B testing (3-second hooks, images & review videos), refined purchase-intent audiences, and aligned ads with high-converting Landing Pages.",
+          result: "80–100M VND/month budget managed | Peak monthly revenue hit 219M VND | Lowest CIR at 33.6% (avg ~48%, 2.1x–2.3x ROAS) | Cost Per Message optimized to 12,000 VND & hit KPIs for 6 consecutive months."
         }
       },
       {
         category: "AI & Automation",
         image: "DASHBOARD ADS TỰ ĐỘNG.png",
-        fallbackImage: "DASHBOARD ADS TỰ ĐỘNG.png.png",
         images: [
           "DASHBOARD ADS TỰ ĐỘNG.png",
           "SOURCE CODE DASHBOARD.png"
         ],
         imageAlts: [
           "Giao diện Dashboard báo cáo Ads tự động real-time",
-          "Source code đồng bộ dữ liệu API & tự động hóa báo cáo"
+          "Source code hệ thống đồng bộ API & báo cáo tự động"
         ],
         vi: {
           title: "Hệ thống Marketing Automation & Báo cáo API Real-time",
@@ -2979,9 +3042,9 @@
         },
         en: {
           title: "Marketing Automation & Real-time API Reporting System",
-          challenge: "The Ads Team spent excessive hours manually aggregating metrics across multiple ad accounts, scheduling repetitive posts, and compiling periodic reports.",
-          solution: "Built real-time Ads Manager API reporting pipelines, deployed AI Agents for automated content posting, Mini App Seeding workflows, and scheduled weekly/quarterly email reporting.",
-          result: "Saved hours of manual work weekly and enabled real-time CPA/ROAS monitoring for faster budget optimization decisions."
+          challenge: "The Ads team spent excessive hours manually consolidating metrics across multiple ad accounts, scheduling repetitive posts, and tracking periodic reports.",
+          solution: "Built an automated API pipeline syncing Ads Manager data in real time; deployed AI Agents for content creation & posting, Mini Apps for automated Seeding, and automated weekly/quarterly email reports.",
+          result: "Saved hours of manual work weekly and enabled real-time CPA/ROAS monitoring for timely budget optimization."
         }
       },
       {
@@ -2998,6 +3061,12 @@
           "Demo Landing Page 2 (00:06)",
           "Demo Landing Page 3 (00:30)"
         ],
+        editProof: {
+          img: "landing page edit.png",
+          fallback: "landing page edit.jpg",
+          captionVi: "Giao diện thiết kế & chỉnh sửa Landing Page (LadiPage Builder)",
+          captionEn: "Landing Page Design & Builder Editing Interface (LadiPage)"
+        },
         vi: {
           title: "Tối ưu Chuyển đổi Webshop & 5+ Landing Page",
           challenge: "Tỷ lệ khách thoát trang cao khi truy cập từ quảng cáo, cần tối ưu trải nghiệm mua sắm trên Webshop và Landing Page để tối đa hóa doanh thu trên mỗi lượt click.",
@@ -3006,39 +3075,37 @@
         },
         en: {
           title: "Webshop & 5+ Landing Pages Conversion Optimization",
-          challenge: "High bounce rates from paid traffic required UX/UI optimization across Webshops and Landing Pages to maximize revenue per click.",
-          solution: "Redesigned 5+ Landing Pages focusing on product USPs, social proof, clear CTAs, and streamlined checkout forms; improved SEO and blog content across 2 Webshops.",
-          result: "Landing Page Conversion Rate reached 22.9% | Webshop revenue grew +15% | Maintained an ultra-low 13% CIR."
+          challenge: "High bounce rates from paid traffic required optimizing the shopping experience on Webshops and Landing Pages to maximize revenue per click.",
+          solution: "Redesigned 5+ Landing Pages highlighting product USPs, authentic reviews, prominent CTAs, and streamlined order forms; combined with SEO and blog content on 2 Webshops.",
+          result: "Landing Page Conversion Rate (CR) hit 22.9% | Webshop revenue grew +15% | Webshop CIR controlled at an ultra-low 13%."
         }
       },
       {
-        category: "Content & Local SEO",
-        image: "VIDEO SOCIAL NGOINHAANNA.png",
-        imageLinks: [
-          {
-            img: "VIDEO SOCIAL NGOINHAANNA.png",
-            url: "https://www.tiktok.com/@ngoinhaanna?is_from_webapp=1&sender_device=pc",
-            labelVi: "Kênh TikTok @ngoinhaanna (40+ Videos)",
-            labelEn: "TikTok Channel @ngoinhaanna (40+ Videos)"
-          },
-          {
-            img: "GG MAPS NGOINHAANNA.png",
-            url: "https://maps.app.goo.gl/eLj7PTFKnWX7FnTb8",
-            labelVi: "Google Maps Jotun Studio (+375% Đánh giá)",
-            labelEn: "Google Maps Jotun Studio (+375% Reviews)"
-          }
+        category: "Cross-Border Market",
+        image: "slide nghien cuu thi truong Lao.png",
+        images: [
+          "slide nghien cuu thi truong Lao.png",
+          "Fanpage Lao.png",
+          "Landing page Lao.png",
+          "Thiet lap Pixel + CAPI Lao.png"
+        ],
+        imageAlts: [
+          "Báo cáo Nghiên cứu Thị trường Lào (20 slide) — Chiến lược & Mở rộng: Tài liệu nghiên cứu thị trường, chân dung khách hàng, phân tích Facebook tại Lào và lộ trình thâm nhập.",
+          "Fanpage MiinSkin Laos & bộ Creative bản địa hóa tiếng Lào: Xây dựng Fanpage mới từ con số 0 và triển khai đồng bộ hệ thống hình ảnh, nội dung quảng cáo bằng tiếng Lào.",
+          "Thiết kế & bản địa hóa Landing Page MiinSkin Lào: Chỉnh sửa bố cục, ưu đãi và ngôn ngữ tiếng Lào tối ưu chuyển đổi cho traffic từ Meta Ads tại Lào.",
+          "Thiết lập đo lường Facebook Pixel & Conversions API (CAPI) cho Lào: Cài đặt hoàn chỉnh mã chuyển đổi Pixel & CAPI trực tiếp trên Landing Page để tối ưu thuật toán phân phối quảng cáo."
         ],
         vi: {
-          title: "Chiến dịch Video Đa Kênh & Google Maps — Jotun Studio",
-          challenge: "Gia tăng nhận diện thương hiệu đại lý sơn Dulux – Jotun tại khu vực địa phương và thu hút tệp khách hàng B2B (thầu, thợ xây dựng).",
-          solution: "Xây dựng Content Pillar chuyên sâu kiến thức phối màu & thi công; sản xuất 40+ video ngắn trên TikTok, Facebook Reels, YouTube Shorts; triển khai ưu đãi khuyến khích khách đánh giá Google Maps và tổ chức Mini Talkshow.",
-          result: "Đạt 3.000+ lượt xem organic | Tăng +375% lượng đánh giá trên Google Maps | Tổ chức thành công 2 Mini Talkshow quy mô 30–50 khách/buổi."
+          title: "Triển khai Thương hiệu MiinSkin tại Thị trường Lào",
+          challenge: "Tham gia dự án từ con số 0 (từ tháng 5) ngay giai đoạn sơ khai mở rộng sang thị trường Lào — bao phủ trọn vẹn từ nghiên cứu thị trường, chiến lược giá, gỡ nút thắt đặc thù vận chuyển & kho bãi bản địa (tại Lào không phổ biến giao hàng tận nhà trực tiếp như ở Việt Nam, cần thuê mạng lưới bưu cục bản địa để khách hàng đến bưu cục gần nhất nhận hàng) đến dựng toàn bộ hạ tầng và chạy Meta Ads.",
+          solution: "Triển khai theo lộ trình 5 bước chuẩn hóa từ 0–1: (01) Nghiên cứu thị trường & đối thủ bản địa, hành vi mua hàng và sức mua; (02) Đề xuất chiến lược giá cân đối biên lợi nhuận & chi phí vận chuyển xuyên biên giới; (03) Hỗ trợ xử lý kho bãi & mô hình nhận hàng tại bưu cục bản địa; (04) Chuẩn bị trọn bộ tài nguyên Ads (lập Fanpage mới, bản địa hóa Landing Page tiếng Lào, cài đặt Meta Pixel & CAPI, setup BM/TKQC & sản xuất Creative); (05) Triển khai hệ thống chiến dịch Meta Ads thực tế tại Lào.",
+          result: "Hoàn thiện Báo cáo Nghiên cứu Thị trường Lào (20 slide) & lộ trình thâm nhập | Giải quyết thành công nút thắt kho vận & giao nhận qua bưu cục bản địa | Xây dựng trọn bộ hạ tầng 0–1 (Fanpage MiinSkin Laos, Creative tiếng Lào, Landing Page bản địa hóa) | Cài đặt hoàn chỉnh Facebook Pixel & Conversions API (CAPI) đo lường chuyển đổi thực tế."
         },
         en: {
-          title: "Multi-Channel Video & Google Maps SEO — Jotun Studio",
-          challenge: "Needed to strengthen local brand awareness for a Tier-1 Dulux – Jotun paint distributor and engage B2B contractors/builders.",
-          solution: "Developed educational Content Pillars, produced 40+ short videos across TikTok, Reels, and Shorts, launched Google Maps review incentives, and organized offline Mini Talkshows.",
-          result: "3,000+ organic video views | +375% growth in Google Maps reviews | Successfully hosted 2 Mini Talkshows with 30–50 attendees each."
+          title: "MiinSkin Brand Expansion in the Laos Market",
+          challenge: "Joined the Laos market expansion project from scratch (starting in May) — covering end-to-end market research, pricing strategy, solving local logistics bottlenecks (door-to-door delivery is not widespread in Laos like in Vietnam, requiring a local post-office pickup network model), building full ad infrastructure, and launching Meta Ads.",
+          solution: "Executed a 5-step 0-to-1 roadmap: (01) Local market & competitor research, consumer behavior & purchasing power analysis; (02) Pricing strategy balancing profit margins & cross-border shipping costs; (03) Local warehouse & post-office pickup operations; (04) Full Ads infrastructure setup (new Fanpage, Lao-localized Landing Page, Meta Pixel & CAPI, BM/Ad Accounts & localized Creatives); (05) Live Meta Ads campaign execution in Laos.",
+          result: "Completed 20-slide Laos Market Research & Expansion Strategy Report | Resolved local warehousing & post-office pickup logistics bottlenecks | Built full 0-to-1 infrastructure (MiinSkin Laos Fanpage, Lao Creatives, localized Landing Page) | Configured full Facebook Pixel & Conversions API (CAPI) conversion tracking."
         }
       },
       {
@@ -3115,7 +3182,7 @@
           topMetrics: [
             "Quản lý Ngân Sách trung bình 80-100 triệu VNĐ",
             "Doanh thu cao nhất ghi nhận 219 triệu",
-            "CIR thấp nhất ghi nhận 47%",
+            "CIR thấp nhất ghi nhận 33,6%",
             "Đạt KPI 6 tháng liên tiếp",
             "Tăng trưởng doanh thu 15% MoM"
           ],
@@ -3209,6 +3276,11 @@
                 label: "Thankyou Page"
               }
             ],
+            lpEditProof: {
+              img: "landing page edit.png",
+              fallback: "landing page edit.jpg",
+              caption: "Giao diện thiết kế & chỉnh sửa Landing Page (LadiPage Builder)"
+            },
             automation: {
               title: "Marketing Automation",
               desc: "Tự phát triển các ứng dụng dựa trên đúng bài toán vận hành marketing thực tế.",
@@ -3280,7 +3352,7 @@
           topMetrics: [
             "Managed 80–100M VND average monthly ad spend",
             "Peak monthly revenue recorded at 219M VND",
-            "Lowest CIR recorded at 47%",
+            "Lowest CIR recorded at 33.6%",
             "Achieved KPI targets for 6 consecutive months",
             "15% Month-over-Month (MoM) revenue growth"
           ],
@@ -3374,6 +3446,11 @@
                 label: "Thankyou Page"
               }
             ],
+            lpEditProof: {
+              img: "landing page edit.png",
+              fallback: "landing page edit.jpg",
+              caption: "Landing Page Design & Builder Editing Interface (LadiPage)"
+            },
             automation: {
               title: "Marketing Automation",
               desc: "Self-developed internal applications tailored to real-world marketing operational bottlenecks.",
@@ -3456,24 +3533,48 @@
             labelEn: "Google Maps Jotun Studio (+375% Reviews)"
           }
         ],
+        workshopVideos: {
+          titleVi: "Video 3 Workshop kết hợp cùng Trade Marketing các thương hiệu",
+          titleEn: "3 Workshops Co-hosted with Brand Trade Marketing Teams",
+          items: [
+            {
+              src: "Workshop cùng Kova.mp4",
+              altSrc: "Workshop cùng Kova.mov",
+              labelVi: "Workshop cùng Trade Marketing Kova",
+              labelEn: "Workshop with Kova Trade Marketing"
+            },
+            {
+              src: "Workshop cùng Terraco.mp4",
+              altSrc: "Workshop cùng Terraco.mov",
+              labelVi: "Workshop cùng Trade Marketing Terraco",
+              labelEn: "Workshop with Terraco Trade Marketing"
+            },
+            {
+              src: "Worskshop tại Vũng Tàu.mp4",
+              altSrc: "Workshop tại Vũng Tàu.mp4",
+              labelVi: "Workshop mở rộng thị trường tại Vũng Tàu",
+              labelEn: "Market Expansion Workshop in Vung Tau"
+            }
+          ]
+        },
         vi: {
           role: "Content Marketing Intern (Đại lý cấp 1 sơn Dulux – Jotun)",
-          description: "Phụ trách sáng tạo nội dung đa nền tảng, tăng trưởng Local SEO và tổ chức sự kiện B2B cho đại lý cấp 1 phân phối sơn Dulux – Jotun.",
-          responsibilities: "Lập kế hoạch Content Pillar/Angle hàng tháng; trực tiếp lên kịch bản, quay dựng video ngắn tư vấn phối màu và kỹ thuật thi công trên TikTok, Reels, Shorts; triển khai chiến dịch đánh giá Google Maps và điều phối hậu cần sự kiện.",
+          description: "Phụ trách sáng tạo nội dung đa nền tảng, tăng trưởng Local SEO và phối hợp tổ chức sự kiện B2B cùng đội ngũ Trade Marketing của các thương hiệu cho đại lý cấp 1 phân phối sơn Dulux – Jotun.",
+          responsibilities: "Lập kế hoạch Content Pillar/Angle hàng tháng; trực tiếp lên kịch bản, quay dựng video ngắn tư vấn phối màu và kỹ thuật thi công trên TikTok, Reels, Shorts; triển khai chiến dịch đánh giá Google Maps và phối hợp Trade Marketing các hãng (Kova, Terraco...) điều phối hậu cần sự kiện.",
           achievements: [
             "Sản xuất 40+ video ngắn đạt hơn 3.000+ lượt xem tự nhiên (organic views).",
             "Thúc đẩy tăng +375% lượng đánh giá tích cực trên Google Maps tại điểm bán.",
-            "Tổ chức thành công 2 buổi Mini Talkshow quy mô 30–50 khách mời B2B (thầu, thợ xây dựng)."
+            "Phối hợp cùng Trade Marketing các thương hiệu tổ chức thành công 3 Workshop & Mini Talkshow quy mô 30–50 khách mời B2B (thầu, thợ xây dựng)."
           ]
         },
         en: {
           role: "Content Marketing Intern (Tier-1 Dulux – Jotun Distributor)",
-          description: "Responsible for multi-platform content creation, Local SEO growth, and B2B event coordination for a Tier-1 Dulux – Jotun paint distributor.",
-          responsibilities: "Planned monthly Content Pillars/Angles; filmed and edited short videos on color consultation and painting techniques across TikTok, Reels, and Shorts; executed Google Maps review campaigns and event logistics.",
+          description: "Responsible for multi-platform content creation, Local SEO growth, and B2B event coordination alongside brand Trade Marketing teams for a Tier-1 Dulux – Jotun paint distributor.",
+          responsibilities: "Planned monthly Content Pillars/Angles; filmed and edited short videos on color consultation and painting techniques across TikTok, Reels, and Shorts; executed Google Maps review campaigns and coordinated event logistics with Trade Marketing teams (Kova, Terraco, etc.).",
           achievements: [
             "Produced 40+ short-form videos generating 3,000+ organic views.",
             "Boosted positive Google Maps reviews by +375% at the retail showroom.",
-            "Successfully hosted 2 Mini Talkshows for 30–50 B2B contractors and builders."
+            "Co-hosted 3 successful Workshops & Mini Talkshows with brand Trade Marketing teams for 30–50 B2B contractors and builders."
           ]
         }
       },
@@ -3694,6 +3795,38 @@
       document.body.style.overflow = '';
     }
 
+    function renderWorkshopVideosBlock(workshopData) {
+      if (!workshopData || !workshopData.items || !workshopData.items.length) return '';
+      const headingText = currentLang === 'vi' ? workshopData.titleVi : workshopData.titleEn;
+      const cardsHtml = workshopData.items.map(v => {
+        const caption = currentLang === 'vi' ? v.labelVi : v.labelEn;
+        const movFallback = v.src.replace(/\.mp4$/i, '.mov');
+        return `
+          <figure class="proof-figure">
+            <video controls playsinline preload="metadata">
+              <source src="${v.src}" type="video/mp4" />
+              ${v.altSrc ? `<source src="${v.altSrc}" type="video/mp4" />` : ''}
+              <source src="${movFallback}" type="video/quicktime" />
+            </video>
+            <figcaption class="proof-caption">
+              <i class="fa-solid fa-play" style="font-size: 0.7rem; color: var(--accent-orange); margin-right: 4px;"></i> ${caption}
+            </figcaption>
+          </figure>
+        `;
+      }).join('');
+
+      return `
+        <div style="margin-top: 1.5rem; text-align: left;">
+          <h4 style="color: var(--accent-orange); font-size: 1.02rem; margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fa-solid fa-film"></i> ${headingText}
+          </h4>
+          <div class="lp-grid-3" style="margin-top: 0;">
+            ${cardsHtml}
+          </div>
+        </div>
+      `;
+    }
+
     window.openProjectModal = function(index) {
       activeProjectIndex = index;
       const item = projectDetails[index];
@@ -3728,7 +3861,21 @@
             `;
           })
           .join('');
-        galleryCaptionEl.style.display = 'none';
+        if (item.editProof) {
+          const epCaption = currentLang === 'vi' ? item.editProof.captionVi : item.editProof.captionEn;
+          galleryCaptionEl.innerHTML = `
+            <figure class="proof-figure lp-edit-showcase" style="margin-top: 1.15rem;">
+              <img src="${item.editProof.img}" alt="${epCaption}" class="zoomable-img" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='${item.editProof.fallback}';}else if(this.dataset.f==='1'){this.dataset.f='2';this.src='ảnh edit ladipage.png';}" />
+              <figcaption class="proof-caption"><i class="fa-solid fa-pen-ruler" style="color: var(--accent-orange); margin-right: 5px;"></i> ${epCaption}</figcaption>
+            </figure>
+          `;
+          galleryCaptionEl.style.background = 'transparent';
+          galleryCaptionEl.style.border = 'none';
+          galleryCaptionEl.style.padding = '0';
+          galleryCaptionEl.style.display = 'block';
+        } else {
+          galleryCaptionEl.style.display = 'none';
+        }
         galleryEl.style.display = 'grid';
         galleryWrapperEl.style.display = 'block';
       } else if (!savedProjImg && item.imageLinks && item.imageLinks.length > 0) {
@@ -3751,7 +3898,15 @@
             `;
           })
           .join('');
-        galleryCaptionEl.style.display = 'none';
+        if (item.workshopVideos) {
+          galleryCaptionEl.innerHTML = renderWorkshopVideosBlock(item.workshopVideos);
+          galleryCaptionEl.style.background = 'transparent';
+          galleryCaptionEl.style.border = 'none';
+          galleryCaptionEl.style.padding = '0';
+          galleryCaptionEl.style.display = 'block';
+        } else {
+          galleryCaptionEl.style.display = 'none';
+        }
         galleryEl.style.display = 'grid';
         galleryWrapperEl.style.display = 'block';
       } else if (!savedProjImg && item.images && item.images.length > 0) {
@@ -3776,7 +3931,16 @@
       } else {
         galleryWrapperEl.style.display = 'none';
         modalImg.onerror = function() {
-          if (item.fallbackImage && !this.dataset.triedFallback) {
+          if (!this.dataset.triedStep) {
+            this.dataset.triedStep = '1';
+            this.src = 'report thang 10.png';
+          } else if (this.dataset.triedStep === '1') {
+            this.dataset.triedStep = '2';
+            this.src = 'report_thang10.png';
+          } else if (this.dataset.triedStep === '2') {
+            this.dataset.triedStep = '3';
+            this.src = 'report thang 10.jpg';
+          } else if (item.fallbackImage && !this.dataset.triedFallback) {
             this.dataset.triedFallback = '1';
             this.src = item.fallbackImage;
           } else {
@@ -3784,7 +3948,9 @@
             this.src = 'https://placehold.co/1000x520/161f33/f97316?text=Chua+tim+thay+anh+minh+chung';
           }
         };
+        delete modalImg.dataset.triedStep;
         delete modalImg.dataset.triedFallback;
+        modalImg.alt = data.imageAlt || data.title;
         modalImg.src = savedProjImg || item.image;
         modalImgWrapper.style.display = 'block';
       }
@@ -3802,8 +3968,19 @@
       document.getElementById('modalSolution').textContent = data.solution;
 
       const resultEl = document.getElementById('modalResult');
-      resultEl.textContent = data.result;
-      resultEl.style.display = 'block';
+      const sec3BulletsEl = document.getElementById('modalSec3Bullets');
+      if (data.result && data.result.includes('|')) {
+        resultEl.style.display = 'none';
+        const metrics = data.result.split('|').map(s => s.trim()).filter(Boolean);
+        sec3BulletsEl.innerHTML = metrics
+          .map(m => `<li><i class="fa-solid fa-circle-check" style="color: var(--accent-orange); margin-right: 0.5rem;"></i><strong>${m}</strong></li>`)
+          .join('');
+        sec3BulletsEl.style.display = 'flex';
+      } else {
+        sec3BulletsEl.style.display = 'none';
+        resultEl.textContent = data.result;
+        resultEl.style.display = 'block';
+      }
       document.getElementById('modalAchievementsList').style.display = 'none';
 
       modalBoxEl.scrollTop = 0;
@@ -3868,7 +4045,15 @@
             `;
           })
           .join('');
-        galleryCaptionEl.style.display = 'none';
+        if (item.workshopVideos) {
+          galleryCaptionEl.innerHTML = renderWorkshopVideosBlock(item.workshopVideos);
+          galleryCaptionEl.style.background = 'transparent';
+          galleryCaptionEl.style.border = 'none';
+          galleryCaptionEl.style.padding = '0';
+          galleryCaptionEl.style.display = 'block';
+        } else {
+          galleryCaptionEl.style.display = 'none';
+        }
         galleryEl.style.display = 'grid';
         galleryWrapperEl.style.display = 'block';
       } else if (item.images && item.images.length > 0) {
@@ -4011,6 +4196,14 @@
               })
               .join('')
           : '';
+        const lpEditHtml = ex.lpEditProof
+          ? `
+            <figure class="proof-figure lp-edit-showcase">
+              <img src="${ex.lpEditProof.img}" alt="${ex.lpEditProof.caption}" class="zoomable-img" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='${ex.lpEditProof.fallback}';}else if(this.dataset.f==='1'){this.dataset.f='2';this.src='ảnh edit ladipage.png';}" />
+              <figcaption class="proof-caption"><i class="fa-solid fa-pen-ruler" style="color: var(--accent-orange); margin-right: 5px;"></i> ${ex.lpEditProof.caption}</figcaption>
+            </figure>
+          `
+          : '';
         const automationHtml = ex.automation
           ? `
           <div class="exec-sub-block" style="margin-top: 1rem; margin-bottom: 0; border-color: rgba(249, 115, 22, 0.35);">
@@ -4073,6 +4266,7 @@
             <p>${ex.lpDesc}</p>
             <ul class="modal-sub-list">${lpItemsHtml}</ul>
             <div class="lp-grid-3">${lpImagesHtml}</div>
+            ${lpEditHtml}
           </div>
           ` : ''}
           ${automationHtml}
@@ -4109,6 +4303,13 @@
     function renderLightboxSlide() {
       if (!lightboxGroup.length) return;
       const current = lightboxGroup[lightboxCurrentIndex];
+      delete lightboxImg.dataset.triedJpg;
+      lightboxImg.onerror = function() {
+        if (!this.dataset.triedJpg && /\.png$/i.test(this.src)) {
+          this.dataset.triedJpg = '1';
+          this.src = this.src.replace(/\.png$/i, '.jpg');
+        }
+      };
       lightboxImg.src = current.src;
 
       const counterPrefix = lightboxGroup.length > 1
