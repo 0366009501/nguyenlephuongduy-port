@@ -31,8 +31,8 @@
       --bg-header: rgba(11, 17, 32, 0.85);
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
-      --border-color: rgba(148, 163, 184, 0.15);
-      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      --border-color: rgba(148, 163, 184, 0.16);
+      --shadow-card: 0 12px 30px -10px rgba(0, 0, 0, 0.55);
       --badge-bg: rgba(249, 115, 22, 0.15);
     }
 
@@ -317,13 +317,13 @@
        4. HERO SECTION (TRANG CHỦ)
        ========================================================================== */
     .hero {
-      min-height: calc(100vh - 76px);
+      min-height: calc(100vh - 220px);
       display: flex;
       align-items: center;
       position: relative;
       background: radial-gradient(circle at 15% 25%, rgba(30, 58, 138, 0.25) 0%, transparent 45%),
                   radial-gradient(circle at 85% 75%, rgba(249, 115, 22, 0.12) 0%, transparent 45%);
-      padding: 4rem 0;
+      padding: 3.5rem 0 2.75rem;
     }
 
     .hero-grid {
@@ -1431,6 +1431,7 @@
       align-items: center;
       gap: 0.5rem;
     }
+
     .modal-execution-box {
       margin-top: 1.65rem;
       padding-top: 1.5rem;
@@ -1597,7 +1598,6 @@
       display: block;
     }
 
-    /* Hiệu ứng con trỏ & hover cho tất cả ảnh có thể phóng to */
     .zoomable-img,
     .project-thumb img,
     .modal-proof-img,
@@ -1616,7 +1616,6 @@
       box-shadow: 0 8px 20px rgba(249, 115, 22, 0.25);
     }
 
-    /* Lightbox phóng to ảnh toàn màn hình */
     .lightbox-backdrop {
       position: fixed;
       inset: 0;
@@ -1712,13 +1711,8 @@
       transform: translateY(-50%) scale(1.08);
     }
 
-    .lightbox-prev {
-      left: 1.25rem;
-    }
-
-    .lightbox-next {
-      right: 1.25rem;
-    }
+    .lightbox-prev { left: 1.25rem; }
+    .lightbox-next { right: 1.25rem; }
 
     @media (max-width: 640px) {
       .lightbox-nav {
@@ -1826,76 +1820,468 @@
     }
 
     @media (max-width: 768px) {
-      .opt-flow-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .creative-grid-3,
-      .lp-grid-3 {
-        grid-template-columns: 1fr;
-      }
-
-      .modal-overview-grid,
-      .modal-achievements-list {
-        grid-template-columns: 1fr;
-      }
-
-      .modal-topbar {
-        padding: 0.75rem 1rem;
-      }
-
-      .modal-inner-container {
-        padding: 1.25rem 1rem 3.5rem;
-      }
-    }
-
-    @media (max-width: 768px) {
-      section {
-        padding: 4rem 0;
-      }
-
-      .edu-grid,
-      .contact-list {
-        grid-template-columns: 1fr;
-      }
-
-      .projects-grid,
-      .skills-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .avatar-ring {
-        width: 250px;
-        height: 250px;
-      }
+      .opt-flow-grid { grid-template-columns: repeat(2, 1fr); }
+      .creative-grid-3, .lp-grid-3 { grid-template-columns: 1fr; }
+      .modal-overview-grid, .modal-achievements-list { grid-template-columns: 1fr; }
+      .modal-topbar { padding: 0.75rem 1rem; }
+      .modal-inner-container { padding: 1.25rem 1rem 3.5rem; }
+      section { padding: 4rem 0; }
+      .edu-grid, .contact-list { grid-template-columns: 1fr; }
+      .projects-grid, .skills-grid { grid-template-columns: 1fr; }
+      .avatar-ring { width: 250px; height: 250px; }
     }
 
     @media (max-width: 480px) {
-      .stats-grid {
-        grid-template-columns: 1fr;
-      }
+      .stats-grid { grid-template-columns: 1fr; }
+      .logo { font-size: 1.15rem; }
+      .control-btn span.btn-text { display: none; }
+    }
 
-      .logo {
-        font-size: 1.15rem;
-      }
+    /* ==========================================================================
+       13. UI UPGRADE: PROGRESS BAR, MESH HERO, MARQUEE, SPOTLIGHT, REVEAL & DOCK
+       ========================================================================== */
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-orange), #fb923c, var(--primary-blue));
+      z-index: 2500;
+      box-shadow: 0 0 10px rgba(249, 115, 22, 0.55);
+      transition: width 0.08s linear;
+    }
 
-      .control-btn span.btn-text {
-        display: none;
+    .hero { overflow: hidden; }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 35%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    [data-theme="light"] .hero::before {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+    }
+
+    .hero-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.42;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatGlow 10s ease-in-out infinite alternate;
+    }
+
+    .hero-glow-1 {
+      width: 340px;
+      height: 340px;
+      background: var(--primary-blue);
+      top: 8%;
+      left: 5%;
+    }
+
+    .hero-glow-2 {
+      width: 300px;
+      height: 300px;
+      background: var(--accent-orange);
+      bottom: 8%;
+      right: 8%;
+      animation-delay: -5s;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -22px) scale(1.08); }
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+    }
+
+    .floating-chip {
+      position: absolute;
+      background: rgba(22, 31, 51, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+      z-index: 3;
+      animation: chipFloat 4.5s ease-in-out infinite;
+    }
+
+    [data-theme="light"] .floating-chip {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.12);
+    }
+
+    .floating-chip i { color: var(--accent-orange); }
+
+    .chip-roas { top: 6%; left: -2%; animation-delay: 0s; }
+    .chip-cir { top: 18%; right: -6%; animation-delay: 1.2s; }
+    .chip-ai { bottom: 20%; left: -8%; animation-delay: 2.4s; }
+    .chip-social { bottom: 34%; right: -10%; animation-delay: 1.8s; }
+
+    @keyframes chipFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-20deg);
+      animation: btnShimmer 3.6s ease-in-out infinite;
+    }
+
+    @keyframes btnShimmer {
+      0%, 60% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    .role-rotator {
+      display: inline-block;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .marquee-strip {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1.05rem 0;
+      user-select: none;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 2.25rem;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .marquee-strip:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .marquee-item i {
+      color: var(--accent-orange);
+      font-size: 0.8rem;
+    }
+
+    .marquee-brand-logo {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    }
+
+    .marquee-item.is-brand {
+      color: var(--text-primary);
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .stat-card,
+    .project-card,
+    .skill-card,
+    .timeline-card {
+      position: relative;
+    }
+
+    .stat-card::before,
+    .project-card::before,
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(249, 115, 22, 0.14),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .stat-card:hover::before,
+    .project-card:hover::before,
+    .skill-card:hover::before {
+      opacity: 1;
+    }
+
+    .stat-card > *,
+    .project-card > *,
+    .skill-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .quick-dock {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 1500;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .dock-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .dock-btn:hover {
+      background-color: var(--accent-orange);
+      border-color: var(--accent-orange);
+      color: #ffffff;
+      transform: translateY(-3px) scale(1.06);
+    }
+
+    .dock-btn.top-btn {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+
+    .dock-btn.top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .floating-chip { display: none; }
+      .quick-dock { right: 0.85rem; bottom: 0.85rem; }
+      .dock-btn { width: 40px; height: 40px; }
+      footer { padding-bottom: 5.5rem; }
+    }
+
+    @media (max-width: 1100px) and (min-width: 769px) {
+      .chip-roas { top: 4%; left: 2%; }
+      .chip-cir { top: 16%; right: 0%; }
+      .chip-ai { bottom: 20%; left: 0%; }
+      .chip-social { bottom: 34%; right: -2%; }
+    }
+
+    /* ==========================================================================
+       14. MARKETING WORKFLOW 5 BƯỚC NGAY DƯỚI HERO
+       ========================================================================== */
+    .hero-divider-wrap {
+      position: relative;
+      background-color: var(--bg-main);
+      padding: 1.25rem 0 2.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .about-workflow-block {
+      margin-top: 0;
+      padding-top: 0.25rem;
+      border-top: none;
+    }
+
+    .about-workflow-header {
+      text-align: center;
+      margin-bottom: 1.35rem;
+    }
+
+    .about-workflow-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent-orange);
+    }
+
+    .opt-workflow-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .opt-wf-card {
+      flex: 1;
+      min-width: 0;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 0.85rem;
+      padding: 1rem 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      position: relative;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .opt-wf-arrow {
+      color: var(--accent-orange);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      opacity: 0.85;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease;
+    }
+
+    .opt-wf-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-orange);
+    }
+
+    .opt-wf-num {
+      font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent-orange);
+      background-color: var(--badge-bg);
+      width: 34px;
+      height: 34px;
+      border-radius: 0.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-wf-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      min-width: 0;
+    }
+
+    .opt-wf-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .opt-wf-desc {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      line-height: 1.3;
+    }
+
+    @media (max-width: 1024px) {
+      .opt-workflow-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.85rem;
+      }
+      .opt-wf-arrow { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .opt-workflow-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 540px) {
+      .opt-workflow-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.45rem;
+      }
+      .opt-wf-arrow {
+        display: flex;
+        transform: rotate(90deg);
+        margin: 0.1rem 0;
       }
     }
   </style>
 </head>
 <body>
 
+  <!-- Thanh tiến trình đọc trang -->
+  <div class="scroll-progress-bar" id="scrollProgress"></div>
+
   <!-- ==========================================================================
        HEADER & THANH ĐIỀU HƯỚNG (STICKY NAVIGATION)
        ========================================================================== -->
   <header id="header">
     <div class="container nav-wrapper">
-      <!-- Logo bên trái -->
       <a href="#home" class="logo">PHƯƠNG DUY<span>.</span></a>
 
-      <!-- Menu chính ở giữa (Đúng thứ tự yêu cầu) -->
       <nav>
         <ul class="nav-links" id="navLinks">
           <li><a href="#home" class="active" data-i18n="nav_home">Trang chủ</a></li>
@@ -1908,10 +2294,8 @@
         </ul>
       </nav>
 
-      <!-- Cụm nút chuyển ngôn ngữ VIE/ENG + Sáng/Tối bên phải -->
       <div class="header-controls">
         <button id="langToggle" class="control-btn" aria-label="Switch Language" title="Chuyển đổi ngôn ngữ VIE / ENG">
-          <!-- Icon quốc kỳ Việt Nam mặc định (JS sẽ tự đổi sang cờ Anh khi bấm) -->
           <span id="flagContainer" class="flag-icon">
             <svg viewBox="0 0 30 20" width="18" height="13"><rect width="30" height="20" fill="#da251d"/><polygon points="15,4 11.47,14.85 20.71,8.15 9.29,8.15 18.53,14.85" fill="#ffff00"/></svg>
           </span>
@@ -1930,13 +2314,83 @@
     </div>
   </header>
 
+  <!-- Dải Marquee chạy ngang vô tận -->
+  <div class="marquee-strip" aria-label="Nền tảng và thương hiệu">
+    <div class="marquee-track">
+      <span class="marquee-item"><i class="fa-solid fa-bolt"></i> META ADS MANAGER</span>
+      <span class="marquee-item"><i class="fa-solid fa-code"></i> GRAPH API &amp; AUTOMATION</span>
+      <span class="marquee-item"><i class="fa-solid fa-robot"></i> AI AGENT WORKFLOW</span>
+      <span class="marquee-item"><i class="fa-solid fa-bullseye"></i> LANDING PAGE CRO 22.9%</span>
+      <span class="marquee-item"><i class="fa-solid fa-chart-pie"></i> GOOGLE ANALYTICS 4</span>
+      <span class="marquee-item is-brand">
+        <span class="marquee-brand-logo" style="background: linear-gradient(135deg, #f472b6, #db2777);">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V6l8 7 8-7v12"/></svg>
+        </span>
+        MIINSKIN
+      </span>
+      <span class="marquee-item is-brand">
+        <span class="marquee-brand-logo" style="background: linear-gradient(135deg, #fb923c, #ea580c);">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18V6h6a4 4 0 0 1 0 8H7"/></svg>
+        </span>
+        PEKAH
+      </span>
+      <span class="marquee-item is-brand">
+        <span class="marquee-brand-logo" style="background: #1d4ed8;">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#facc15" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16" stroke-opacity="0.5"/></svg>
+        </span>
+        JOTUN STUDIO
+      </span>
+      <span class="marquee-item is-brand">
+        <span class="marquee-brand-logo" style="background: linear-gradient(135deg, #10b981, #047857);">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M12 12c0-4 3-7 7-7-0 4-3 7-7 7z"/><path d="M12 14c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6z"/></svg>
+        </span>
+        GARDEN TERRA
+      </span>
+      <!-- Nhân đôi để lặp vô tận mượt mà -->
+      <span class="marquee-item"><i class="fa-solid fa-bolt"></i> META ADS MANAGER</span>
+      <span class="marquee-item"><i class="fa-solid fa-code"></i> GRAPH API &amp; AUTOMATION</span>
+      <span class="marquee-item"><i class="fa-solid fa-robot"></i> AI AGENT WORKFLOW</span>
+      <span class="marquee-item"><i class="fa-solid fa-bullseye"></i> LANDING PAGE CRO 22.9%</span>
+      <span class="marquee-item"><i class="fa-solid fa-chart-pie"></i> GOOGLE ANALYTICS 4</span>
+      <span class="marquee-item is-brand">
+        <span class="marquee-brand-logo" style="background: linear-gradient(135deg, #f472b6, #db2777);">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V6l8 7 8-7v12"/></svg>
+        </span>
+        MIINSKIN
+      </span>
+      <span class="marquee-item is-brand">
+        <span class="marquee-brand-logo" style="background: linear-gradient(135deg, #fb923c, #ea580c);">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18V6h6a4 4 0 0 1 0 8H7"/></svg>
+        </span>
+        PEKAH
+      </span>
+      <span class="marquee-item is-brand">
+        <span class="marquee-brand-logo" style="background: #1d4ed8;">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#facc15" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16" stroke-opacity="0.5"/></svg>
+        </span>
+        JOTUN STUDIO
+      </span>
+      <span class="marquee-item is-brand">
+        <span class="marquee-brand-logo" style="background: linear-gradient(135deg, #10b981, #047857);">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M12 12c0-4 3-7 7-7-0 4-3 7-7 7z"/><path d="M12 14c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6z"/></svg>
+        </span>
+        GARDEN TERRA
+      </span>
+    </div>
+  </div>
+
   <!-- ==========================================================================
        1. TRANG CHỦ (HERO SECTION)
        ========================================================================== -->
   <section id="home" class="hero">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
     <div class="container hero-grid">
-      <!-- Cột trái: Ảnh đại diện (Rê chuột vào ảnh để tải trực tiếp avt.png hoặc đặt avt.png cùng thư mục khi upload hosting) -->
       <div class="hero-image-wrapper">
+        <div class="floating-chip chip-roas"><i class="fa-solid fa-bullseye"></i> Meta Ads</div>
+        <div class="floating-chip chip-cir"><i class="fa-solid fa-wand-magic-sparkles"></i> Branding</div>
+        <div class="floating-chip chip-ai"><i class="fa-solid fa-robot"></i> AI/Automation</div>
+        <div class="floating-chip chip-social"><i class="fa-solid fa-pen-nib"></i> Social Content</div>
         <div class="avatar-ring">
           <img
             id="avatarPreview"
@@ -1957,7 +2411,6 @@
         </div>
       </div>
 
-      <!-- Cột phải: Thông tin ứng tuyển & CTA -->
       <div class="hero-content">
         <div class="role-badge">
           <i class="fa-solid fa-bullhorn"></i>
@@ -1977,15 +2430,68 @@
             <i class="fa-solid fa-briefcase"></i>
             <span data-i18n="hero_cta_projects">Xem Kinh Nghiệm &amp; Dự Án</span>
           </a>
-          <!-- Bạn có thể đổi href="#contact" thành link file CV PDF trên Google Drive nếu muốn tải trực tiếp -->
           <a href="#contact" class="btn btn-outline">
             <i class="fa-solid fa-paper-plane"></i>
-            <span data-i18n="hero_cta_contact">Tải CV / Liên hệ ứng tuyển</span>
+            <span data-i18n="hero_cta_contact">Xem CV / Liên hệ hợp tác</span>
           </a>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Quy trình & tư duy làm Marketing (5 bước) ngay dưới Hero -->
+  <div class="hero-divider-wrap">
+    <div class="container">
+      <div class="about-workflow-block">
+        <div class="about-workflow-header">
+          <span class="about-workflow-label" data-i18n="workflow_title">
+            <i class="fa-solid fa-diagram-project"></i> Quy trình &amp; Tư duy Marketing
+          </span>
+        </div>
+        <div class="opt-workflow-grid">
+          <div class="opt-wf-card">
+            <span class="opt-wf-num">01</span>
+            <div class="opt-wf-body">
+              <span class="opt-wf-title">Objective Setting</span>
+              <span class="opt-wf-desc" data-i18n="wf_1_desc">Xác định mục tiêu</span>
+            </div>
+          </div>
+          <span class="opt-wf-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+          <div class="opt-wf-card">
+            <span class="opt-wf-num">02</span>
+            <div class="opt-wf-body">
+              <span class="opt-wf-title">Research &amp; Insight</span>
+              <span class="opt-wf-desc" data-i18n="wf_2_desc">Thị trường, khách hàng, đối thủ</span>
+            </div>
+          </div>
+          <span class="opt-wf-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+          <div class="opt-wf-card">
+            <span class="opt-wf-num">03</span>
+            <div class="opt-wf-body">
+              <span class="opt-wf-title">Strategy</span>
+              <span class="opt-wf-desc" data-i18n="wf_3_desc">Chọn kênh, phân bổ ngân sách</span>
+            </div>
+          </div>
+          <span class="opt-wf-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+          <div class="opt-wf-card">
+            <span class="opt-wf-num">04</span>
+            <div class="opt-wf-body">
+              <span class="opt-wf-title">Execute</span>
+              <span class="opt-wf-desc" data-i18n="wf_4_desc">Triển khai hoạt động/ thử nghiệm</span>
+            </div>
+          </div>
+          <span class="opt-wf-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+          <div class="opt-wf-card">
+            <span class="opt-wf-num">05</span>
+            <div class="opt-wf-body">
+              <span class="opt-wf-title">Measure, Optimize &amp; Scale</span>
+              <span class="opt-wf-desc" data-i18n="wf_5_desc">Đo lường, phân tích, tối ưu</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ==========================================================================
        2. GIỚI THIỆU (ABOUT ME)
@@ -2001,7 +2507,6 @@
         Tốt nghiệp chuyên ngành Quản trị Marketing tại Đại học Tài chính - Marketing (UFM) với GPA 3.59/4.0, tôi có hơn 1.5 năm kinh nghiệm thực chiến triển khai Performance Marketing, Content Marketing và vận hành Digital Marketing đa kênh. Thế mạnh của tôi là tư duy phân tích dữ liệu, tối ưu tỷ lệ chuyển đổi (CRO) và tiên phong ứng dụng AI, Marketing Automation vào quy trình vận hành nhằm tiết kiệm chi phí nhân sự và bứt phá doanh thu bền vững cho doanh nghiệp.
       </p>
 
-      <!-- 4 Thẻ chỉ số nổi bật từ CV (Hiệu ứng đếm số khi cuộn tới) -->
       <div class="stats-grid" id="statsGrid">
         <div class="stat-card">
           <div class="stat-icon"><i class="fa-solid fa-wallet"></i></div>
@@ -2012,7 +2517,7 @@
         <div class="stat-card">
           <div class="stat-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
           <div class="stat-number" data-target="2.5" data-decimals="1" data-prefix="2.1x - " data-suffix="x">2.1x - 2.5x</div>
-          <div class="stat-label" data-i18n="stat_2">CIR trung bình</div>
+          <div class="stat-label" data-i18n="stat_2">ROAS trung bình</div>
         </div>
 
         <div class="stat-card">
@@ -2023,7 +2528,7 @@
 
         <div class="stat-card">
           <div class="stat-icon"><i class="fa-solid fa-comments-dollar"></i></div>
-          <div class="stat-number" data-target="12" data-suffix=".000đ/tin">12.000đ/tin</div>
+          <div class="stat-number" data-target="12" data-prefix="10 - " data-suffix=".000đ/tin">10 - 12.000đ/tin</div>
           <div class="stat-label" data-i18n="stat_4">Tối ưu Cost Per Message</div>
         </div>
       </div>
@@ -2041,10 +2546,9 @@
       </div>
 
       <div class="timeline">
-        <!-- Cột mốc 1: COVIKO CO. LTD -->
         <div class="timeline-item">
           <div class="timeline-dot"></div>
-          <div class="timeline-card" onclick="openExpModal(0)">
+          <div class="timeline-card" role="button" tabindex="0" onclick="openExpModal(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openExpModal(0);}">
             <div class="timeline-header">
               <div>
                 <h3 class="company-name">COVIKO CO. LTD</h3>
@@ -2052,16 +2556,16 @@
               </div>
               <span class="job-period"><i class="fa-regular fa-calendar"></i> 02/2026 – 12/2026</span>
             </div>
-            <p class="job-context" data-i18n="exp_1_ctx">Phụ trách vận hành Digital Marketing cho 2 thương hiệu mỹ phẩm MiinSkin &amp; Pekah</p>
+            <p class="job-context" data-i18n="exp_1_ctx">Phụ trách vận hành Digital Marketing cho 2 thương hiệu mỹ phẩm MiinSkin &amp; Pekah — Thị trường Việt Nam &amp; Lào</p>
             <ul class="job-list">
               <li data-i18n="exp_1_b1">
-                <span class="highlight-metric">Facebook Ads Doanh số &amp; Tin nhắn:</span> Quản lý ngân sách <span class="highlight-metric">80–100 triệu đồng/tháng</span>, duy trì hiệu suất ổn định với <span class="highlight-metric">CIR ~48%, ROAS 2.1x</span>; tối ưu chi phí tin nhắn trung bình còn <span class="highlight-metric">12.000đ/mess</span>.
+                <span class="highlight-metric">Facebook Ads Doanh số &amp; Tin nhắn:</span> Quản lý ngân sách <span class="highlight-metric">80–100 triệu đồng/tháng</span>, tối ưu <span class="highlight-metric">CIR 48% → 33,6%</span> và duy trì <span class="highlight-metric">ROAS 2.1x – 2.5x</span>; tối ưu chi phí tin nhắn trung bình còn <span class="highlight-metric">10.000 – 12.000đ/tin nhắn</span>.
               </li>
               <li data-i18n="exp_1_b2">
                 <span class="highlight-metric">Vận hành Webshop &amp; Landing Page:</span> Tăng trưởng doanh thu Webshop <span class="highlight-metric">+15%</span>, kiểm soát CIR ở mức <span class="highlight-metric">13%</span>; trực tiếp xây dựng và tối ưu 5+ Landing Page nâng tỷ lệ chuyển đổi đạt <span class="highlight-metric">22.9%</span>.
               </li>
               <li data-i18n="exp_1_b3">
-                <span class="highlight-metric">Marketing Automation &amp; AI:</span> Xây dựng quy trình báo cáo chỉ số Ads Manager thời gian thực qua API, đăng bài tự động bằng AI Agent, Seeding tự động bằng Mini App và gửi báo cáo tuần/quý tự động giúp tối ưu năng suất Team Ads.
+                <span class="highlight-metric">Marketing Automation &amp; AI:</span> Xây dựng quy trình báo cáo chỉ số Ads Manager thời gian thực qua API, đăng bài tự động bằng AI Agent, Seeding tự động bằng Mini App và gửi báo cáo tuần/quý tự động giúp <span class="highlight-metric">rút ngắn hơn 2 giờ làm việc mỗi ngày</span> cho Team Ads.
               </li>
             </ul>
             <div class="exp-detail-trigger">
@@ -2071,10 +2575,9 @@
           </div>
         </div>
 
-        <!-- Cột mốc 2: NGÔI NHÀ ANNA CO. LTD - JOTUN STUDIO -->
         <div class="timeline-item">
           <div class="timeline-dot"></div>
-          <div class="timeline-card" onclick="openExpModal(1)">
+          <div class="timeline-card" role="button" tabindex="0" onclick="openExpModal(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openExpModal(1);}">
             <div class="timeline-header">
               <div>
                 <h3 class="company-name">NGÔI NHÀ ANNA CO. LTD – JOTUN STUDIO</h3>
@@ -2085,7 +2588,7 @@
             <p class="job-context" data-i18n="exp_2_ctx">Đại lý cấp 1 thương hiệu sơn Dulux – Jotun (Ngành vật liệu xây dựng)</p>
             <ul class="job-list">
               <li data-i18n="exp_2_b1">
-                <span class="highlight-metric">Chiến lược Content &amp; Video ngắn:</span> Xây dựng kế hoạch Content Pillar/Angle hàng tháng; trực tiếp sản xuất <span class="highlight-metric">40+ video</span> trên Facebook, TikTok, YouTube đạt hơn <span class="highlight-metric">3.000+ lượt xem organic</span>.
+                <span class="highlight-metric">Chiến lược Content &amp; Video ngắn:</span> Xây dựng kế hoạch Content Pillar/Angle hàng tháng; trực tiếp sản xuất <span class="highlight-metric">40+ video</span> trên Facebook, TikTok, YouTube đạt hơn <span class="highlight-metric">12.000+ lượt xem organic</span> trên TikTok.
               </li>
               <li data-i18n="exp_2_b2">
                 <span class="highlight-metric">Tăng trưởng Local SEO:</span> Thúc đẩy tăng <span class="highlight-metric">+375% lượng đánh giá trên Google Maps</span> thông qua các chiến dịch tương tác và ưu đãi khách hàng tại điểm bán.
@@ -2101,10 +2604,9 @@
           </div>
         </div>
 
-        <!-- Cột mốc 3: GARDEN TERRA -->
         <div class="timeline-item">
           <div class="timeline-dot"></div>
-          <div class="timeline-card" onclick="openExpModal(2)">
+          <div class="timeline-card" role="button" tabindex="0" onclick="openExpModal(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openExpModal(2);}">
             <div class="timeline-header">
               <div>
                 <h3 class="company-name">GARDEN TERRA</h3>
@@ -2145,7 +2647,6 @@
       </div>
 
       <div class="edu-grid">
-        <!-- Cột trái: Học vấn & Giải thưởng -->
         <div>
           <h3 class="edu-column-title">
             <i class="fa-solid fa-graduation-cap"></i>
@@ -2210,7 +2711,6 @@
           </div>
         </div>
 
-        <!-- Cột phải: Chứng chỉ chuyên môn & Ngoại ngữ -->
         <div>
           <h3 class="edu-column-title">
             <i class="fa-solid fa-certificate"></i>
@@ -2311,7 +2811,6 @@
         <h2 class="section-title" data-i18n="proj_title">Dự án &amp; Minh chứng</h2>
       </div>
 
-      <!-- Bộ lọc danh mục dự án -->
       <div class="filter-bar">
         <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Tất cả (6)</button>
         <button class="filter-btn" data-filter="performance" data-i18n="filter_perf">Performance &amp; Web</button>
@@ -2319,12 +2818,10 @@
         <button class="filter-btn" data-filter="content" data-i18n="filter_content">Content &amp; Branding</button>
       </div>
 
-      <!-- Grid 6 Dự án tiêu biểu -->
       <div class="projects-grid">
-        <!-- Dự án 1 -->
         <article class="project-card" data-category="performance">
           <div class="project-thumb">
-            <img src="https://placehold.co/600x400/1e3a8a/ffffff?text=Facebook+Ads+ROAS+2.3x" alt="Facebook Ads MiinSkin & Pekah" />
+            <img src="baocaothang10.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e3a8a/ffffff?text=Facebook+Ads+ROAS+2.78';" alt="Facebook Ads MiinSkin & Pekah" />
             <div class="project-overlay">
               <span class="project-category-badge">Performance Ads</span>
             </div>
@@ -2332,12 +2829,12 @@
           <div class="project-body">
             <h3 class="project-title" data-i18n="p1_title">Tối ưu Hiệu suất Facebook Ads — MiinSkin &amp; Pekah</h3>
             <p class="project-summary" data-i18n="p1_desc">
-              Quản lý ngân sách 80–100 triệu/tháng cho chiến dịch Sales &amp; Messages, duy trì ROAS 2.3x (CIR dưới 48%) và tối ưu chi phí tin nhắn còn 12.000đ/mess.
+              Quản lý ngân sách 80–100 triệu/tháng cho chiến dịch Sales &amp; Messages; tối ưu CIR từ 41,91% xuống 35,95% và tăng ROAS từ 2,39 lên 2,78 giữa Tháng 9 và Tháng 10/2026.
             </p>
             <div class="project-tags">
               <span class="tag">Meta Ads Manager</span>
-              <span class="tag">ROAS 2.3x</span>
-              <span class="tag">12k/Mess</span>
+              <span class="tag">CIR 41,91% → 35,95%</span>
+              <span class="tag">ROAS 2,39 → 2,78</span>
             </div>
             <button class="btn-proof" onclick="openProjectModal(0)">
               <i class="fa-solid fa-eye"></i>
@@ -2346,10 +2843,9 @@
           </div>
         </article>
 
-        <!-- Dự án 2 -->
         <article class="project-card" data-category="automation">
           <div class="project-thumb">
-            <img src="https://placehold.co/600x400/0f172a/f97316?text=Marketing+Automation+API" alt="Marketing Automation System" />
+            <img src="DASHBOARD ADS TỰ ĐỘNG.png" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0f172a/f97316?text=Marketing+Automation+API';" alt="Marketing Automation System" />
             <div class="project-overlay">
               <span class="project-category-badge">AI &amp; Automation</span>
             </div>
@@ -2371,10 +2867,9 @@
           </div>
         </article>
 
-        <!-- Dự án 3 -->
         <article class="project-card" data-category="performance">
           <div class="project-thumb">
-            <img src="https://placehold.co/600x400/1e3a8a/38bdf8?text=Landing+Page+CR+22.9%25" alt="Webshop & Landing Page CRO" />
+            <img src="Landing Page AIDA.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e3a8a/38bdf8?text=Landing+Page+CR+22.9%25';" alt="Webshop & Landing Page CRO" />
             <div class="project-overlay">
               <span class="project-category-badge">Web &amp; CRO</span>
             </div>
@@ -2396,10 +2891,9 @@
           </div>
         </article>
 
-        <!-- Dự án 4 -->
         <article class="project-card" data-category="performance">
           <div class="project-thumb">
-            <img src="https://placehold.co/600x400/1e3a8a/f97316?text=MiinSkin+Laos+Market" alt="Triển khai MiinSkin tại thị trường Lào" />
+            <img src="slide nghien cuu thi truong Lao.png" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e3a8a/f97316?text=MiinSkin+Laos+Market';" alt="Triển khai MiinSkin tại thị trường Lào" />
             <div class="project-overlay">
               <span class="project-category-badge">Cross-Border Market</span>
             </div>
@@ -2421,10 +2915,9 @@
           </div>
         </article>
 
-        <!-- Dự án 5 -->
         <article class="project-card" data-category="content">
           <div class="project-thumb">
-            <img src="https://placehold.co/600x400/064e3b/ffffff?text=Garden+Terra+%2B700%25+Organic" alt="Garden Terra Branding & Workshop" />
+            <img src="KHÁCH MỜI TẠI WORKSHOP GARDEN TERRA.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/064e3b/ffffff?text=Garden+Terra+%2B700%25+Organic';" alt="Garden Terra Branding & Workshop" />
             <div class="project-overlay">
               <span class="project-category-badge">Branding &amp; Event</span>
             </div>
@@ -2446,10 +2939,9 @@
           </div>
         </article>
 
-        <!-- Dự án 6 -->
         <article class="project-card" data-category="automation">
           <div class="project-thumb">
-            <img src="https://placehold.co/600x400/0f172a/38bdf8?text=Meta+for+Developers+%26+Graph+API" alt="Ứng dụng Meta for Developers & Graph API" />
+            <img src="2 App Meta for Developer.png" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0f172a/38bdf8?text=Meta+for+Developers+%26+Graph+API';" alt="Ứng dụng Meta for Developers & Graph API" />
             <div class="project-overlay">
               <span class="project-category-badge">Meta App &amp; API</span>
             </div>
@@ -2485,7 +2977,6 @@
       </div>
 
       <div class="skills-grid">
-        <!-- Skill 1 -->
         <div class="skill-card">
           <div class="skill-icon"><i class="fa-solid fa-bullseye"></i></div>
           <h3 data-i18n="sk_1_title">Performance Marketing</h3>
@@ -2497,7 +2988,6 @@
           </div>
         </div>
 
-        <!-- Skill 2 -->
         <div class="skill-card">
           <div class="skill-icon"><i class="fa-solid fa-pen-nib"></i></div>
           <h3 data-i18n="sk_2_title">Content &amp; Social Media</h3>
@@ -2509,7 +2999,6 @@
           </div>
         </div>
 
-        <!-- Skill 3 -->
         <div class="skill-card">
           <div class="skill-icon"><i class="fa-solid fa-robot"></i></div>
           <h3 data-i18n="sk_3_title">AI &amp; Marketing Automation</h3>
@@ -2521,7 +3010,6 @@
           </div>
         </div>
 
-        <!-- Skill 4 -->
         <div class="skill-card">
           <div class="skill-icon"><i class="fa-solid fa-laptop-code"></i></div>
           <h3 data-i18n="sk_4_title">Web &amp; Conversion Optimization</h3>
@@ -2533,7 +3021,6 @@
           </div>
         </div>
 
-        <!-- Skill 5 -->
         <div class="skill-card">
           <div class="skill-icon"><i class="fa-solid fa-chart-pie"></i></div>
           <h3 data-i18n="sk_5_title">Phân tích dữ liệu &amp; Báo cáo</h3>
@@ -2545,7 +3032,6 @@
           </div>
         </div>
 
-        <!-- Skill 6 -->
         <div class="skill-card">
           <div class="skill-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
           <h3 data-i18n="sk_6_title">Thiết kế &amp; Tổ chức sự kiện</h3>
@@ -2571,7 +3057,6 @@
       </div>
 
       <div class="contact-grid">
-        <!-- Thông tin liên hệ trực tiếp cho Nhà tuyển dụng -->
         <div class="contact-info-box">
           <h3 data-i18n="contact_heading">Kết nối với Phương Duy</h3>
           <p data-i18n="contact_intro">
@@ -2657,7 +3142,6 @@
         <a href="https://www.facebook.com/phuong.duyy22" target="_blank" rel="noopener" aria-label="Facebook">
           <i class="fa-brands fa-facebook-f"></i>
         </a>
-        <!-- Thay link LinkedIn của bạn vào href bên dưới -->
         <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
           <i class="fa-brands fa-linkedin-in"></i>
         </a>
@@ -2673,7 +3157,6 @@
        ========================================================================== -->
   <div class="modal-backdrop" id="projectModal">
     <div class="modal-box">
-      <!-- Thanh tiêu đề cố định trên cùng khi cuộn toàn màn hình -->
       <div class="modal-topbar">
         <div class="modal-topbar-inner">
           <div class="modal-topbar-left">
@@ -2689,24 +3172,15 @@
       </div>
 
       <div class="modal-inner-container">
-        <!-- Ảnh minh chứng chi tiết (Dashboard / Ads Manager / Report) -->
         <div id="modalImageWrapper" style="position: relative; margin: 1.25rem 0;">
-          <img
-            id="modalImage"
-            class="modal-proof-img"
-            style="margin: 0;"
-            src=""
-            alt="Minh chứng"
-          />
+          <img id="modalImage" class="modal-proof-img" style="margin: 0;" src="" alt="Minh chứng" />
         </div>
 
-        <!-- Khối chỉ số thành tựu nổi bật đặt trên đầu -->
         <div id="modalTopMetrics" class="modal-metrics-banner" style="display: none;">
           <h4 id="modalTopMetricsLabel"><i class="fa-solid fa-trophy"></i> Thành tựu chính</h4>
           <ul id="modalTopMetricsList" class="modal-achievements-list"></ul>
         </div>
 
-        <!-- Bộ ảnh minh chứng cho Kinh nghiệm làm việc -->
         <div id="modalGalleryWrapper" style="display: none;">
           <div id="modalGallery" class="modal-gallery"></div>
           <div id="modalGalleryCaption" class="proof-group-caption" style="display: none;"></div>
@@ -2732,15 +3206,12 @@
           </div>
         </div>
 
-        <!-- Khối Triển khai chi tiết (Ads Manager & Creative A/B Testing) -->
         <div id="modalExecutionSection" class="modal-execution-box" style="display: none;"></div>
       </div>
     </div>
   </div>
 
-  <!-- ==========================================================================
-       LIGHTBOX PHÓNG TO HÌNH ẢNH KHI CLICK
-       ========================================================================== -->
+  <!-- LIGHTBOX PHÓNG TO HÌNH ẢNH KHI CLICK -->
   <div class="lightbox-backdrop" id="imageLightbox">
     <button class="lightbox-close" id="closeLightboxBtn" aria-label="Đóng ảnh phóng to">
       <i class="fa-solid fa-xmark"></i>
@@ -2755,19 +3226,29 @@
     <div id="lightboxCaption" class="lightbox-caption"></div>
   </div>
 
-  <!-- ==========================================================================
-       JAVASCRIPT: XỬ LÝ THEME, SONG NGỮ VIE/ENG, MODAL, ĐẾM SỐ & FORM
-       ========================================================================== -->
+  <!-- Thanh liên hệ nhanh nổi góc dưới bên phải -->
+  <div class="quick-dock" aria-label="Liên hệ nhanh">
+    <button type="button" class="dock-btn top-btn" id="scrollTopBtn" title="Lên đầu trang" aria-label="Lên đầu trang">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+    <a href="mailto:nlpduy2208@gmail.com" class="dock-btn" title="Gửi Email" aria-label="Gửi Email">
+      <i class="fa-solid fa-envelope"></i>
+    </a>
+    <a href="tel:0366009501" class="dock-btn" title="Gọi 0366009501" aria-label="Gọi điện">
+      <i class="fa-solid fa-phone"></i>
+    </a>
+    <a href="https://www.facebook.com/phuong.duyy22" target="_blank" rel="noopener" class="dock-btn" title="Facebook" aria-label="Facebook">
+      <i class="fa-brands fa-facebook-f"></i>
+    </a>
+  </div>
+
   <script>
-    // 1. CẬP NHẬT NĂM HIỆN TẠI Ở FOOTER & TẢI ẢNH ĐẠI DIỆN TRỰC TIẾP
     document.getElementById('currentYear').textContent = new Date().getFullYear();
 
     const avatarPreview = document.getElementById('avatarPreview');
     const avatarInput = document.getElementById('avatarInput');
     const savedAvatar = localStorage.getItem('portfolio_avatar');
-    if (savedAvatar) {
-      avatarPreview.src = savedAvatar;
-    }
+    if (savedAvatar) avatarPreview.src = savedAvatar;
 
     avatarInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
@@ -2775,14 +3256,11 @@
       const reader = new FileReader();
       reader.onload = (ev) => {
         avatarPreview.src = ev.target.result;
-        try {
-          localStorage.setItem('portfolio_avatar', ev.target.result);
-        } catch (err) {}
+        try { localStorage.setItem('portfolio_avatar', ev.target.result); } catch (err) {}
       };
       reader.readAsDataURL(file);
     });
 
-    // 2. DỮ LIỆU SONG NGỮ (TIẾNG VIỆT - TIẾNG ANH)
     const translations = {
       vi: {
         nav_home: "Trang chủ",
@@ -2797,7 +3275,13 @@
         hero_exp_badge: "1.5+ Năm Thực Chiến",
         hero_tagline: "Tối ưu hiệu suất quảng cáo đa kênh & Ứng dụng AI/Automation thúc đẩy tăng trưởng doanh thu thực tế cho doanh nghiệp.",
         hero_cta_projects: "Xem Kinh Nghiệm & Dự Án",
-        hero_cta_contact: "Tải CV / Liên hệ ứng tuyển",
+        hero_cta_contact: "Xem CV / Liên hệ hợp tác",
+        workflow_title: "<i class='fa-solid fa-diagram-project'></i> Quy trình & Tư duy Marketing",
+        wf_1_desc: "Xác định mục tiêu",
+        wf_2_desc: "Thị trường, khách hàng, đối thủ",
+        wf_3_desc: "Chọn kênh, phân bổ ngân sách",
+        wf_4_desc: "Triển khai hoạt động/ thử nghiệm",
+        wf_5_desc: "Đo lường, phân tích, tối ưu",
         about_sub: "TỔNG QUAN HỒ SƠ",
         about_title: "Về tôi",
         about_desc: "Tốt nghiệp chuyên ngành Quản trị Marketing tại Đại học Tài chính - Marketing (UFM) với GPA 3.59/4.0, tôi có hơn 1.5 năm kinh nghiệm thực chiến triển khai Performance Marketing, Content Marketing và vận hành Digital Marketing đa kênh. Thế mạnh của tôi là tư duy phân tích dữ liệu, tối ưu tỷ lệ chuyển đổi (CRO) và tiên phong ứng dụng AI, Marketing Automation vào quy trình vận hành nhằm tiết kiệm chi phí nhân sự và bứt phá doanh thu bền vững cho doanh nghiệp.",
@@ -2807,12 +3291,12 @@
         stat_4: "Tối ưu Cost Per Message",
         exp_sub: "HÀNH TRÌNH THỰC CHIẾN",
         exp_title: "Kinh nghiệm làm việc",
-        exp_1_ctx: "Phụ trách vận hành Digital Marketing cho 2 thương hiệu mỹ phẩm MiinSkin & Pekah",
-        exp_1_b1: "<span class='highlight-metric'>Facebook Ads Doanh số & Tin nhắn:</span> Quản lý ngân sách <span class='highlight-metric'>80–100 triệu đồng/tháng</span>, duy trì hiệu suất ổn định với <span class='highlight-metric'>CIR ~48%, ROAS 2.1x</span>; tối ưu chi phí tin nhắn trung bình còn <span class='highlight-metric'>12.000đ/mess</span>.",
+        exp_1_ctx: "Phụ trách vận hành Digital Marketing cho 2 thương hiệu mỹ phẩm MiinSkin & Pekah — Thị trường Việt Nam & Lào",
+        exp_1_b1: "<span class='highlight-metric'>Facebook Ads Doanh số & Tin nhắn:</span> Quản lý ngân sách <span class='highlight-metric'>80–100 triệu đồng/tháng</span>, tối ưu <span class='highlight-metric'>CIR 48% → 33,6%</span> và duy trì <span class='highlight-metric'>ROAS 2.1x – 2.5x</span>; tối ưu chi phí tin nhắn trung bình còn <span class='highlight-metric'>10.000 – 12.000đ/tin nhắn</span>.",
         exp_1_b2: "<span class='highlight-metric'>Vận hành Webshop & Landing Page:</span> Tăng trưởng doanh thu Webshop <span class='highlight-metric'>+15%</span>, kiểm soát CIR ở mức <span class='highlight-metric'>13%</span>; trực tiếp xây dựng và tối ưu 5+ Landing Page nâng tỷ lệ chuyển đổi đạt <span class='highlight-metric'>22.9%</span>.",
-        exp_1_b3: "<span class='highlight-metric'>Marketing Automation & AI:</span> Xây dựng quy trình báo cáo chỉ số Ads Manager thời gian thực qua API, đăng bài tự động bằng AI Agent, Seeding tự động bằng Mini App và gửi báo cáo tuần/quý tự động giúp tối ưu năng suất Team Ads.",
+        exp_1_b3: "<span class='highlight-metric'>Marketing Automation & AI:</span> Xây dựng quy trình báo cáo chỉ số Ads Manager thời gian thực qua API, đăng bài tự động bằng AI Agent, Seeding tự động bằng Mini App và gửi báo cáo tuần/quý tự động giúp <span class='highlight-metric'>rút ngắn hơn 2 giờ làm việc mỗi ngày</span> cho Team Ads.",
         exp_2_ctx: "Đại lý cấp 1 thương hiệu sơn Dulux – Jotun (Ngành vật liệu xây dựng)",
-        exp_2_b1: "<span class='highlight-metric'>Chiến lược Content & Video ngắn:</span> Xây dựng kế hoạch Content Pillar/Angle hàng tháng; trực tiếp sản xuất <span class='highlight-metric'>40+ video</span> trên Facebook, TikTok, YouTube đạt hơn <span class='highlight-metric'>3.000+ lượt xem organic</span>.",
+        exp_2_b1: "<span class='highlight-metric'>Chiến lược Content & Video ngắn:</span> Xây dựng kế hoạch Content Pillar/Angle hàng tháng; trực tiếp sản xuất <span class='highlight-metric'>40+ video</span> trên Facebook, TikTok, YouTube đạt hơn <span class='highlight-metric'>12.000+ lượt xem organic</span> trên TikTok.",
         exp_2_b2: "<span class='highlight-metric'>Tăng trưởng Local SEO:</span> Thúc đẩy tăng <span class='highlight-metric'>+375% lượng đánh giá trên Google Maps</span> thông qua các chiến dịch tương tác và ưu đãi khách hàng tại điểm bán.",
         exp_2_b3: "<span class='highlight-metric'>Tổ chức sự kiện B2B:</span> Lên kịch bản, điều phối hậu cần và tổ chức thành công <span class='highlight-metric'>2 buổi Mini Talkshow</span> quy mô 30–50 khách mời (thầu, thợ xây dựng).",
         exp_3_ctx: "Startup mô hình bể cây thủy sinh & không gian xanh",
@@ -2856,7 +3340,7 @@
         filter_content: "Content & Branding",
         btn_view_proof: "Xem minh chứng / Chi tiết",
         p1_title: "Tối ưu Hiệu suất Facebook Ads — MiinSkin & Pekah",
-        p1_desc: "Quản lý ngân sách 80–100 triệu/tháng cho chiến dịch Sales & Messages, duy trì ROAS 2.3x (CIR dưới 48%) và tối ưu chi phí tin nhắn còn 12.000đ/mess.",
+        p1_desc: "Quản lý ngân sách 80–100 triệu/tháng cho chiến dịch Sales & Messages; tối ưu CIR từ 41,91% xuống 35,95% và tăng ROAS từ 2,39 lên 2,78 giữa Tháng 9 và Tháng 10/2026.",
         p2_title: "Hệ thống Marketing Automation & Báo cáo API Real-time",
         p2_desc: "Tự động hóa đổ dữ liệu Ads Manager theo thời gian thực qua API, triển khai AI Agent đăng bài, Mini App Seeding và tự động gửi báo cáo tuần/quý.",
         p3_title: "Tối ưu Chuyển đổi Webshop & 5+ Landing Page",
@@ -2905,7 +3389,13 @@
         hero_exp_badge: "1.5+ Years Hands-on",
         hero_tagline: "Optimizing multi-channel ad performance & applying AI/Automation to drive measurable revenue growth for businesses.",
         hero_cta_projects: "View Experience & Projects",
-        hero_cta_contact: "Download CV / Hire Me",
+        hero_cta_contact: "View CV / Contact for Collaboration",
+        workflow_title: "<i class='fa-solid fa-diagram-project'></i> Marketing Process & Mindset",
+        wf_1_desc: "Define objectives",
+        wf_2_desc: "Market, customers, competitors",
+        wf_3_desc: "Channel mix & budget allocation",
+        wf_4_desc: "Execution & experimentation",
+        wf_5_desc: "Measure, analyze, optimize",
         about_sub: "PROFILE SUMMARY",
         about_title: "About Me",
         about_desc: "Graduated in Marketing Management from the University of Finance - Marketing (UFM) with a 3.59/4.0 GPA, I bring over 1.5 years of hands-on experience in Performance Marketing, Content Marketing, and multi-channel Digital Marketing operations. My core strengths lie in data-driven analytics, Conversion Rate Optimization (CRO), and pioneering AI & Marketing Automation workflows to reduce operational overhead and drive sustainable revenue growth.",
@@ -2915,12 +3405,12 @@
         stat_4: "Optimized Cost Per Message",
         exp_sub: "HANDS-ON JOURNEY",
         exp_title: "Work Experience",
-        exp_1_ctx: "Managed end-to-end Digital Marketing for two cosmetic brands: MiinSkin & Pekah",
-        exp_1_b1: "<span class='highlight-metric'>Facebook Sales & Messages Ads:</span> Managed <span class='highlight-metric'>80–100M VND/month</span> ad spend, maintaining stable performance at <span class='highlight-metric'>~48% CIR, 2.1x ROAS</span>; optimized average Cost Per Message down to <span class='highlight-metric'>12,000 VND/mess</span>.",
+        exp_1_ctx: "Managed end-to-end Digital Marketing for two cosmetic brands: MiinSkin & Pekah — Vietnam & Laos Markets",
+        exp_1_b1: "<span class='highlight-metric'>Facebook Sales & Messages Ads:</span> Managed <span class='highlight-metric'>80–100M VND/month</span> ad spend, optimizing <span class='highlight-metric'>CIR from 48% → 33.6%</span> and maintaining <span class='highlight-metric'>2.1x – 2.5x ROAS</span>; reduced average Cost Per Message to <span class='highlight-metric'>10,000 – 12,000 VND/mess</span>.",
         exp_1_b2: "<span class='highlight-metric'>Webshop & Landing Page Operations:</span> Grew Webshop revenue by <span class='highlight-metric'>+15%</span> while keeping CIR at <span class='highlight-metric'>13%</span>; built and optimized 5+ Landing Pages reaching a <span class='highlight-metric'>22.9% conversion rate</span>.",
-        exp_1_b3: "<span class='highlight-metric'>Marketing Automation & AI:</span> Built real-time Ads Manager API reporting dashboards, automated posting via AI Agents, semi-automated Page seeding via Mini Apps, and scheduled weekly/quarterly email reports.",
+        exp_1_b3: "<span class='highlight-metric'>Marketing Automation & AI:</span> Built real-time Ads Manager API reporting dashboards, automated posting via AI Agents, semi-automated Page seeding via Mini Apps, and scheduled weekly/quarterly email reports, <span class='highlight-metric'>saving over 2 working hours daily</span>.",
         exp_2_ctx: "Tier-1 Dulux – Jotun Paint Distributor (Construction Materials Industry)",
-        exp_2_b1: "<span class='highlight-metric'>Content Strategy & Short Videos:</span> Planned monthly Content Pillars/Angles; produced <span class='highlight-metric'>40+ videos</span> across Facebook, TikTok, and YouTube generating <span class='highlight-metric'>3,000+ organic views</span>.",
+        exp_2_b1: "<span class='highlight-metric'>Content Strategy & Short Videos:</span> Planned monthly Content Pillars/Angles; produced <span class='highlight-metric'>40+ videos</span> across Facebook, TikTok, and YouTube generating <span class='highlight-metric'>12,000+ organic TikTok views</span>.",
         exp_2_b2: "<span class='highlight-metric'>Local SEO Growth:</span> Boosted <span class='highlight-metric'>+375% positive reviews on Google Maps</span> through interactive in-store customer engagement campaigns.",
         exp_2_b3: "<span class='highlight-metric'>B2B Event Execution:</span> Scripted, coordinated logistics, and hosted <span class='highlight-metric'>2 Mini Talkshows</span> for 30–50 B2B contractors and builders.",
         exp_3_ctx: "Aquascaping Terrarium & Green Living Startup",
@@ -2964,7 +3454,7 @@
         filter_content: "Content & Branding",
         btn_view_proof: "View Proof / Details",
         p1_title: "Facebook Ads Performance Optimization — MiinSkin & Pekah",
-        p1_desc: "Managed 80–100M VND/month ad spend for Sales & Messages campaigns, maintaining 2.3x ROAS (CIR under 48%) and optimizing Cost Per Message down to 12,000 VND.",
+        p1_desc: "Managed 80–100M VND/month for Sales & Messages campaigns; optimized CIR from 41.91% down to 35.95% and grew ROAS from 2.39 to 2.78 (Sept–Oct 2026).",
         p2_title: "Marketing Automation & Real-time API Reporting System",
         p2_desc: "Automated real-time Ads Manager data syncing via API, deployed AI Agents for daily posting, Mini App seeding, and automated weekly/quarterly reporting.",
         p3_title: "Webshop & 5+ Landing Pages Conversion Optimization",
@@ -3002,34 +3492,35 @@
       }
     };
 
-    // 3. DỮ LIỆU CHI TIẾT MODAL MINH CHỨNG DỰ ÁN (ĐỒNG BỘ ĐÚNG THỨ TỰ 6 THẺ DỰ ÁN)
     const projectDetails = [
       {
         category: "Performance Ads",
-        image: "report thang 10.png.png",
-        fallbackImage: "report thang 10.png",
+        image: "baocaothang10.jpg",
+        fallbackImage: "baocaothang10.png",
+        images: ["baocaothang9.jpg", "baocaothang10.jpg"],
+        imageAlts: [
+          "Tháng 9/2026 — CIR 41,91% | ROAS 2,39",
+          "Tháng 10/2026 — CIR 35,95% | ROAS 2,78"
+        ],
         vi: {
           title: "Tối ưu Hiệu suất Facebook Ads — MiinSkin & Pekah",
-          imageAlt: "Báo cáo hiệu suất Facebook Ads Tháng 10 — MiinSkin & Pekah",
-          challenge: "Quản lý ngân sách quảng cáo 80–100 triệu đồng/tháng cho 2 thương hiệu mỹ phẩm Hàn Quốc (MiinSkin & Pekah) trong thị trường cạnh tranh cao trên nền tảng Meta, yêu cầu duy trì tỷ lệ chi phí quảng cáo trên doanh thu (CIR) ổn định dưới 48% và tăng trưởng doanh thu bền vững.",
+          imageAlt: "Báo cáo hiệu suất Facebook Ads Tháng 9 & Tháng 10 — MiinSkin & Pekah",
+          challenge: "Quản lý ngân sách quảng cáo 80–100 triệu đồng/tháng cho 2 thương hiệu mỹ phẩm Hàn Quốc (MiinSkin & Pekah) tại thị trường Việt Nam & Lào, yêu cầu tối ưu tỷ lệ chi phí quảng cáo trên doanh thu (CIR) từ 48% xuống 33,6% và tăng trưởng doanh thu bền vững.",
           solution: "Phân tách cấu trúc chiến dịch Sales & Messages (vận hành 20–25 chiến dịch/ngày), liên tục A/B testing creative (hook 3 giây đầu, hình ảnh, video review), tối ưu tệp đối tượng theo hành vi mua hàng và đồng bộ thông điệp với Landing Page chuyển đổi cao.",
-          result: "Quản lý ngân sách 80–100 triệu đồng/tháng | Doanh thu cao nhất đạt 219 triệu/tháng | CIR thấp nhất 33,6% (trung bình ~48%, ROAS 2.1x–2.3x) | Tối ưu chi phí tin nhắn còn 12.000đ/mess & đạt KPI 6 tháng liên tiếp."
+          result: "CIR giảm 5,96%: 41,91% (T9) → 35,95% (T10) | ROAS tăng +0,39: 2,39 (T9) → 2,78 (T10) | Vượt KPI doanh thu cả 2 tháng: 134,4% (T9) & 114,5% (T10)."
         },
         en: {
           title: "Facebook Ads Performance Optimization — MiinSkin & Pekah",
-          imageAlt: "October Facebook Ads Performance Report — MiinSkin & Pekah",
-          challenge: "Managing an 80–100M VND/month ad budget for two Korean cosmetic brands (MiinSkin & Pekah) in a highly competitive Meta landscape while keeping Cost-to-Income Ratio (CIR) under 48% and driving sustainable revenue growth.",
+          imageAlt: "September & October Facebook Ads Performance Report — MiinSkin & Pekah",
+          challenge: "Managing an 80–100M VND/month ad budget for two Korean cosmetic brands (MiinSkin & Pekah) across Vietnam & Laos markets, aiming to optimize CIR from 48% down to 33.6% and drive sustainable revenue growth.",
           solution: "Segmented Sales & Messages campaign structures (managing 20–25 active campaigns/day), ran continuous creative A/B testing (3-second hooks, images & review videos), refined purchase-intent audiences, and aligned ads with high-converting Landing Pages.",
-          result: "80–100M VND/month budget managed | Peak monthly revenue hit 219M VND | Lowest CIR at 33.6% (avg ~48%, 2.1x–2.3x ROAS) | Cost Per Message optimized to 12,000 VND & hit KPIs for 6 consecutive months."
+          result: "CIR dropped 5.96%: 41.91% (Sept) → 35.95% (Oct) | ROAS grew +0.39: 2.39 (Sept) → 2.78 (Oct) | Exceeded revenue KPI both months: 134.4% (Sept) & 114.5% (Oct)."
         }
       },
       {
         category: "AI & Automation",
         image: "DASHBOARD ADS TỰ ĐỘNG.png",
-        images: [
-          "DASHBOARD ADS TỰ ĐỘNG.png",
-          "SOURCE CODE DASHBOARD.png"
-        ],
+        images: ["DASHBOARD ADS TỰ ĐỘNG.png", "SOURCE CODE DASHBOARD.png"],
         imageAlts: [
           "Giao diện Dashboard báo cáo Ads tự động real-time",
           "Source code hệ thống đồng bộ API & báo cáo tự động"
@@ -3051,16 +3542,8 @@
         category: "Web & CRO",
         image: "Landing Page AIDA.jpg",
         galleryClass: "lp-grid-3",
-        videos: [
-          "LandingPage_Demo.mp4",
-          "LandingPage_Demo2.mp4",
-          "LandingPage_Demo3.mp4"
-        ],
-        videoAlts: [
-          "Demo Landing Page 1 (00:46)",
-          "Demo Landing Page 2 (00:06)",
-          "Demo Landing Page 3 (00:30)"
-        ],
+        videos: ["LandingPage_Demo.mp4", "LandingPage_Demo2.mp4", "LandingPage_Demo3.mp4"],
+        videoAlts: ["Demo Landing Page 1 (00:46)", "Demo Landing Page 2 (00:06)", "Demo Landing Page 3 (00:30)"],
         editProof: {
           img: "landing page edit.png",
           fallback: "landing page edit.jpg",
@@ -3090,22 +3573,22 @@
           "Thiet lap Pixel + CAPI Lao.png"
         ],
         imageAlts: [
-          "Báo cáo Nghiên cứu Thị trường Lào (20 slide) — Chiến lược & Mở rộng: Tài liệu nghiên cứu thị trường, chân dung khách hàng, phân tích Facebook tại Lào và lộ trình thâm nhập.",
-          "Fanpage MiinSkin Laos & bộ Creative bản địa hóa tiếng Lào: Xây dựng Fanpage mới từ con số 0 và triển khai đồng bộ hệ thống hình ảnh, nội dung quảng cáo bằng tiếng Lào.",
-          "Thiết kế & bản địa hóa Landing Page MiinSkin Lào: Chỉnh sửa bố cục, ưu đãi và ngôn ngữ tiếng Lào tối ưu chuyển đổi cho traffic từ Meta Ads tại Lào.",
-          "Thiết lập đo lường Facebook Pixel & Conversions API (CAPI) cho Lào: Cài đặt hoàn chỉnh mã chuyển đổi Pixel & CAPI trực tiếp trên Landing Page để tối ưu thuật toán phân phối quảng cáo."
+          "Báo cáo Nghiên cứu Thị trường Lào (20 slide) — Chiến lược & Mở rộng",
+          "Fanpage MiinSkin Laos & bộ Creative bản địa hóa tiếng Lào",
+          "Thiết kế & bản địa hóa Landing Page MiinSkin Lào",
+          "Thiết lập đo lường Facebook Pixel & Conversions API (CAPI) cho Lào"
         ],
         vi: {
           title: "Triển khai Thương hiệu MiinSkin tại Thị trường Lào",
-          challenge: "Tham gia dự án từ con số 0 (từ tháng 5) ngay giai đoạn sơ khai mở rộng sang thị trường Lào — bao phủ trọn vẹn từ nghiên cứu thị trường, chiến lược giá, gỡ nút thắt đặc thù vận chuyển & kho bãi bản địa (tại Lào không phổ biến giao hàng tận nhà trực tiếp như ở Việt Nam, cần thuê mạng lưới bưu cục bản địa để khách hàng đến bưu cục gần nhất nhận hàng) đến dựng toàn bộ hạ tầng và chạy Meta Ads.",
-          solution: "Triển khai theo lộ trình 5 bước chuẩn hóa từ 0–1: (01) Nghiên cứu thị trường & đối thủ bản địa, hành vi mua hàng và sức mua; (02) Đề xuất chiến lược giá cân đối biên lợi nhuận & chi phí vận chuyển xuyên biên giới; (03) Hỗ trợ xử lý kho bãi & mô hình nhận hàng tại bưu cục bản địa; (04) Chuẩn bị trọn bộ tài nguyên Ads (lập Fanpage mới, bản địa hóa Landing Page tiếng Lào, cài đặt Meta Pixel & CAPI, setup BM/TKQC & sản xuất Creative); (05) Triển khai hệ thống chiến dịch Meta Ads thực tế tại Lào.",
-          result: "Hoàn thiện Báo cáo Nghiên cứu Thị trường Lào (20 slide) & lộ trình thâm nhập | Giải quyết thành công nút thắt kho vận & giao nhận qua bưu cục bản địa | Xây dựng trọn bộ hạ tầng 0–1 (Fanpage MiinSkin Laos, Creative tiếng Lào, Landing Page bản địa hóa) | Cài đặt hoàn chỉnh Facebook Pixel & Conversions API (CAPI) đo lường chuyển đổi thực tế."
+          challenge: "Tham gia dự án từ con số 0 (từ tháng 5) ngay giai đoạn sơ khai mở rộng sang thị trường Lào — bao phủ trọn vẹn từ nghiên cứu thị trường, chiến lược giá, gỡ nút thắt vận chuyển & kho bãi bản địa đến dựng hạ tầng và chạy Meta Ads.",
+          solution: "Triển khai theo lộ trình 5 bước chuẩn hóa từ 0–1: (01) Nghiên cứu thị trường & đối thủ bản địa; (02) Đề xuất chiến lược giá xuyên biên giới; (03) Xử lý kho bãi & mô hình nhận hàng tại bưu cục bản địa; (04) Chuẩn bị trọn bộ tài nguyên Ads (Fanpage, Landing Page tiếng Lào, Pixel & CAPI); (05) Triển khai chiến dịch Meta Ads tại Lào.",
+          result: "Hoàn thiện Báo cáo Nghiên cứu Thị trường Lào (20 slide) | Giải quyết thành công nút thắt kho vận & giao nhận bưu cục | Xây dựng trọn bộ hạ tầng 0–1 | Cài đặt hoàn chỉnh Facebook Pixel & Conversions API (CAPI)."
         },
         en: {
           title: "MiinSkin Brand Expansion in the Laos Market",
-          challenge: "Joined the Laos market expansion project from scratch (starting in May) — covering end-to-end market research, pricing strategy, solving local logistics bottlenecks (door-to-door delivery is not widespread in Laos like in Vietnam, requiring a local post-office pickup network model), building full ad infrastructure, and launching Meta Ads.",
-          solution: "Executed a 5-step 0-to-1 roadmap: (01) Local market & competitor research, consumer behavior & purchasing power analysis; (02) Pricing strategy balancing profit margins & cross-border shipping costs; (03) Local warehouse & post-office pickup operations; (04) Full Ads infrastructure setup (new Fanpage, Lao-localized Landing Page, Meta Pixel & CAPI, BM/Ad Accounts & localized Creatives); (05) Live Meta Ads campaign execution in Laos.",
-          result: "Completed 20-slide Laos Market Research & Expansion Strategy Report | Resolved local warehousing & post-office pickup logistics bottlenecks | Built full 0-to-1 infrastructure (MiinSkin Laos Fanpage, Lao Creatives, localized Landing Page) | Configured full Facebook Pixel & Conversions API (CAPI) conversion tracking."
+          challenge: "Joined the Laos market expansion project from scratch (starting in May) — covering market research, pricing strategy, local logistics bottlenecks, full ad infrastructure, and Meta Ads.",
+          solution: "Executed a 5-step 0-to-1 roadmap: (01) Market & competitor research; (02) Cross-border pricing strategy; (03) Local warehouse & post-office pickup operations; (04) Full Ads infrastructure setup (Fanpage, Lao Landing Page, Pixel & CAPI); (05) Live Meta Ads execution.",
+          result: "Completed 20-slide Laos Market Research Report | Resolved local post-office pickup logistics | Built full 0-to-1 infrastructure | Configured Facebook Pixel & Conversions API (CAPI)."
         }
       },
       {
@@ -3138,42 +3621,32 @@
       {
         category: "Meta App & API",
         image: "2 App Meta for Developer.png",
-        images: [
-          "2 App Meta for Developer.png",
-          "Source Code Full Quyền.png"
-        ],
+        images: ["2 App Meta for Developer.png", "Source Code Full Quyền.png"],
         imageAlts: [
-          "Ứng dụng tự phát triển trên Meta for Developers (Chế độ Hoạt động) — Trực tiếp khởi tạo và quản trị các ứng dụng doanh nghiệp trên Meta for Developers để liên kết API chính thống cho hệ thống Extension.",
-          "Graph API Explorer – Xác thực quyền & truy xuất dữ liệu Real-Time — Liên kết thành công 32 quyền truy cập (ads_management, pages_show_list, read_page_mailboxes, catalog_management...) đảm bảo dữ liệu chính xác 100%."
+          "Ứng dụng tự phát triển trên Meta for Developers (Chế độ Hoạt động)",
+          "Graph API Explorer – Xác thực 32 quyền & truy xuất dữ liệu Real-Time"
         ],
         vi: {
           title: "Bằng chứng Ứng dụng trên Meta for Developers & Graph API",
-          challenge: "Cần kết nối API chính thống từ Meta để đồng bộ dữ liệu quảng cáo, quản lý Page và vận hành hệ thống Extension nội bộ một cách ổn định, bảo mật và chính xác theo thời gian thực.",
-          solution: "Trực tiếp khởi tạo và quản trị các ứng dụng doanh nghiệp trên Meta for Developers (Chế độ Hoạt động); cấu hình và xác thực thành công 32 quyền truy cập trên Graph API Explorer (ads_management, pages_show_list, read_page_mailboxes, catalog_management...).",
+          challenge: "Cần kết nối API chính thống từ Meta để đồng bộ dữ liệu quảng cáo, quản lý Page và vận hành hệ thống Extension nội bộ ổn định, bảo mật và chính xác theo thời gian thực.",
+          solution: "Trực tiếp khởi tạo và quản trị các ứng dụng doanh nghiệp trên Meta for Developers (Chế độ Hoạt động); cấu hình và xác thực thành công 32 quyền truy cập trên Graph API Explorer.",
           result: "Ứng dụng vận hành ổn định ở Chế độ Hoạt động (Live Mode) | Xác thực thành công 32 quyền Graph API | Truy xuất dữ liệu Real-Time chính xác 100%."
         },
         en: {
           title: "Meta for Developers App & Graph API Integration",
           challenge: "Required official Meta API connectivity to synchronize ad metrics, manage Pages, and power internal Extension tools securely and accurately in real time.",
-          solution: "Directly created and managed Live business apps on Meta for Developers; configured and authenticated 32 permissions via Graph API Explorer (ads_management, pages_show_list, read_page_mailboxes, catalog_management...).",
+          solution: "Directly created and managed Live business apps on Meta for Developers; configured and authenticated 32 permissions via Graph API Explorer.",
           result: "Apps running in Live Mode | Authenticated 32 Graph API permissions | 100% accurate real-time data retrieval."
         }
       }
     ];
 
-    // 3B. DỮ LIỆU CHI TIẾT MODAL KINH NGHIỆM LÀM VIỆC (THAY LINK ẢNH THỰC TẾ CỦA TỪNG CÔNG TY TẠI ĐÂY)
     const experienceDetails = [
       {
         period: "02/2026 – 12/2026",
         company: "COVIKO CO. LTD",
-        images: [
-          "tongchitieu1.jpg",
-          "tongchitieu2.jpg"
-        ],
-        imageAlts: [
-          "Tổng chi tiêu 2/2026 - 20/11/2026 (1)",
-          "Tổng chi tiêu 2/2026 - 20/11/2026 (2)"
-        ],
+        images: ["tongchitieu1.jpg", "tongchitieu2.jpg"],
+        imageAlts: ["Tổng chi tiêu 2/2026 - 20/11/2026 (1)", "Tổng chi tiêu 2/2026 - 20/11/2026 (2)"],
         customLayout: true,
         vi: {
           role: "Digital Marketing Specialist (Thương hiệu MiinSkin & Pekah)",
@@ -3182,11 +3655,11 @@
           topMetrics: [
             "Quản lý Ngân Sách trung bình 80-100 triệu VNĐ",
             "Doanh thu cao nhất ghi nhận 219 triệu",
-            "CIR thấp nhất ghi nhận 33,6%",
-            "Đạt KPI 6 tháng liên tiếp",
-            "Tăng trưởng doanh thu 15% MoM"
+            "Tối ưu CIR 48% → 33,6% | ROAS 2.1x – 2.5x",
+            "Cost Per Message: 10.000 – 12.000đ/tin nhắn",
+            "Automation rút ngắn hơn 2 giờ làm việc mỗi ngày"
           ],
-          description: "Chịu trách nhiệm hoạch định, triển khai và tối ưu toàn diện các kênh Digital Marketing (Facebook Ads, Webshop, Landing Page và hệ thống Marketing Automation) cho 2 thương hiệu mỹ phẩm Hàn Quốc MiinSkin và Pekah.",
+          description: "Chịu trách nhiệm hoạch định, triển khai và tối ưu toàn diện các kênh Digital Marketing (Facebook Ads, Webshop, Landing Page và hệ thống Marketing Automation) cho 2 thương hiệu mỹ phẩm Hàn Quốc MiinSkin và Pekah tại thị trường Việt Nam & Lào.",
           sec2Title: "<i class='fa-solid fa-list-check'></i> Bài toán & Phạm vi vận hành",
           responsibilities: "Quản lý đồng thời nhiều chiến dịch cho 2 thương hiệu, đòi hỏi tối ưu hiệu suất quảng cáo, tỷ lệ chuyển đổi và hiệu quả vận hành.",
           sec2Bullets: [
@@ -3205,12 +3678,7 @@
             heading: "<i class='fa-solid fa-rocket'></i> Triển khai",
             campaignsTitle: "Quản lý 20-25 chiến dịch/ngày",
             adsSharedCaption: "Các TKQC test + scale hằng ngày",
-            adsImages: [
-              "daily ads coviko 14.jpg",
-              "daily ads coviko 19.jpg",
-              "daily ads coviko 21.jpg",
-              "daily ads coviko 22.jpg"
-            ],
+            adsImages: ["daily ads coviko 14.jpg", "daily ads coviko 19.jpg", "daily ads coviko 21.jpg", "daily ads coviko 22.jpg"],
             adsAlts: [
               "Các TKQC test + scale hằng ngày (1)",
               "Các TKQC test + scale hằng ngày (2)",
@@ -3227,21 +3695,9 @@
               "Cấu trúc & thiết lập chiến dịch"
             ],
             creativeThumbs: [
-              {
-                img: "Creative Testing_1.jpg",
-                url: "https://www.facebook.com/share/p/1CyL3UaQMz/",
-                label: "Creative 1 (Review Ranking)"
-              },
-              {
-                img: "Creative Testing_2.png",
-                url: "https://www.facebook.com/share/p/1Evt2vJEV6/",
-                label: "Creative 2 (Sale Image)"
-              },
-              {
-                img: "Creative Testing_3.jpg",
-                url: "https://www.facebook.com/share/v/1DisEF7dEG/",
-                label: "Creative 3 (Sale Video)"
-              }
+              { img: "Creative Testing_1.jpg", url: "https://www.facebook.com/share/p/1CyL3UaQMz/", label: "Creative 1 (Review Ranking)" },
+              { img: "Creative Testing_2.png", url: "https://www.facebook.com/share/p/1Evt2vJEV6/", label: "Creative 2 (Sale Image)" },
+              { img: "Creative Testing_3.jpg", url: "https://www.facebook.com/share/v/1DisEF7dEG/", label: "Creative 3 (Sale Video)" }
             ],
             optProcessTitle: "Quy trình tối ưu hóa",
             optSteps: [
@@ -3260,21 +3716,9 @@
               "<strong>Phân tích:</strong> Theo dõi sự kiện chuyển đổi và hành vi khách hàng để tối ưu."
             ],
             lpImages: [
-              {
-                img: "Landing Page AIDA.jpg",
-                url: "https://www.reviewmyphamhan.com/sale-serum-duong-trang-miinskin-han-quoc",
-                label: "Landing Page AIDA"
-              },
-              {
-                img: "Landing Page dạng TMĐT.jpg",
-                url: "https://www.reviewmyphamhan.com/flash-sale-miinskin-432",
-                label: "Landing Page dạng TMĐT"
-              },
-              {
-                img: "Thankyou Page.png",
-                url: "https://www.reviewmyphamhan.com/miinskin-xac-nhan-don-hang-thanh-cong",
-                label: "Thankyou Page"
-              }
+              { img: "Landing Page AIDA.jpg", url: "https://www.reviewmyphamhan.com/sale-serum-duong-trang-miinskin-han-quoc", label: "Landing Page AIDA" },
+              { img: "Landing Page dạng TMĐT.jpg", url: "https://www.reviewmyphamhan.com/flash-sale-miinskin-432", label: "Landing Page dạng TMĐT" },
+              { img: "Thankyou Page.png", url: "https://www.reviewmyphamhan.com/miinskin-xac-nhan-don-hang-thanh-cong", label: "Thankyou Page" }
             ],
             lpEditProof: {
               img: "landing page edit.png",
@@ -3294,14 +3738,8 @@
                     "Theo dõi KPI hằng ngày trực quan",
                     "Hỗ trợ phân tích nhanh từng nhóm chiến dịch"
                   ],
-                  images: [
-                    "DASHBOARD ADS TỰ ĐỘNG.png",
-                    "SOURCE CODE DASHBOARD.png"
-                  ],
-                  imageAlts: [
-                    "Giao diện Dashboard báo cáo Ads tự động real-time",
-                    "Source code đồng bộ dữ liệu API & tự động hóa báo cáo"
-                  ]
+                  images: ["DASHBOARD ADS TỰ ĐỘNG.png", "SOURCE CODE DASHBOARD.png"],
+                  imageAlts: ["Giao diện Dashboard báo cáo Ads tự động real-time", "Source code đồng bộ dữ liệu API & tự động hóa báo cáo"]
                 },
                 {
                   name: "Ứng dụng 2: Quản lý Page bán tự động",
@@ -3311,30 +3749,20 @@
                     "Hoạt động nhờ gọi API Access Token từ Meta",
                     "Chuẩn hoá cách triển khai vận hành hằng ngày"
                   ],
-                  images: [
-                    "seeding tự động.png",
-                    "source code seeding tự động.png"
-                  ],
-                  imageAlts: [
-                    "Giao diện công cụ quản lý Page & Seeding tự động",
-                    "Source code tích hợp API Access Token & luồng vận hành"
-                  ]
+                  images: ["seeding tự động.png", "source code seeding tự động.png"],
+                  imageAlts: ["Giao diện công cụ quản lý Page & Seeding tự động", "Source code tích hợp API Access Token & luồng vận hành"]
                 },
                 {
                   name: "Ứng dụng 3: Đăng bài tự động bằng Agent",
                   desc: "Xây dựng AI Agent vận hành khép kín quy trình sáng tạo hình ảnh/caption, học xu hướng thiết kế và tự động lên lịch đăng bài đa nền tảng mỗi ngày.",
                   bullets: [
-                    "<strong>Kết nối & Cấp quyền:</strong> Tích hợp và xác thực quyền truy cập đồng bộ giữa Google Sheets, Pinterest và Meta Business Suite.",
-                    "<strong>Daily Workflow (09:00 AM):</strong> Tự động quét Google Sheet kiểm tra trạng thái duyệt; tự động lên lịch đăng các bài đã duyệt lên Meta Business Suite. Với các bài chưa duyệt, Agent đọc ghi chú phản hồi để tự động tinh chỉnh lại Ảnh/Caption.",
-                    "<strong>Daily Workflow (10:00 AM):</strong> Tự động truy cập Pinterest thu thập & phân tích 10 design templates mới nhất theo bộ keyword cho sẵn để nâng cấp thẩm mỹ và bố cục.",
-                    "<strong>Daily Workflow (10:30 AM):</strong> Tự động tạo bộ ảnh & caption mới cho ngày hôm sau dựa trên kiến thức vừa học và cập nhật lên Sheet chờ duyệt (lặp lại tự động mỗi ngày)."
+                    "<strong>Kết nối & Cấp quyền:</strong> Tích hợp đồng bộ Google Sheets, Pinterest và Meta Business Suite.",
+                    "<strong>Daily Workflow (09:00 AM):</strong> Tự động quét Google Sheet kiểm tra trạng thái duyệt; tự động lên lịch đăng bài đã duyệt lên Meta Business Suite.",
+                    "<strong>Daily Workflow (10:00 AM):</strong> Tự động thu thập & phân tích 10 design templates mới nhất trên Pinterest.",
+                    "<strong>Daily Workflow (10:30 AM):</strong> Tự động tạo bộ ảnh & caption mới cho ngày hôm sau và cập nhật lên Sheet chờ duyệt."
                   ],
                   gridClass: "lp-grid-3",
-                  images: [
-                    "Sheet duyệt daily post.png",
-                    "Giao diện Agent Daily post.png",
-                    "Giao diện tự động lên lịch trên Business Suite.jpg"
-                  ],
+                  images: ["Sheet duyệt daily post.png", "Giao diện Agent Daily post.png", "Giao diện tự động lên lịch trên Business Suite.jpg"],
                   imageAlts: [
                     "1. Google Sheet quản lý & duyệt nội dung tự động",
                     "2. Giao diện Agent học 10 design templates & xử lý Daily Post",
@@ -3352,11 +3780,11 @@
           topMetrics: [
             "Managed 80–100M VND average monthly ad spend",
             "Peak monthly revenue recorded at 219M VND",
-            "Lowest CIR recorded at 33.6%",
-            "Achieved KPI targets for 6 consecutive months",
-            "15% Month-over-Month (MoM) revenue growth"
+            "Optimized CIR 48% → 33.6% | ROAS 2.1x – 2.5x",
+            "Cost Per Message: 10,000 – 12,000 VND/mess",
+            "Automation saved over 2 working hours daily"
           ],
-          description: "Responsible for planning, executing, and optimizing full-funnel Digital Marketing channels (Facebook Ads, Webshop, Landing Pages, and Marketing Automation systems) for two Korean cosmetic brands: MiinSkin and Pekah.",
+          description: "Responsible for planning, executing, and optimizing full-funnel Digital Marketing channels (Facebook Ads, Webshop, Landing Pages, and Marketing Automation systems) for two Korean cosmetic brands: MiinSkin and Pekah across Vietnam & Laos markets.",
           sec2Title: "<i class='fa-solid fa-list-check'></i> Operational Scope & Challenges",
           responsibilities: "Simultaneously managing multiple campaigns across 2 brands, requiring continuous optimization of ad performance, conversion rates, and operational efficiency.",
           sec2Bullets: [
@@ -3375,12 +3803,7 @@
             heading: "<i class='fa-solid fa-rocket'></i> Execution & Implementation",
             campaignsTitle: "Managing 20–25 active campaigns/day",
             adsSharedCaption: "Daily Testing & Scaling Ad Accounts",
-            adsImages: [
-              "daily ads coviko 14.jpg",
-              "daily ads coviko 19.jpg",
-              "daily ads coviko 21.jpg",
-              "daily ads coviko 22.jpg"
-            ],
+            adsImages: ["daily ads coviko 14.jpg", "daily ads coviko 19.jpg", "daily ads coviko 21.jpg", "daily ads coviko 22.jpg"],
             adsAlts: [
               "Daily Testing & Scaling Ad Accounts (1)",
               "Daily Testing & Scaling Ad Accounts (2)",
@@ -3397,21 +3820,9 @@
               "Campaign structure & technical setup"
             ],
             creativeThumbs: [
-              {
-                img: "Creative Testing_1.jpg",
-                url: "https://www.facebook.com/share/p/1CyL3UaQMz/",
-                label: "Creative 1 (Review Ranking)"
-              },
-              {
-                img: "Creative Testing_2.png",
-                url: "https://www.facebook.com/share/p/1Evt2vJEV6/",
-                label: "Creative 2 (Sale Image)"
-              },
-              {
-                img: "Creative Testing_3.jpg",
-                url: "https://www.facebook.com/share/v/1DisEF7dEG/",
-                label: "Creative 3 (Sale Video)"
-              }
+              { img: "Creative Testing_1.jpg", url: "https://www.facebook.com/share/p/1CyL3UaQMz/", label: "Creative 1 (Review Ranking)" },
+              { img: "Creative Testing_2.png", url: "https://www.facebook.com/share/p/1Evt2vJEV6/", label: "Creative 2 (Sale Image)" },
+              { img: "Creative Testing_3.jpg", url: "https://www.facebook.com/share/v/1DisEF7dEG/", label: "Creative 3 (Sale Video)" }
             ],
             optProcessTitle: "Optimization Workflow",
             optSteps: [
@@ -3430,21 +3841,9 @@
               "<strong>Behavioral Analytics:</strong> Monitored conversion events and user behavior for continuous optimization."
             ],
             lpImages: [
-              {
-                img: "Landing Page AIDA.jpg",
-                url: "https://www.reviewmyphamhan.com/sale-serum-duong-trang-miinskin-han-quoc",
-                label: "Landing Page AIDA"
-              },
-              {
-                img: "Landing Page dạng TMĐT.jpg",
-                url: "https://www.reviewmyphamhan.com/flash-sale-miinskin-432",
-                label: "Landing Page dạng TMĐT"
-              },
-              {
-                img: "Thankyou Page.png",
-                url: "https://www.reviewmyphamhan.com/miinskin-xac-nhan-don-hang-thanh-cong",
-                label: "Thankyou Page"
-              }
+              { img: "Landing Page AIDA.jpg", url: "https://www.reviewmyphamhan.com/sale-serum-duong-trang-miinskin-han-quoc", label: "Landing Page AIDA" },
+              { img: "Landing Page dạng TMĐT.jpg", url: "https://www.reviewmyphamhan.com/flash-sale-miinskin-432", label: "Landing Page dạng TMĐT" },
+              { img: "Thankyou Page.png", url: "https://www.reviewmyphamhan.com/miinskin-xac-nhan-don-hang-thanh-cong", label: "Thankyou Page" }
             ],
             lpEditProof: {
               img: "landing page edit.png",
@@ -3464,14 +3863,8 @@
                     "Visual daily KPI tracking dashboard",
                     "Supports rapid analysis across individual campaign groups"
                   ],
-                  images: [
-                    "DASHBOARD ADS TỰ ĐỘNG.png",
-                    "SOURCE CODE DASHBOARD.png"
-                  ],
-                  imageAlts: [
-                    "Real-time Automated Ads Reporting Dashboard",
-                    "API Data Sync & Automation Source Code"
-                  ]
+                  images: ["DASHBOARD ADS TỰ ĐỘNG.png", "SOURCE CODE DASHBOARD.png"],
+                  imageAlts: ["Real-time Automated Ads Reporting Dashboard", "API Data Sync & Automation Source Code"]
                 },
                 {
                   name: "App 2: Semi-Automated Page Management",
@@ -3481,30 +3874,20 @@
                     "Powered by Meta API Access Token integration",
                     "Standardized daily page operation workflows"
                   ],
-                  images: [
-                    "seeding tự động.png",
-                    "source code seeding tự động.png"
-                  ],
-                  imageAlts: [
-                    "Semi-Automated Page & Seeding Manager Interface",
-                    "Meta API Access Token & Workflow Source Code"
-                  ]
+                  images: ["seeding tự động.png", "source code seeding tự động.png"],
+                  imageAlts: ["Semi-Automated Page & Seeding Manager Interface", "Meta API Access Token & Workflow Source Code"]
                 },
                 {
                   name: "App 3: Automated Posting via AI Agent",
                   desc: "Built an end-to-end AI Agent automating visual/caption generation, design trend learning, and daily cross-platform post scheduling.",
                   bullets: [
-                    "<strong>Integrations & Permissions:</strong> Connected and authorized seamless API access across Google Sheets, Pinterest, and Meta Business Suite.",
-                    "<strong>Daily Workflow (09:00 AM):</strong> Scans Google Sheets for approval status and schedules approved posts on Meta Business Suite. For unapproved items, the Agent reads feedback notes and regenerates Images/Captions.",
-                    "<strong>Daily Workflow (10:00 AM):</strong> Crawls Pinterest to study and extract 10 top-performing design templates based on preset keywords to upgrade visual skills.",
-                    "<strong>Daily Workflow (10:30 AM):</strong> Automatically generates fresh visuals and captions for the next day and updates the Sheet for review (repeats daily)."
+                    "<strong>Integrations & Permissions:</strong> Connected Google Sheets, Pinterest, and Meta Business Suite.",
+                    "<strong>Daily Workflow (09:00 AM):</strong> Scans Google Sheets for approval and auto-schedules approved posts on Meta Business Suite.",
+                    "<strong>Daily Workflow (10:00 AM):</strong> Crawls Pinterest to analyze 10 top-performing design templates.",
+                    "<strong>Daily Workflow (10:30 AM):</strong> Automatically generates fresh visuals/captions and updates the Sheet for review."
                   ],
                   gridClass: "lp-grid-3",
-                  images: [
-                    "Sheet duyệt daily post.png",
-                    "Giao diện Agent Daily post.png",
-                    "Giao diện tự động lên lịch trên Business Suite.jpg"
-                  ],
+                  images: ["Sheet duyệt daily post.png", "Giao diện Agent Daily post.png", "Giao diện tự động lên lịch trên Business Suite.jpg"],
                   imageAlts: [
                     "1. Automated Google Sheet Approval Workflow",
                     "2. AI Agent Interface & Pinterest 10 Templates Learning",
@@ -3537,24 +3920,9 @@
           titleVi: "Video 3 Workshop kết hợp cùng Trade Marketing các thương hiệu",
           titleEn: "3 Workshops Co-hosted with Brand Trade Marketing Teams",
           items: [
-            {
-              src: "Workshop cùng Kova.mp4",
-              altSrc: "Workshop cùng Kova.mov",
-              labelVi: "Workshop cùng Trade Marketing Kova",
-              labelEn: "Workshop with Kova Trade Marketing"
-            },
-            {
-              src: "Workshop cùng Terraco.mp4",
-              altSrc: "Workshop cùng Terraco.mov",
-              labelVi: "Workshop cùng Trade Marketing Terraco",
-              labelEn: "Workshop with Terraco Trade Marketing"
-            },
-            {
-              src: "Worskshop tại Vũng Tàu.mp4",
-              altSrc: "Workshop tại Vũng Tàu.mp4",
-              labelVi: "Workshop mở rộng thị trường tại Vũng Tàu",
-              labelEn: "Market Expansion Workshop in Vung Tau"
-            }
+            { src: "Workshop cùng Kova.mp4", altSrc: "Workshop cùng Kova.mov", labelVi: "Workshop cùng Trade Marketing Kova", labelEn: "Workshop with Kova Trade Marketing" },
+            { src: "Workshop cùng Terraco.mp4", altSrc: "Workshop cùng Terraco.mov", labelVi: "Workshop cùng Trade Marketing Terraco", labelEn: "Workshop with Terraco Trade Marketing" },
+            { src: "Worskshop tại Vũng Tàu.mp4", altSrc: "Workshop tại Vũng Tàu.mp4", labelVi: "Workshop mở rộng thị trường tại Vũng Tàu", labelEn: "Market Expansion Workshop in Vung Tau" }
           ]
         },
         vi: {
@@ -3562,7 +3930,7 @@
           description: "Phụ trách sáng tạo nội dung đa nền tảng, tăng trưởng Local SEO và phối hợp tổ chức sự kiện B2B cùng đội ngũ Trade Marketing của các thương hiệu cho đại lý cấp 1 phân phối sơn Dulux – Jotun.",
           responsibilities: "Lập kế hoạch Content Pillar/Angle hàng tháng; trực tiếp lên kịch bản, quay dựng video ngắn tư vấn phối màu và kỹ thuật thi công trên TikTok, Reels, Shorts; triển khai chiến dịch đánh giá Google Maps và phối hợp Trade Marketing các hãng (Kova, Terraco...) điều phối hậu cần sự kiện.",
           achievements: [
-            "Sản xuất 40+ video ngắn đạt hơn 3.000+ lượt xem tự nhiên (organic views).",
+            "Sản xuất 40+ video ngắn đạt hơn 12.000+ lượt xem tự nhiên (organic views) trên nền tảng TikTok.",
             "Thúc đẩy tăng +375% lượng đánh giá tích cực trên Google Maps tại điểm bán.",
             "Phối hợp cùng Trade Marketing các thương hiệu tổ chức thành công 3 Workshop & Mini Talkshow quy mô 30–50 khách mời B2B (thầu, thợ xây dựng)."
           ]
@@ -3572,7 +3940,7 @@
           description: "Responsible for multi-platform content creation, Local SEO growth, and B2B event coordination alongside brand Trade Marketing teams for a Tier-1 Dulux – Jotun paint distributor.",
           responsibilities: "Planned monthly Content Pillars/Angles; filmed and edited short videos on color consultation and painting techniques across TikTok, Reels, and Shorts; executed Google Maps review campaigns and coordinated event logistics with Trade Marketing teams (Kova, Terraco, etc.).",
           achievements: [
-            "Produced 40+ short-form videos generating 3,000+ organic views.",
+            "Produced 40+ short-form videos generating 12,000+ organic views on TikTok.",
             "Boosted positive Google Maps reviews by +375% at the retail showroom.",
             "Co-hosted 3 successful Workshops & Mini Talkshows with brand Trade Marketing teams for 30–50 B2B contractors and builders."
           ]
@@ -3615,7 +3983,6 @@
       }
     ];
 
-    // 4. QUẢN LÝ CHẾ ĐỘ SÁNG / TỐI (MẶC ĐỊNH: DARK MODE)
     const htmlEl = document.documentElement;
     const themeToggleBtn = document.getElementById('themeToggle');
     const themeIcon = document.getElementById('themeIcon');
@@ -3643,7 +4010,6 @@
       applyTheme(currentTheme);
     });
 
-    // 5. QUẢN LÝ NGÔN NGỮ VIE / ENG + ICON QUỐC KỲ (MẶC ĐỊNH: VIE)
     const langToggleBtn = document.getElementById('langToggle');
     const langLabel = document.getElementById('langLabel');
     const flagContainer = document.getElementById('flagContainer');
@@ -3675,59 +4041,42 @@
     }
 
     langToggleBtn.addEventListener('click', () => {
-      const nextLang = currentLang === 'vi' ? 'en' : 'vi';
-      applyLanguage(nextLang);
+      applyLanguage(currentLang === 'vi' ? 'en' : 'vi');
     });
 
     applyTheme(currentTheme);
     applyLanguage(currentLang);
 
-    // 6. MOBILE MENU & STICKY HEADER SCROLL EFFECT
     const header = document.getElementById('header');
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const navLinks = document.getElementById('navLinks');
 
     window.addEventListener('scroll', () => {
-      if (window.scrollY > 30) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
+      header.classList.toggle('scrolled', window.scrollY > 30);
 
       const sections = document.querySelectorAll('section');
       let currentSectionId = '';
       sections.forEach(sec => {
-        const top = sec.offsetTop - 120;
-        if (window.scrollY >= top) {
+        if (window.scrollY >= sec.offsetTop - 120) {
           currentSectionId = sec.getAttribute('id');
         }
       });
 
       document.querySelectorAll('.nav-links a').forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${currentSectionId}`) {
-          link.classList.add('active');
-        }
+        link.classList.toggle('active', link.getAttribute('href') === `#${currentSectionId}`);
       });
     });
 
-    mobileMenuBtn.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
-    });
-
+    mobileMenuBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
     navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-      });
+      link.addEventListener('click', () => navLinks.classList.remove('active'));
     });
 
-    // 7. HIỆU ỨNG ĐẾM SỐ (COUNTER ANIMATION) KHI CUỘN TỚI SECTION ABOUT
     let countersStarted = false;
     const statsGrid = document.getElementById('statsGrid');
 
     function runCounters() {
-      const counters = document.querySelectorAll('.stat-number');
-      counters.forEach(counter => {
+      document.querySelectorAll('.stat-number').forEach(counter => {
         const target = parseFloat(counter.getAttribute('data-target'));
         const prefix = counter.getAttribute('data-prefix') || '';
         const suffix = counter.getAttribute('data-suffix') || '';
@@ -3736,16 +4085,12 @@
         const startTime = performance.now();
 
         function update(now) {
-          const elapsed = now - startTime;
-          const progress = Math.min(elapsed / duration, 1);
+          const progress = Math.min((now - startTime) / duration, 1);
           const easeOut = 1 - Math.pow(1 - progress, 3);
           const currentVal = (target * easeOut).toFixed(decimals);
           counter.textContent = `${prefix}${currentVal}${suffix}`;
-          if (progress < 1) {
-            requestAnimationFrame(update);
-          } else {
-            counter.textContent = `${prefix}${target.toFixed(decimals)}${suffix}`;
-          }
+          if (progress < 1) requestAnimationFrame(update);
+          else counter.textContent = `${prefix}${target.toFixed(decimals)}${suffix}`;
         }
         requestAnimationFrame(update);
       });
@@ -3759,35 +4104,24 @@
         }
       });
     }, { threshold: 0.35 });
-
     if (statsGrid) observer.observe(statsGrid);
 
-    // 8. BỘ LỌC DỰ ÁN (PROJECT FILTER)
     const filterBtns = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
-
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         filterBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-
         const filter = btn.getAttribute('data-filter');
         projectCards.forEach(card => {
-          const cat = card.getAttribute('data-category');
-          if (filter === 'all' || cat === filter) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
+          card.classList.toggle('hidden', filter !== 'all' && card.getAttribute('data-category') !== filter);
         });
       });
     });
 
-    // 9. MODAL POPUP CHI TIẾT MINH CHỨNG DỰ ÁN & KINH NGHIỆM LÀM VIỆC
     const projectModal = document.getElementById('projectModal');
     const modalBoxEl = projectModal.querySelector('.modal-box');
     const closeModalBtn = document.getElementById('closeModalBtn');
-    let activeProjectIndex = null;
 
     function closeFullModal() {
       projectModal.querySelectorAll('video').forEach(v => v.pause());
@@ -3820,15 +4154,12 @@
           <h4 style="color: var(--accent-orange); font-size: 1.02rem; margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.5rem;">
             <i class="fa-solid fa-film"></i> ${headingText}
           </h4>
-          <div class="lp-grid-3" style="margin-top: 0;">
-            ${cardsHtml}
-          </div>
+          <div class="lp-grid-3" style="margin-top: 0;">${cardsHtml}</div>
         </div>
       `;
     }
 
     window.openProjectModal = function(index) {
-      activeProjectIndex = index;
       const item = projectDetails[index];
       const data = item[currentLang];
       document.getElementById('modalCategory').textContent = item.category;
@@ -3846,21 +4177,19 @@
         modalImgWrapper.style.display = 'none';
         galleryWrapperEl.className = '';
         galleryEl.className = item.galleryClass || 'lp-grid-3';
-        galleryEl.innerHTML = item.videos
-          .map((src, i) => {
-            const altText = (item.videoAlts && item.videoAlts[i]) ? item.videoAlts[i] : `${data.title} - Demo ${i + 1}`;
-            const movFallback = src.replace(/\.mp4$/i, '.mov');
-            return `
-              <figure class="proof-figure">
-                <video controls playsinline preload="metadata">
-                  <source src="${src}" type="video/mp4" />
-                  <source src="${movFallback}" type="video/quicktime" />
-                </video>
-                <figcaption class="proof-caption"><i class="fa-solid fa-play" style="font-size: 0.7rem; color: var(--accent-orange); margin-right: 4px;"></i> ${altText}</figcaption>
-              </figure>
-            `;
-          })
-          .join('');
+        galleryEl.innerHTML = item.videos.map((src, i) => {
+          const altText = (item.videoAlts && item.videoAlts[i]) ? item.videoAlts[i] : `${data.title} - Demo ${i + 1}`;
+          const movFallback = src.replace(/\.mp4$/i, '.mov');
+          return `
+            <figure class="proof-figure">
+              <video controls playsinline preload="metadata">
+                <source src="${src}" type="video/mp4" />
+                <source src="${movFallback}" type="video/quicktime" />
+              </video>
+              <figcaption class="proof-caption"><i class="fa-solid fa-play" style="font-size: 0.7rem; color: var(--accent-orange); margin-right: 4px;"></i> ${altText}</figcaption>
+            </figure>
+          `;
+        }).join('');
         if (item.editProof) {
           const epCaption = currentLang === 'vi' ? item.editProof.captionVi : item.editProof.captionEn;
           galleryCaptionEl.innerHTML = `
@@ -3878,80 +4207,27 @@
         }
         galleryEl.style.display = 'grid';
         galleryWrapperEl.style.display = 'block';
-      } else if (!savedProjImg && item.imageLinks && item.imageLinks.length > 0) {
-        modalImgWrapper.style.display = 'none';
-        galleryWrapperEl.className = '';
-        galleryEl.className = item.galleryClass || 'modal-gallery';
-        galleryEl.innerHTML = item.imageLinks
-          .map((linkItem, i) => {
-            const labelText = currentLang === 'vi'
-              ? (linkItem.labelVi || linkItem.label || `Minh chứng ${i + 1}`)
-              : (linkItem.labelEn || linkItem.label || `Proof ${i + 1}`);
-            const jpgFallback = linkItem.img.replace(/\.png$/i, '.jpg');
-            return `
-              <a href="${linkItem.url}" target="_blank" rel="noopener" class="creative-thumb-link">
-                <img src="${linkItem.img}" alt="${labelText}" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='${jpgFallback}';}" />
-                <span class="creative-thumb-badge">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i> ${labelText}
-                </span>
-              </a>
-            `;
-          })
-          .join('');
-        if (item.workshopVideos) {
-          galleryCaptionEl.innerHTML = renderWorkshopVideosBlock(item.workshopVideos);
-          galleryCaptionEl.style.background = 'transparent';
-          galleryCaptionEl.style.border = 'none';
-          galleryCaptionEl.style.padding = '0';
-          galleryCaptionEl.style.display = 'block';
-        } else {
-          galleryCaptionEl.style.display = 'none';
-        }
-        galleryEl.style.display = 'grid';
-        galleryWrapperEl.style.display = 'block';
       } else if (!savedProjImg && item.images && item.images.length > 0) {
         modalImgWrapper.style.display = 'none';
         galleryWrapperEl.className = '';
         galleryEl.className = item.galleryClass || 'modal-gallery';
-        galleryEl.innerHTML = item.images
-          .map((src, i) => {
-            const altText = (item.imageAlts && item.imageAlts[i]) ? item.imageAlts[i] : `${data.title} - Minh chứng ${i + 1}`;
-            const jpgFallback = src.replace(/\.png$/i, '.jpg');
-            return `
-              <figure class="proof-figure">
-                <img src="${src}" alt="${altText}" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='${jpgFallback}';}" />
-                <figcaption class="proof-caption">${altText}</figcaption>
-              </figure>
-            `;
-          })
-          .join('');
+        galleryEl.innerHTML = item.images.map((src, i) => {
+          const altText = (item.imageAlts && item.imageAlts[i]) ? item.imageAlts[i] : `${data.title} - Minh chứng ${i + 1}`;
+          const jpgFallback = src.replace(/\.png$/i, '.jpg');
+          return `
+            <figure class="proof-figure">
+              <img src="${src}" alt="${altText}" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='${jpgFallback}';}" />
+              <figcaption class="proof-caption">${altText}</figcaption>
+            </figure>
+          `;
+        }).join('');
         galleryCaptionEl.style.display = 'none';
         galleryEl.style.display = 'grid';
         galleryWrapperEl.style.display = 'block';
       } else {
         galleryWrapperEl.style.display = 'none';
-        modalImg.onerror = function() {
-          if (!this.dataset.triedStep) {
-            this.dataset.triedStep = '1';
-            this.src = 'report thang 10.png';
-          } else if (this.dataset.triedStep === '1') {
-            this.dataset.triedStep = '2';
-            this.src = 'report_thang10.png';
-          } else if (this.dataset.triedStep === '2') {
-            this.dataset.triedStep = '3';
-            this.src = 'report thang 10.jpg';
-          } else if (item.fallbackImage && !this.dataset.triedFallback) {
-            this.dataset.triedFallback = '1';
-            this.src = item.fallbackImage;
-          } else {
-            this.onerror = null;
-            this.src = 'https://placehold.co/1000x520/161f33/f97316?text=Chua+tim+thay+anh+minh+chung';
-          }
-        };
-        delete modalImg.dataset.triedStep;
-        delete modalImg.dataset.triedFallback;
-        modalImg.alt = data.imageAlt || data.title;
         modalImg.src = savedProjImg || item.image;
+        modalImg.alt = data.imageAlt || data.title;
         modalImgWrapper.style.display = 'block';
       }
 
@@ -3959,11 +4235,9 @@
       document.getElementById('modalSec2List').style.display = 'none';
       document.getElementById('modalSec3Bullets').style.display = 'none';
       document.getElementById('modalExecutionSection').style.display = 'none';
-
       document.getElementById('modalSec1Label').innerHTML = translations[currentLang].modal_challenge_lbl;
       document.getElementById('modalSec2Label').innerHTML = translations[currentLang].modal_solution_lbl;
       document.getElementById('modalSec3Label').innerHTML = translations[currentLang].modal_result_lbl;
-
       document.getElementById('modalChallenge').textContent = data.challenge;
       document.getElementById('modalSolution').textContent = data.solution;
 
@@ -3971,10 +4245,8 @@
       const sec3BulletsEl = document.getElementById('modalSec3Bullets');
       if (data.result && data.result.includes('|')) {
         resultEl.style.display = 'none';
-        const metrics = data.result.split('|').map(s => s.trim()).filter(Boolean);
-        sec3BulletsEl.innerHTML = metrics
-          .map(m => `<li><i class="fa-solid fa-circle-check" style="color: var(--accent-orange); margin-right: 0.5rem;"></i><strong>${m}</strong></li>`)
-          .join('');
+        sec3BulletsEl.innerHTML = data.result.split('|').map(s => s.trim()).filter(Boolean)
+          .map(m => `<li><i class="fa-solid fa-circle-check" style="color: var(--accent-orange); margin-right: 0.5rem;"></i><strong>${m}</strong></li>`).join('');
         sec3BulletsEl.style.display = 'flex';
       } else {
         sec3BulletsEl.style.display = 'none';
@@ -3989,10 +4261,8 @@
     };
 
     window.openExpModal = function(index) {
-      activeProjectIndex = null;
       const item = experienceDetails[index];
       const data = item[currentLang];
-
       document.getElementById('modalCategory').textContent = item.period;
       document.getElementById('modalTitle').textContent = item.company;
 
@@ -4004,18 +4274,12 @@
         subRoleEl.style.display = 'none';
       }
 
-      const modalImgWrapper = document.getElementById('modalImageWrapper');
-      const modalImg = document.getElementById('modalImage');
-      modalImg.src = '';
-      modalImgWrapper.style.display = 'none';
+      document.getElementById('modalImageWrapper').style.display = 'none';
 
       const topMetricsBox = document.getElementById('modalTopMetrics');
-      const topMetricsLabel = document.getElementById('modalTopMetricsLabel');
       const topMetricsList = document.getElementById('modalTopMetricsList');
       if (data.topMetrics && data.topMetrics.length > 0) {
-        topMetricsLabel.innerHTML = data.topMetricsTitle || (currentLang === 'vi'
-          ? "<i class='fa-solid fa-trophy'></i> Thành tựu chính"
-          : "<i class='fa-solid fa-trophy'></i> Key Achievements");
+        document.getElementById('modalTopMetricsLabel').innerHTML = data.topMetricsTitle || "<i class='fa-solid fa-trophy'></i> Thành tựu chính";
         topMetricsList.innerHTML = data.topMetrics.map(m => `<li>${m}</li>`).join('');
         topMetricsBox.style.display = 'block';
       } else {
@@ -4029,22 +4293,16 @@
       if (item.imageLinks && item.imageLinks.length > 0) {
         galleryWrapperEl.className = '';
         galleryEl.className = item.galleryClass || 'modal-gallery';
-        galleryEl.innerHTML = item.imageLinks
-          .map((linkItem, i) => {
-            const labelText = currentLang === 'vi'
-              ? (linkItem.labelVi || linkItem.label || `Minh chứng ${i + 1}`)
-              : (linkItem.labelEn || linkItem.label || `Proof ${i + 1}`);
-            const jpgFallback = linkItem.img.replace(/\.png$/i, '.jpg');
-            return `
-              <a href="${linkItem.url}" target="_blank" rel="noopener" class="creative-thumb-link">
-                <img src="${linkItem.img}" alt="${labelText}" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='${jpgFallback}';}" />
-                <span class="creative-thumb-badge">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i> ${labelText}
-                </span>
-              </a>
-            `;
-          })
-          .join('');
+        galleryEl.innerHTML = item.imageLinks.map((linkItem, i) => {
+          const labelText = currentLang === 'vi' ? (linkItem.labelVi || `Minh chứng ${i + 1}`) : (linkItem.labelEn || `Proof ${i + 1}`);
+          const jpgFallback = linkItem.img.replace(/\.png$/i, '.jpg');
+          return `
+            <a href="${linkItem.url}" target="_blank" rel="noopener" class="creative-thumb-link">
+              <img src="${linkItem.img}" alt="${labelText}" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='${jpgFallback}';}" />
+              <span class="creative-thumb-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> ${labelText}</span>
+            </a>
+          `;
+        }).join('');
         if (item.workshopVideos) {
           galleryCaptionEl.innerHTML = renderWorkshopVideosBlock(item.workshopVideos);
           galleryCaptionEl.style.background = 'transparent';
@@ -4059,28 +4317,16 @@
       } else if (item.images && item.images.length > 0) {
         if (data.galleryCaption) {
           galleryWrapperEl.className = 'proof-group-box';
-          galleryEl.innerHTML = item.images
-            .map((src, i) => {
-              const altText = (item.imageAlts && item.imageAlts[i]) ? item.imageAlts[i] : data.galleryCaption;
-              return `<img src="${src}" alt="${altText}" />`;
-            })
-            .join('');
+          galleryEl.innerHTML = item.images.map((src, i) => `<img src="${src}" alt="${(item.imageAlts && item.imageAlts[i]) || data.galleryCaption}" />`).join('');
           galleryCaptionEl.textContent = data.galleryCaption;
           galleryCaptionEl.style.display = 'block';
         } else {
           galleryWrapperEl.className = '';
           galleryEl.className = item.galleryClass || 'modal-gallery';
-          galleryEl.innerHTML = item.images
-            .map((src, i) => {
-              const altText = (item.imageAlts && item.imageAlts[i]) ? item.imageAlts[i] : `${item.company} - Minh chứng ${i + 1}`;
-              return `
-                <figure class="proof-figure">
-                  <img src="${src}" alt="${altText}" />
-                  <figcaption class="proof-caption">${altText}</figcaption>
-                </figure>
-              `;
-            })
-            .join('');
+          galleryEl.innerHTML = item.images.map((src, i) => {
+            const altText = (item.imageAlts && item.imageAlts[i]) || `${item.company} - Minh chứng ${i + 1}`;
+            return `<figure class="proof-figure"><img src="${src}" alt="${altText}" /><figcaption class="proof-caption">${altText}</figcaption></figure>`;
+          }).join('');
           galleryCaptionEl.style.display = 'none';
         }
         galleryEl.style.display = 'grid';
@@ -4093,7 +4339,6 @@
         ? "<i class='fa-solid fa-briefcase'></i> Mô tả vai trò & Bối cảnh"
         : "<i class='fa-solid fa-briefcase'></i> Role Description & Context";
       document.getElementById('modalChallenge').textContent = data.description;
-
       document.getElementById('modalSec2Label').innerHTML = data.sec2Title || (currentLang === 'vi'
         ? "<i class='fa-solid fa-list-check'></i> Nhiệm vụ chuyên môn chính"
         : "<i class='fa-solid fa-list-check'></i> Key Responsibilities");
@@ -4110,7 +4355,6 @@
       document.getElementById('modalResult').style.display = 'none';
       const achListEl = document.getElementById('modalAchievementsList');
       const sec3BulletsEl = document.getElementById('modalSec3Bullets');
-
       if (data.sec3Bullets && data.sec3Bullets.length > 0) {
         document.getElementById('modalSec3Label').innerHTML = data.sec3Title;
         achListEl.style.display = 'none';
@@ -4128,147 +4372,60 @@
       const execSectionEl = document.getElementById('modalExecutionSection');
       if (data.execution) {
         const ex = data.execution;
-        const adsHtml = ex.adsSharedCaption
-          ? `
-            <div class="proof-group-box" style="margin: 0.75rem 0 0;">
-              <div class="ads-grid-4">
-                ${ex.adsImages.map((src, i) => {
-                  const altText = (ex.adsAlts && ex.adsAlts[i]) ? ex.adsAlts[i] : ex.adsSharedCaption;
-                  return `<img src="${src}" alt="${altText}" />`;
-                }).join('')}
-              </div>
-              <div class="proof-group-caption">${ex.adsSharedCaption}</div>
-            </div>
-          `
-          : `
+        const adsHtml = `
+          <div class="proof-group-box" style="margin: 0.75rem 0 0;">
             <div class="ads-grid-4">
-              ${ex.adsImages.map((src, i) => {
-                const altText = (ex.adsAlts && ex.adsAlts[i]) ? ex.adsAlts[i] : `Ads Manager ${i + 1}`;
-                return `
-                  <figure class="proof-figure">
-                    <img src="${src}" alt="${altText}" />
-                    <figcaption class="proof-caption">${altText}</figcaption>
-                  </figure>
-                `;
-              }).join('')}
+              ${ex.adsImages.map((src, i) => `<img src="${src}" alt="${(ex.adsAlts && ex.adsAlts[i]) || ex.adsSharedCaption}" />`).join('')}
             </div>
-          `;
-        const testingHtml = ex.testingItems
-          .map(t => `<li>${t}</li>`)
-          .join('');
-        const thumbsHtml = ex.creativeThumbs
-          .map((item, i) => `
-            <a href="${item.url}" target="_blank" rel="noopener" class="creative-thumb-link">
-              <img src="${item.img}" alt="Creative ${i + 1}" />
-              <span class="creative-thumb-badge">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i> ${item.label}
-              </span>
-            </a>
-          `)
-          .join('');
-        const optStepsHtml = ex.optSteps
-          ? ex.optSteps
-              .map(step => `
-                <div class="opt-step-card">
-                  <span class="opt-step-num">${step.num}.</span>
-                  <span class="opt-step-text">${step.text}</span>
-                </div>
-              `)
-              .join('')
-          : '';
-        const lpItemsHtml = ex.lpItems
-          ? ex.lpItems.map(item => `<li>${item}</li>`).join('')
-          : '';
-        const lpImagesHtml = ex.lpImages
-          ? ex.lpImages
-              .map((item, i) => {
-                if (typeof item === 'object' && item.url) {
-                  return `
-                    <a href="${item.url}" target="_blank" rel="noopener" class="creative-thumb-link">
-                      <img src="${item.img}" alt="${item.label || `Landing Page ${i + 1}`}" />
-                      <span class="creative-thumb-badge">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> ${item.label}
-                      </span>
-                    </a>
-                  `;
-                }
-                return `<img src="${item}" alt="Landing Page & Tracking ${i + 1}" />`;
-              })
-              .join('')
-          : '';
-        const lpEditHtml = ex.lpEditProof
-          ? `
-            <figure class="proof-figure lp-edit-showcase">
-              <img src="${ex.lpEditProof.img}" alt="${ex.lpEditProof.caption}" class="zoomable-img" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='${ex.lpEditProof.fallback}';}else if(this.dataset.f==='1'){this.dataset.f='2';this.src='ảnh edit ladipage.png';}" />
-              <figcaption class="proof-caption"><i class="fa-solid fa-pen-ruler" style="color: var(--accent-orange); margin-right: 5px;"></i> ${ex.lpEditProof.caption}</figcaption>
-            </figure>
-          `
-          : '';
-        const automationHtml = ex.automation
-          ? `
+            <div class="proof-group-caption">${ex.adsSharedCaption}</div>
+          </div>
+        `;
+        const testingHtml = ex.testingItems.map(t => `<li>${t}</li>`).join('');
+        const thumbsHtml = ex.creativeThumbs.map((item, i) => `
+          <a href="${item.url}" target="_blank" rel="noopener" class="creative-thumb-link">
+            <img src="${item.img}" alt="Creative ${i + 1}" />
+            <span class="creative-thumb-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> ${item.label}</span>
+          </a>
+        `).join('');
+        const optStepsHtml = ex.optSteps.map(step => `
+          <div class="opt-step-card"><span class="opt-step-num">${step.num}.</span><span class="opt-step-text">${step.text}</span></div>
+        `).join('');
+        const lpItemsHtml = ex.lpItems.map(item => `<li>${item}</li>`).join('');
+        const lpImagesHtml = ex.lpImages.map((item, i) => `
+          <a href="${item.url}" target="_blank" rel="noopener" class="creative-thumb-link">
+            <img src="${item.img}" alt="${item.label || `Landing Page ${i + 1}`}" />
+            <span class="creative-thumb-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> ${item.label}</span>
+          </a>
+        `).join('');
+        const lpEditHtml = ex.lpEditProof ? `
+          <figure class="proof-figure lp-edit-showcase">
+            <img src="${ex.lpEditProof.img}" alt="${ex.lpEditProof.caption}" class="zoomable-img" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='${ex.lpEditProof.fallback}';}else if(this.dataset.f==='1'){this.dataset.f='2';this.src='ảnh edit ladipage.png';}" />
+            <figcaption class="proof-caption"><i class="fa-solid fa-pen-ruler" style="color: var(--accent-orange); margin-right: 5px;"></i> ${ex.lpEditProof.caption}</figcaption>
+          </figure>
+        ` : '';
+        const automationHtml = ex.automation ? `
           <div class="exec-sub-block" style="margin-top: 1rem; margin-bottom: 0; border-color: rgba(249, 115, 22, 0.35);">
             <h5><i class="fa-solid fa-robot"></i> ${ex.automation.title}</h5>
             <p>${ex.automation.desc}</p>
             <div style="display: flex; flex-direction: column; gap: 0.9rem; margin-top: 0.75rem;">
               ${ex.automation.apps.map(app => `
                 <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 0.75rem; padding: 1rem;">
-                  <div style="font-weight: 700; font-size: 0.92rem; color: var(--accent-orange); margin-bottom: 0.35rem;">
-                    ${app.name}
-                  </div>
+                  <div style="font-weight: 700; font-size: 0.92rem; color: var(--accent-orange); margin-bottom: 0.35rem;">${app.name}</div>
                   ${app.desc ? `<p style="font-size: 0.88rem; margin-bottom: 0.5rem;">${app.desc}</p>` : ''}
-                  ${app.bullets && app.bullets.length > 0 ? `
-                    <ul class="modal-sub-list">
-                      ${app.bullets.map(b => `<li>${b}</li>`).join('')}
-                    </ul>
-                  ` : ''}
-                  ${app.images && app.images.length > 0 ? `
-                    <div class="${app.gridClass || 'ads-grid-4'}">
-                      ${app.images.map((src, idx) => {
-                        const altText = (app.imageAlts && app.imageAlts[idx]) ? app.imageAlts[idx] : `${app.name} - ${idx + 1}`;
-                        return `
-                          <figure class="proof-figure">
-                            <img src="${src}" alt="${altText}" />
-                            <figcaption class="proof-caption">${altText}</figcaption>
-                          </figure>
-                        `;
-                      }).join('')}
-                    </div>
-                  ` : ''}
+                  ${app.bullets ? `<ul class="modal-sub-list">${app.bullets.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
+                  ${app.images ? `<div class="${app.gridClass || 'ads-grid-4'}">${app.images.map((src, idx) => `<figure class="proof-figure"><img src="${src}" alt="${(app.imageAlts && app.imageAlts[idx]) || app.name}" /><figcaption class="proof-caption">${(app.imageAlts && app.imageAlts[idx]) || app.name}</figcaption></figure>`).join('')}</div>` : ''}
                 </div>
               `).join('')}
             </div>
           </div>
-          `
-          : '';
+        ` : '';
 
         execSectionEl.innerHTML = `
           <h4>${ex.heading}</h4>
-          <div class="exec-sub-block">
-            <h5><i class="fa-solid fa-layer-group"></i> ${ex.campaignsTitle}</h5>
-            ${adsHtml}
-          </div>
-          <div class="exec-sub-block">
-            <h5><i class="fa-solid fa-wand-magic-sparkles"></i> ${ex.creativeTitle}</h5>
-            <p>${ex.creativeDesc}</p>
-            <div class="exec-testing-label">${ex.testingLabel}</div>
-            <ul class="modal-sub-list">${testingHtml}</ul>
-            <div class="creative-grid-3">${thumbsHtml}</div>
-          </div>
-          ${optStepsHtml ? `
-          <div class="exec-sub-block">
-            <h5><i class="fa-solid fa-arrows-spin"></i> ${ex.optProcessTitle}</h5>
-            <div class="opt-flow-grid">${optStepsHtml}</div>
-          </div>
-          ` : ''}
-          ${ex.lpTitle ? `
-          <div class="exec-sub-block">
-            <h5><i class="fa-solid fa-laptop-code"></i> ${ex.lpTitle}</h5>
-            <p>${ex.lpDesc}</p>
-            <ul class="modal-sub-list">${lpItemsHtml}</ul>
-            <div class="lp-grid-3">${lpImagesHtml}</div>
-            ${lpEditHtml}
-          </div>
-          ` : ''}
+          <div class="exec-sub-block"><h5><i class="fa-solid fa-layer-group"></i> ${ex.campaignsTitle}</h5>${adsHtml}</div>
+          <div class="exec-sub-block"><h5><i class="fa-solid fa-wand-magic-sparkles"></i> ${ex.creativeTitle}</h5><p>${ex.creativeDesc}</p><div class="exec-testing-label">${ex.testingLabel}</div><ul class="modal-sub-list">${testingHtml}</ul><div class="creative-grid-3">${thumbsHtml}</div></div>
+          <div class="exec-sub-block"><h5><i class="fa-solid fa-arrows-spin"></i> ${ex.optProcessTitle}</h5><div class="opt-flow-grid">${optStepsHtml}</div></div>
+          <div class="exec-sub-block"><h5><i class="fa-solid fa-laptop-code"></i> ${ex.lpTitle}</h5><p>${ex.lpDesc}</p><ul class="modal-sub-list">${lpItemsHtml}</ul><div class="lp-grid-3">${lpImagesHtml}</div>${lpEditHtml}</div>
           ${automationHtml}
         `;
         execSectionEl.style.display = 'block';
@@ -4282,21 +4439,14 @@
     };
 
     closeModalBtn.addEventListener('click', closeFullModal);
+    projectModal.addEventListener('click', (e) => { if (e.target === projectModal) closeFullModal(); });
 
-    projectModal.addEventListener('click', (e) => {
-      if (e.target === projectModal) {
-        closeFullModal();
-      }
-    });
-
-    // 9B. LIGHTBOX PHÓNG TO TẤT CẢ HÌNH ẢNH KHI CLICK + LƯỚT XEM THEO NHÓM
     const imageLightbox = document.getElementById('imageLightbox');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxCaption = document.getElementById('lightboxCaption');
     const closeLightboxBtn = document.getElementById('closeLightboxBtn');
     const lightboxPrevBtn = document.getElementById('lightboxPrevBtn');
     const lightboxNextBtn = document.getElementById('lightboxNextBtn');
-
     let lightboxGroup = [];
     let lightboxCurrentIndex = 0;
 
@@ -4311,26 +4461,12 @@
         }
       };
       lightboxImg.src = current.src;
-
-      const counterPrefix = lightboxGroup.length > 1
-        ? `[${lightboxCurrentIndex + 1} / ${lightboxGroup.length}] `
-        : '';
-      const fallbackHint = currentLang === 'vi'
-        ? 'Nhấn ESC hoặc click ra ngoài để đóng'
-        : 'Press ESC or click outside to close';
-
-      lightboxCaption.textContent = current.caption
-        ? `${counterPrefix}${current.caption}`
-        : `${counterPrefix}${fallbackHint}`;
+      const counterPrefix = lightboxGroup.length > 1 ? `[${lightboxCurrentIndex + 1} / ${lightboxGroup.length}] ` : '';
+      const fallbackHint = currentLang === 'vi' ? 'Nhấn ESC hoặc click ra ngoài để đóng' : 'Press ESC or click outside to close';
+      lightboxCaption.textContent = current.caption ? `${counterPrefix}${current.caption}` : `${counterPrefix}${fallbackHint}`;
       lightboxCaption.style.display = 'block';
-
-      if (lightboxGroup.length > 1) {
-        lightboxPrevBtn.classList.add('visible');
-        lightboxNextBtn.classList.add('visible');
-      } else {
-        lightboxPrevBtn.classList.remove('visible');
-        lightboxNextBtn.classList.remove('visible');
-      }
+      lightboxPrevBtn.classList.toggle('visible', lightboxGroup.length > 1);
+      lightboxNextBtn.classList.toggle('visible', lightboxGroup.length > 1);
     }
 
     window.navigateLightbox = function(step) {
@@ -4341,93 +4477,48 @@
 
     window.openImageLightbox = function(src, altText, groupList = null, startIndex = 0) {
       if (!src) return;
-      if (groupList && groupList.length > 0) {
-        lightboxGroup = groupList;
-        lightboxCurrentIndex = startIndex;
-      } else {
-        lightboxGroup = [{ src, caption: altText || '' }];
-        lightboxCurrentIndex = 0;
-      }
+      lightboxGroup = (groupList && groupList.length > 0) ? groupList : [{ src, caption: altText || '' }];
+      lightboxCurrentIndex = (groupList && groupList.length > 0) ? startIndex : 0;
       renderLightboxSlide();
       imageLightbox.classList.add('open');
     };
 
-    lightboxPrevBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      navigateLightbox(-1);
-    });
+    lightboxPrevBtn.addEventListener('click', (e) => { e.stopPropagation(); navigateLightbox(-1); });
+    lightboxNextBtn.addEventListener('click', (e) => { e.stopPropagation(); navigateLightbox(1); });
 
-    lightboxNextBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      navigateLightbox(1);
-    });
-
-    // Lắng nghe click trên mọi hình ảnh minh chứng (gom nhóm tự động theo từng cụm ảnh)
     document.addEventListener('click', (e) => {
       const clickedImg = e.target.closest('img');
-      if (!clickedImg) return;
-      if (clickedImg.id === 'lightboxImg' || clickedImg.id === 'avatarPreview') return;
-      if (clickedImg.closest('.creative-thumb-link')) return;
-
+      if (!clickedImg || clickedImg.id === 'lightboxImg' || clickedImg.id === 'avatarPreview' || clickedImg.closest('.creative-thumb-link')) return;
       e.stopPropagation();
-
       const groupContainer = clickedImg.closest('.modal-gallery, .ads-grid-4, .lp-grid-3');
       if (groupContainer) {
-        const groupImgs = Array.from(groupContainer.querySelectorAll('img')).filter(
-          img => !img.closest('.creative-thumb-link')
-        );
-        const groupList = groupImgs.map(img => ({
-          src: img.src,
-          caption: img.alt || ''
-        }));
-        const startIdx = Math.max(0, groupImgs.indexOf(clickedImg));
-        openImageLightbox(clickedImg.src, clickedImg.alt, groupList, startIdx);
+        const groupImgs = Array.from(groupContainer.querySelectorAll('img')).filter(img => !img.closest('.creative-thumb-link'));
+        openImageLightbox(clickedImg.src, clickedImg.alt, groupImgs.map(img => ({ src: img.src, caption: img.alt || '' })), Math.max(0, groupImgs.indexOf(clickedImg)));
       } else {
         openImageLightbox(clickedImg.src, clickedImg.alt);
       }
     });
 
-    closeLightboxBtn.addEventListener('click', () => {
-      imageLightbox.classList.remove('open');
-    });
+    closeLightboxBtn.addEventListener('click', () => imageLightbox.classList.remove('open'));
+    imageLightbox.addEventListener('click', (e) => { if (e.target === imageLightbox) imageLightbox.classList.remove('open'); });
 
-    imageLightbox.addEventListener('click', (e) => {
-      if (e.target === imageLightbox) {
-        imageLightbox.classList.remove('open');
-      }
-    });
-
-    // Hỗ trợ vuốt trái/phải trên thiết bị cảm ứng khi đang mở Lightbox
     let touchStartX = 0;
-    imageLightbox.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-
+    imageLightbox.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
     imageLightbox.addEventListener('touchend', (e) => {
-      const touchEndX = e.changedTouches[0].screenX;
-      const diff = touchStartX - touchEndX;
-      if (Math.abs(diff) > 45) {
-        navigateLightbox(diff > 0 ? 1 : -1);
-      }
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 45) navigateLightbox(diff > 0 ? 1 : -1);
     }, { passive: true });
 
     document.addEventListener('keydown', (e) => {
       if (imageLightbox.classList.contains('open')) {
-        if (e.key === 'Escape') {
-          imageLightbox.classList.remove('open');
-        } else if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          navigateLightbox(1);
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          navigateLightbox(-1);
-        }
+        if (e.key === 'Escape') imageLightbox.classList.remove('open');
+        else if (e.key === 'ArrowRight') { e.preventDefault(); navigateLightbox(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); navigateLightbox(-1); }
       } else if (e.key === 'Escape' && projectModal.classList.contains('open')) {
         closeFullModal();
       }
     });
 
-    // 10. COPY NHANH EMAIL / SĐT (DÙNG EXEC-COMMAND TƯƠNG THÍCH MỌI IFRAME)
     window.copyText = function(text, btnEl) {
       const tempInput = document.createElement('input');
       tempInput.value = text;
@@ -4435,13 +4526,53 @@
       tempInput.select();
       document.execCommand('copy');
       document.body.removeChild(tempInput);
-
       const originalHTML = btnEl.innerHTML;
       btnEl.innerHTML = `<i class="fa-solid fa-check"></i> Copied`;
-      setTimeout(() => {
-        btnEl.innerHTML = originalHTML;
-      }, 1800);
+      setTimeout(() => { btnEl.innerHTML = originalHTML; }, 1800);
     };
+
+    const scrollProgressBar = document.getElementById('scrollProgress');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollProgressBar && docHeight > 0) {
+        scrollProgressBar.style.width = `${Math.min(100, Math.max(0, (scrollTop / docHeight) * 100))}%`;
+      }
+      if (scrollTopBtn) scrollTopBtn.classList.toggle('visible', scrollTop > 380);
+    }, { passive: true });
+
+    if (scrollTopBtn) {
+      scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+
+    document.querySelectorAll('.stat-card, .project-card, .skill-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    const revealTargets = document.querySelectorAll(
+      '.stat-card, .timeline-card, .edu-card, .cert-item, .project-card, .skill-card'
+    );
+    revealTargets.forEach((el, idx) => {
+      el.classList.add('reveal-item');
+      el.style.transitionDelay = `${(idx % 3) * 70}ms`;
+    });
+
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealTargets.forEach(el => revealObserver.observe(el));
   </script>
 </body>
 </html>
