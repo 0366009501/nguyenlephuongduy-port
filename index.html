@@ -504,10 +504,11 @@
 
     .stat-number {
       font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
-      font-size: 1.75rem;
+      font-size: clamp(1.25rem, 1.8vw, 1.6rem);
       font-weight: 800;
       color: var(--text-primary);
       margin-bottom: 0.35rem;
+      white-space: nowrap;
     }
 
     .stat-label {
@@ -2510,7 +2511,7 @@
       <div class="stats-grid" id="statsGrid">
         <div class="stat-card">
           <div class="stat-icon"><i class="fa-solid fa-wallet"></i></div>
-          <div class="stat-number" data-target="100" data-prefix="80 - " data-suffix=" Tr/tháng">80 - 100 Tr/tháng</div>
+          <div class="stat-number" id="statNum1" data-target="100" data-prefix="80 - " data-suffix=" Tr/tháng">80 - 100 Tr/tháng</div>
           <div class="stat-label" data-i18n="stat_1">Ngân sách Ads quản lý</div>
         </div>
 
@@ -2528,7 +2529,7 @@
 
         <div class="stat-card">
           <div class="stat-icon"><i class="fa-solid fa-comments-dollar"></i></div>
-          <div class="stat-number" data-target="12" data-prefix="10 - " data-suffix=".000đ/tin">10 - 12.000đ/tin</div>
+          <div class="stat-number" id="statNum4" data-target="12" data-prefix="10 - " data-suffix=".000đ/tin">10 - 12.000đ/tin</div>
           <div class="stat-label" data-i18n="stat_4">Tối ưu Cost Per Message</div>
         </div>
       </div>
@@ -2812,13 +2813,14 @@
       </div>
 
       <div class="filter-bar">
-        <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Tất cả (6)</button>
+        <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Tất cả (7)</button>
         <button class="filter-btn" data-filter="performance" data-i18n="filter_perf">Performance &amp; Web</button>
         <button class="filter-btn" data-filter="automation" data-i18n="filter_auto">AI &amp; Automation</button>
         <button class="filter-btn" data-filter="content" data-i18n="filter_content">Content &amp; Branding</button>
       </div>
 
       <div class="projects-grid">
+        <!-- #1 Performance Ads -->
         <article class="project-card" data-category="performance">
           <div class="project-thumb">
             <img src="baocaothang10.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e3a8a/ffffff?text=Facebook+Ads+ROAS+2.78';" alt="Facebook Ads MiinSkin & Pekah" />
@@ -2843,6 +2845,32 @@
           </div>
         </article>
 
+        <!-- #2 GraphHub Pro (MỚI) -->
+        <article class="project-card" data-category="automation">
+          <div class="project-thumb">
+            <img src="seeding tự động.png" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0f172a/f97316?text=GraphHub+Pro+Meta+Tool';" alt="GraphHub Pro Demo" />
+            <div class="project-overlay">
+              <span class="project-category-badge">AI &amp; Automation</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title" data-i18n="p7_title">GraphHub Pro — Công cụ Quản trị &amp; Tự động hóa Meta</h3>
+            <p class="project-summary" data-i18n="p7_desc">
+              Tự phát triển ứng dụng GraphHub Pro tích hợp Meta Graph API giúp quản lý tập trung Fanpage, theo dõi chỉ số Ads Real-time và tự động hóa tác vụ vận hành Marketing.
+            </p>
+            <div class="project-tags">
+              <span class="tag">GraphHub Pro</span>
+              <span class="tag">Meta Graph API</span>
+              <span class="tag">Video Demo</span>
+            </div>
+            <button class="btn-proof" onclick="openProjectModal(1)">
+              <i class="fa-solid fa-play"></i>
+              <span data-i18n="btn_view_proof_video">Xem video demo / Chi tiết</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- #3 Marketing Automation & API -->
         <article class="project-card" data-category="automation">
           <div class="project-thumb">
             <img src="DASHBOARD ADS TỰ ĐỘNG.png" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0f172a/f97316?text=Marketing+Automation+API';" alt="Marketing Automation System" />
@@ -2860,13 +2888,14 @@
               <span class="tag">AI Agent</span>
               <span class="tag">Mini App Seeding</span>
             </div>
-            <button class="btn-proof" onclick="openProjectModal(1)">
+            <button class="btn-proof" onclick="openProjectModal(2)">
               <i class="fa-solid fa-eye"></i>
               <span data-i18n="btn_view_proof">Xem minh chứng / Chi tiết</span>
             </button>
           </div>
         </article>
 
+        <!-- #4 Webshop & Landing Page CRO -->
         <article class="project-card" data-category="performance">
           <div class="project-thumb">
             <img src="Landing Page AIDA.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e3a8a/38bdf8?text=Landing+Page+CR+22.9%25';" alt="Webshop & Landing Page CRO" />
@@ -2884,13 +2913,14 @@
               <span class="tag">CR 22.9%</span>
               <span class="tag">CIR 13%</span>
             </div>
-            <button class="btn-proof" onclick="openProjectModal(2)">
+            <button class="btn-proof" onclick="openProjectModal(3)">
               <i class="fa-solid fa-eye"></i>
               <span data-i18n="btn_view_proof">Xem minh chứng / Chi tiết</span>
             </button>
           </div>
         </article>
 
+        <!-- #5 MiinSkin Laos Market -->
         <article class="project-card" data-category="performance">
           <div class="project-thumb">
             <img src="slide nghien cuu thi truong Lao.png" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e3a8a/f97316?text=MiinSkin+Laos+Market';" alt="Triển khai MiinSkin tại thị trường Lào" />
@@ -2908,30 +2938,6 @@
               <span class="tag">Cross-Border Ads</span>
               <span class="tag">Market Expansion</span>
             </div>
-            <button class="btn-proof" onclick="openProjectModal(3)">
-              <i class="fa-solid fa-eye"></i>
-              <span data-i18n="btn_view_proof">Xem minh chứng / Chi tiết</span>
-            </button>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="content">
-          <div class="project-thumb">
-            <img src="KHÁCH MỜI TẠI WORKSHOP GARDEN TERRA.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/064e3b/ffffff?text=Garden+Terra+%2B700%25+Organic';" alt="Garden Terra Branding & Workshop" />
-            <div class="project-overlay">
-              <span class="project-category-badge">Branding &amp; Event</span>
-            </div>
-          </div>
-          <div class="project-body">
-            <h3 class="project-title" data-i18n="p5_title">Xây dựng Thương hiệu &amp; Tổ chức Workshop — Garden Terra</h3>
-            <p class="project-summary" data-i18n="p5_desc">
-              Xây dựng CIP Logo, tăng trưởng Fanpage Organic +700% (50 lên 400+ followers), phát triển TikTok 1.200+ followers và tổ chức 2 Workshop ngân sách 5 triệu.
-            </p>
-            <div class="project-tags">
-              <span class="tag">Brand Identity</span>
-              <span class="tag">TikTok 1.2K+</span>
-              <span class="tag">Workshop Event</span>
-            </div>
             <button class="btn-proof" onclick="openProjectModal(4)">
               <i class="fa-solid fa-eye"></i>
               <span data-i18n="btn_view_proof">Xem minh chứng / Chi tiết</span>
@@ -2939,6 +2945,7 @@
           </div>
         </article>
 
+        <!-- #6 Meta for Developers & Graph API -->
         <article class="project-card" data-category="automation">
           <div class="project-thumb">
             <img src="2 App Meta for Developer.png" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0f172a/38bdf8?text=Meta+for+Developers+%26+Graph+API';" alt="Ứng dụng Meta for Developers & Graph API" />
@@ -2957,6 +2964,31 @@
               <span class="tag">32 Permissions</span>
             </div>
             <button class="btn-proof" onclick="openProjectModal(5)">
+              <i class="fa-solid fa-eye"></i>
+              <span data-i18n="btn_view_proof">Xem minh chứng / Chi tiết</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- #7 Garden Terra Branding & Workshop -->
+        <article class="project-card" data-category="content">
+          <div class="project-thumb">
+            <img src="KHÁCH MỜI TẠI WORKSHOP GARDEN TERRA.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/064e3b/ffffff?text=Garden+Terra+%2B700%25+Organic';" alt="Garden Terra Branding & Workshop" />
+            <div class="project-overlay">
+              <span class="project-category-badge">Branding &amp; Event</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title" data-i18n="p5_title">Xây dựng Thương hiệu &amp; Tổ chức Workshop — Garden Terra</h3>
+            <p class="project-summary" data-i18n="p5_desc">
+              Xây dựng CIP Logo, tăng trưởng Fanpage Organic +700% (50 lên 400+ followers), phát triển TikTok 1.200+ followers và tổ chức 2 Workshop ngân sách 5 triệu.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Brand Identity</span>
+              <span class="tag">TikTok 1.2K+</span>
+              <span class="tag">Workshop Event</span>
+            </div>
+            <button class="btn-proof" onclick="openProjectModal(6)">
               <i class="fa-solid fa-eye"></i>
               <span data-i18n="btn_view_proof">Xem minh chứng / Chi tiết</span>
             </button>
@@ -3286,13 +3318,13 @@
         about_title: "Về tôi",
         about_desc: "Tốt nghiệp chuyên ngành Quản trị Marketing tại Đại học Tài chính - Marketing (UFM) với GPA 3.59/4.0, tôi có hơn 1.5 năm kinh nghiệm thực chiến triển khai Performance Marketing, Content Marketing và vận hành Digital Marketing đa kênh. Thế mạnh của tôi là tư duy phân tích dữ liệu, tối ưu tỷ lệ chuyển đổi (CRO) và tiên phong ứng dụng AI, Marketing Automation vào quy trình vận hành nhằm tiết kiệm chi phí nhân sự và bứt phá doanh thu bền vững cho doanh nghiệp.",
         stat_1: "Ngân sách Ads quản lý",
+        stat_1_prefix: "80 - ",
+        stat_1_suffix: " Tr/tháng",
         stat_2: "ROAS trung bình",
         stat_3: "Tỷ lệ chuyển đổi Landing Page",
         stat_4: "Tối ưu Cost Per Message",
-        exp_sub: "HÀNH TRÌNH THỰC CHIẾN",
-        exp_title: "Kinh nghiệm làm việc",
-        exp_1_ctx: "Phụ trách vận hành Digital Marketing cho 2 thương hiệu mỹ phẩm MiinSkin & Pekah — Thị trường Việt Nam & Lào",
-        exp_1_b1: "<span class='highlight-metric'>Facebook Ads Doanh số & Tin nhắn:</span> Quản lý ngân sách <span class='highlight-metric'>80–100 triệu đồng/tháng</span>, tối ưu <span class='highlight-metric'>CIR 48% → 33,6%</span> và duy trì <span class='highlight-metric'>ROAS 2.1x – 2.5x</span>; tối ưu chi phí tin nhắn trung bình còn <span class='highlight-metric'>10.000 – 12.000đ/tin nhắn</span>.",
+        stat_4_prefix: "10 - ",
+        stat_4_suffix: ".000đ/tin",
         exp_1_b2: "<span class='highlight-metric'>Vận hành Webshop & Landing Page:</span> Tăng trưởng doanh thu Webshop <span class='highlight-metric'>+15%</span>, kiểm soát CIR ở mức <span class='highlight-metric'>13%</span>; trực tiếp xây dựng và tối ưu 5+ Landing Page nâng tỷ lệ chuyển đổi đạt <span class='highlight-metric'>22.9%</span>.",
         exp_1_b3: "<span class='highlight-metric'>Marketing Automation & AI:</span> Xây dựng quy trình báo cáo chỉ số Ads Manager thời gian thực qua API, đăng bài tự động bằng AI Agent, Seeding tự động bằng Mini App và gửi báo cáo tuần/quý tự động giúp <span class='highlight-metric'>rút ngắn hơn 2 giờ làm việc mỗi ngày</span> cho Team Ads.",
         exp_2_ctx: "Đại lý cấp 1 thương hiệu sơn Dulux – Jotun (Ngành vật liệu xây dựng)",
@@ -3331,14 +3363,14 @@
         btn_proof_ga: "Xem chứng chỉ Google Analytics",
         btn_proof_excel: "Chứng chỉ Excel",
         btn_proof_word: "Chứng chỉ Word",
-        btn_close_modal: "Đóng",
-        proj_sub: "CASE STUDY & KẾT QUẢ THỰC TẾ",
-        proj_title: "Dự án & Minh chứng",
-        filter_all: "Tất cả (6)",
+        filter_all: "Tất cả (7)",
         filter_perf: "Performance & Web",
         filter_auto: "AI & Automation",
         filter_content: "Content & Branding",
         btn_view_proof: "Xem minh chứng / Chi tiết",
+        btn_view_proof_video: "Xem video demo / Chi tiết",
+        p7_title: "GraphHub Pro — Công cụ Quản trị & Tự động hóa Meta",
+        p7_desc: "Tự phát triển ứng dụng GraphHub Pro tích hợp Meta Graph API giúp quản lý tập trung Fanpage, theo dõi chỉ số Ads Real-time và tự động hóa tác vụ vận hành Marketing.",
         p1_title: "Tối ưu Hiệu suất Facebook Ads — MiinSkin & Pekah",
         p1_desc: "Quản lý ngân sách 80–100 triệu/tháng cho chiến dịch Sales & Messages; tối ưu CIR từ 41,91% xuống 35,95% và tăng ROAS từ 2,39 lên 2,78 giữa Tháng 9 và Tháng 10/2026.",
         p2_title: "Hệ thống Marketing Automation & Báo cáo API Real-time",
@@ -3400,13 +3432,13 @@
         about_title: "About Me",
         about_desc: "Graduated in Marketing Management from the University of Finance - Marketing (UFM) with a 3.59/4.0 GPA, I bring over 1.5 years of hands-on experience in Performance Marketing, Content Marketing, and multi-channel Digital Marketing operations. My core strengths lie in data-driven analytics, Conversion Rate Optimization (CRO), and pioneering AI & Marketing Automation workflows to reduce operational overhead and drive sustainable revenue growth.",
         stat_1: "Ad Budget Managed",
+        stat_1_prefix: "80 - ",
+        stat_1_suffix: "M/mo",
         stat_2: "Average ROAS",
         stat_3: "Landing Page Conversion Rate",
         stat_4: "Optimized Cost Per Message",
-        exp_sub: "HANDS-ON JOURNEY",
-        exp_title: "Work Experience",
-        exp_1_ctx: "Managed end-to-end Digital Marketing for two cosmetic brands: MiinSkin & Pekah — Vietnam & Laos Markets",
-        exp_1_b1: "<span class='highlight-metric'>Facebook Sales & Messages Ads:</span> Managed <span class='highlight-metric'>80–100M VND/month</span> ad spend, optimizing <span class='highlight-metric'>CIR from 48% → 33.6%</span> and maintaining <span class='highlight-metric'>2.1x – 2.5x ROAS</span>; reduced average Cost Per Message to <span class='highlight-metric'>10,000 – 12,000 VND/mess</span>.",
+        stat_4_prefix: "10 - ",
+        stat_4_suffix: "k VND/mess",
         exp_1_b2: "<span class='highlight-metric'>Webshop & Landing Page Operations:</span> Grew Webshop revenue by <span class='highlight-metric'>+15%</span> while keeping CIR at <span class='highlight-metric'>13%</span>; built and optimized 5+ Landing Pages reaching a <span class='highlight-metric'>22.9% conversion rate</span>.",
         exp_1_b3: "<span class='highlight-metric'>Marketing Automation & AI:</span> Built real-time Ads Manager API reporting dashboards, automated posting via AI Agents, semi-automated Page seeding via Mini Apps, and scheduled weekly/quarterly email reports, <span class='highlight-metric'>saving over 2 working hours daily</span>.",
         exp_2_ctx: "Tier-1 Dulux – Jotun Paint Distributor (Construction Materials Industry)",
@@ -3445,14 +3477,14 @@
         btn_proof_ga: "View Google Analytics Certificate",
         btn_proof_excel: "Excel Certificate",
         btn_proof_word: "Word Certificate",
-        btn_close_modal: "Close",
-        proj_sub: "CASE STUDIES & REAL PROOF",
-        proj_title: "Projects & Proof",
-        filter_all: "All (6)",
+        filter_all: "All (7)",
         filter_perf: "Performance & Web",
         filter_auto: "AI & Automation",
         filter_content: "Content & Branding",
         btn_view_proof: "View Proof / Details",
+        btn_view_proof_video: "Watch Demo / Details",
+        p7_title: "GraphHub Pro — Meta Management & Automation Tool",
+        p7_desc: "Self-developed GraphHub Pro integrating Meta Graph API to centrally manage Fanpages, monitor real-time Ads metrics, and automate daily Marketing operations.",
         p1_title: "Facebook Ads Performance Optimization — MiinSkin & Pekah",
         p1_desc: "Managed 80–100M VND/month for Sales & Messages campaigns; optimized CIR from 41.91% down to 35.95% and grew ROAS from 2.39 to 2.78 (Sept–Oct 2026).",
         p2_title: "Marketing Automation & Real-time API Reporting System",
@@ -3515,6 +3547,30 @@
           challenge: "Managing an 80–100M VND/month ad budget for two Korean cosmetic brands (MiinSkin & Pekah) across Vietnam & Laos markets, aiming to optimize CIR from 48% down to 33.6% and drive sustainable revenue growth.",
           solution: "Segmented Sales & Messages campaign structures (managing 20–25 active campaigns/day), ran continuous creative A/B testing (3-second hooks, images & review videos), refined purchase-intent audiences, and aligned ads with high-converting Landing Pages.",
           result: "CIR dropped 5.96%: 41.91% (Sept) → 35.95% (Oct) | ROAS grew +0.39: 2.39 (Sept) → 2.78 (Oct) | Exceeded revenue KPI both months: 134.4% (Sept) & 114.5% (Oct)."
+        }
+      },
+      {
+        category: "AI & Automation",
+        image: "seeding tự động.png",
+        galleryClass: "modal-gallery",
+        videos: ["graphub pro.mp4"],
+        videoAlts: ["Video Demo ứng dụng GraphHub Pro — Quản trị Fanpage & Meta Ads Real-time"],
+        images: ["seeding tự động.png", "source code seeding tự động.png"],
+        imageAlts: [
+          "Giao diện công cụ quản lý Page & Seeding tự động",
+          "Source code tích hợp API Access Token & luồng vận hành"
+        ],
+        vi: {
+          title: "GraphHub Pro — Công cụ Quản trị & Tự động hóa Meta",
+          challenge: "Đội ngũ Marketing thường xuyên phải chuyển đổi thủ công giữa nhiều Fanpage, Trình quản lý quảng cáo và file báo cáo rời rạc, dễ sót dữ liệu và tốn nhiều thời gian vận hành mỗi ngày.",
+          solution: "Tự nghiên cứu và phát triển ứng dụng nội bộ GraphHub Pro kết nối trực tiếp Meta Graph API: cho phép quản lý tập trung danh sách Fanpage, đồng bộ & theo dõi chỉ số chiến dịch thời gian thực, hỗ trợ thao tác vận hành tự động trên một giao diện duy nhất.",
+          result: "Vận hành thực tế mượt mà với dữ liệu Real-time từ Meta Graph API | Tập trung hóa quy trình quản trị Fanpage & Ads | Rút ngắn đáng kể thời gian kiểm tra chỉ số & báo cáo hằng ngày."
+        },
+        en: {
+          title: "GraphHub Pro — Meta Management & Automation Tool",
+          challenge: "Marketing teams constantly had to switch between multiple Fanpages, Ads Manager, and scattered spreadsheets, leading to slow daily operations and fragmented reporting.",
+          solution: "Built GraphHub Pro powered directly by Meta Graph API to centralize Fanpage management, monitor real-time campaign metrics, and streamline automated workflows inside one unified dashboard.",
+          result: "Live real-time data powered by Meta Graph API | Centralized Fanpage & Ads management hub | Significantly reduced daily tracking and reporting time."
         }
       },
       {
@@ -3592,6 +3648,27 @@
         }
       },
       {
+        category: "Meta App & API",
+        image: "2 App Meta for Developer.png",
+        images: ["2 App Meta for Developer.png", "Source Code Full Quyền.png"],
+        imageAlts: [
+          "Ứng dụng tự phát triển trên Meta for Developers (Chế độ Hoạt động)",
+          "Graph API Explorer – Xác thực 32 quyền & truy xuất dữ liệu Real-Time"
+        ],
+        vi: {
+          title: "Bằng chứng Ứng dụng trên Meta for Developers & Graph API",
+          challenge: "Cần kết nối API chính thống từ Meta để đồng bộ dữ liệu quảng cáo, quản lý Page và vận hành hệ thống Extension nội bộ ổn định, bảo mật và chính xác theo thời gian thực.",
+          solution: "Trực tiếp khởi tạo và quản trị các ứng dụng doanh nghiệp trên Meta for Developers (Chế độ Hoạt động); cấu hình và xác thực thành công 32 quyền truy cập trên Graph API Explorer.",
+          result: "Ứng dụng vận hành ổn định ở Chế độ Hoạt động (Live Mode) | Xác thực thành công 32 quyền Graph API | Truy xuất dữ liệu Real-Time chính xác 100%."
+        },
+        en: {
+          title: "Meta for Developers App & Graph API Integration",
+          challenge: "Required official Meta API connectivity to synchronize ad metrics, manage Pages, and power internal Extension tools securely and accurately in real time.",
+          solution: "Directly created and managed Live business apps on Meta for Developers; configured and authenticated 32 permissions via Graph API Explorer.",
+          result: "Apps running in Live Mode | Authenticated 32 Graph API permissions | 100% accurate real-time data retrieval."
+        }
+      },
+      {
         category: "Branding & Event",
         image: "KHÁCH MỜI TẠI WORKSHOP GARDEN TERRA.jpg",
         galleryClass: "lp-grid-3",
@@ -3616,27 +3693,6 @@
           challenge: "Early-stage aquascaping startup with low brand awareness and a tight marketing budget.",
           solution: "Co-created the CIP Logo, produced engaging care-guide content across Fanpage & TikTok, and coordinated hands-on terrarium-making Workshops.",
           result: "+700% organic Fanpage growth (50 to 400+ followers in 3 months) | 1,200+ TikTok followers | Hosted 2 Workshops (20–30 guests each) at ~5M VND/event."
-        }
-      },
-      {
-        category: "Meta App & API",
-        image: "2 App Meta for Developer.png",
-        images: ["2 App Meta for Developer.png", "Source Code Full Quyền.png"],
-        imageAlts: [
-          "Ứng dụng tự phát triển trên Meta for Developers (Chế độ Hoạt động)",
-          "Graph API Explorer – Xác thực 32 quyền & truy xuất dữ liệu Real-Time"
-        ],
-        vi: {
-          title: "Bằng chứng Ứng dụng trên Meta for Developers & Graph API",
-          challenge: "Cần kết nối API chính thống từ Meta để đồng bộ dữ liệu quảng cáo, quản lý Page và vận hành hệ thống Extension nội bộ ổn định, bảo mật và chính xác theo thời gian thực.",
-          solution: "Trực tiếp khởi tạo và quản trị các ứng dụng doanh nghiệp trên Meta for Developers (Chế độ Hoạt động); cấu hình và xác thực thành công 32 quyền truy cập trên Graph API Explorer.",
-          result: "Ứng dụng vận hành ổn định ở Chế độ Hoạt động (Live Mode) | Xác thực thành công 32 quyền Graph API | Truy xuất dữ liệu Real-Time chính xác 100%."
-        },
-        en: {
-          title: "Meta for Developers App & Graph API Integration",
-          challenge: "Required official Meta API connectivity to synchronize ad metrics, manage Pages, and power internal Extension tools securely and accurately in real time.",
-          solution: "Directly created and managed Live business apps on Meta for Developers; configured and authenticated 32 permissions via Graph API Explorer.",
-          result: "Apps running in Live Mode | Authenticated 32 Graph API permissions | 100% accurate real-time data retrieval."
         }
       }
     ];
@@ -3742,13 +3798,15 @@
                   imageAlts: ["Giao diện Dashboard báo cáo Ads tự động real-time", "Source code đồng bộ dữ liệu API & tự động hóa báo cáo"]
                 },
                 {
-                  name: "Ứng dụng 2: Quản lý Page bán tự động",
+                  name: "Ứng dụng 2: Seeding và Quản lý Page tự động từ API Access Token",
                   desc: "Phát triển ứng dụng chuyên biệt cho các tác vụ tương tác và vận hành cộng đồng lặp lại.",
                   bullets: [
                     "Tự động hoá các tác vụ vận hành lặp lại (seeding, đăng bài, trả lời tin nhắn)",
                     "Hoạt động nhờ gọi API Access Token từ Meta",
                     "Chuẩn hoá cách triển khai vận hành hằng ngày"
                   ],
+                  video: "graphub pro.mp4",
+                  videoCaption: "Video Demo ứng dụng GraphHub Pro — Seeding & Quản lý Page tự động từ API Access Token",
                   images: ["seeding tự động.png", "source code seeding tự động.png"],
                   imageAlts: ["Giao diện công cụ quản lý Page & Seeding tự động", "Source code tích hợp API Access Token & luồng vận hành"]
                 },
@@ -3867,13 +3925,15 @@
                   imageAlts: ["Real-time Automated Ads Reporting Dashboard", "API Data Sync & Automation Source Code"]
                 },
                 {
-                  name: "App 2: Semi-Automated Page Management",
+                  name: "App 2: Automated Seeding & Page Management via API Access Token",
                   desc: "Developed a specialized application for repetitive community engagement and page operations.",
                   bullets: [
                     "Automated repetitive operational tasks (seeding, posting, message replies)",
                     "Powered by Meta API Access Token integration",
                     "Standardized daily page operation workflows"
                   ],
+                  video: "graphub pro.mp4",
+                  videoCaption: "GraphHub Pro Demo — Automated Seeding & Page Management via API Access Token",
                   images: ["seeding tự động.png", "source code seeding tự động.png"],
                   imageAlts: ["Semi-Automated Page & Seeding Manager Interface", "Meta API Access Token & Workflow Source Code"]
                 },
@@ -4038,6 +4098,19 @@
       });
 
       themeLabel.textContent = currentTheme === 'dark' ? translations[lang].theme_dark : translations[lang].theme_light;
+
+      const statNum1 = document.getElementById('statNum1');
+      if (statNum1) {
+        statNum1.setAttribute('data-prefix', translations[lang].stat_1_prefix);
+        statNum1.setAttribute('data-suffix', translations[lang].stat_1_suffix);
+        statNum1.textContent = `${translations[lang].stat_1_prefix}100${translations[lang].stat_1_suffix}`;
+      }
+      const statNum4 = document.getElementById('statNum4');
+      if (statNum4) {
+        statNum4.setAttribute('data-prefix', translations[lang].stat_4_prefix);
+        statNum4.setAttribute('data-suffix', translations[lang].stat_4_suffix);
+        statNum4.textContent = `${translations[lang].stat_4_prefix}12${translations[lang].stat_4_suffix}`;
+      }
     }
 
     langToggleBtn.addEventListener('click', () => {
@@ -4076,24 +4149,35 @@
     const statsGrid = document.getElementById('statsGrid');
 
     function runCounters() {
-      document.querySelectorAll('.stat-number').forEach(counter => {
-        const target = parseFloat(counter.getAttribute('data-target'));
-        const prefix = counter.getAttribute('data-prefix') || '';
-        const suffix = counter.getAttribute('data-suffix') || '';
-        const decimals = parseInt(counter.getAttribute('data-decimals') || '0', 10);
-        const duration = 1400;
-        const startTime = performance.now();
+      const counters = Array.from(document.querySelectorAll('.stat-number')).map(el => ({
+        el,
+        target: parseFloat(el.getAttribute('data-target')),
+        prefix: el.getAttribute('data-prefix') || '',
+        suffix: el.getAttribute('data-suffix') || '',
+        decimals: parseInt(el.getAttribute('data-decimals') || '0', 10),
+        // Thẻ thứ 4 (10 - 12.000đ/tin) kết thúc chậm hơn 0.8s so với 3 thẻ còn lại
+        duration: el.id === 'statNum4' ? 2200 : 1400
+      }));
 
-        function update(now) {
-          const progress = Math.min((now - startTime) / duration, 1);
+      const maxDuration = Math.max(...counters.map(c => c.duration));
+      const startTime = performance.now();
+
+      function updateAll(now) {
+        const elapsed = now - startTime;
+
+        counters.forEach(({ el, target, prefix, suffix, decimals, duration }) => {
+          const progress = Math.min(elapsed / duration, 1);
           const easeOut = 1 - Math.pow(1 - progress, 3);
-          const currentVal = (target * easeOut).toFixed(decimals);
-          counter.textContent = `${prefix}${currentVal}${suffix}`;
-          if (progress < 1) requestAnimationFrame(update);
-          else counter.textContent = `${prefix}${target.toFixed(decimals)}${suffix}`;
+          const val = progress < 1 ? (target * easeOut).toFixed(decimals) : target.toFixed(decimals);
+          el.textContent = `${prefix}${val}${suffix}`;
+        });
+
+        if (elapsed < maxDuration) {
+          requestAnimationFrame(updateAll);
         }
-        requestAnimationFrame(update);
-      });
+      }
+
+      requestAnimationFrame(updateAll);
     }
 
     const observer = new IntersectionObserver((entries) => {
@@ -4176,20 +4260,41 @@
       if (!savedProjImg && item.videos && item.videos.length > 0) {
         modalImgWrapper.style.display = 'none';
         galleryWrapperEl.className = '';
-        galleryEl.className = item.galleryClass || 'lp-grid-3';
-        galleryEl.innerHTML = item.videos.map((src, i) => {
-          const altText = (item.videoAlts && item.videoAlts[i]) ? item.videoAlts[i] : `${data.title} - Demo ${i + 1}`;
-          const movFallback = src.replace(/\.mp4$/i, '.mov');
-          return `
-            <figure class="proof-figure">
-              <video controls playsinline preload="metadata">
-                <source src="${src}" type="video/mp4" />
-                <source src="${movFallback}" type="video/quicktime" />
-              </video>
-              <figcaption class="proof-caption"><i class="fa-solid fa-play" style="font-size: 0.7rem; color: var(--accent-orange); margin-right: 4px;"></i> ${altText}</figcaption>
-            </figure>
-          `;
-        }).join('');
+        if (item.videos.length === 1) {
+          galleryEl.className = '';
+          galleryEl.style.display = 'flex';
+          galleryEl.style.justifyContent = 'center';
+          galleryEl.innerHTML = item.videos.map((src, i) => {
+            const altText = (item.videoAlts && item.videoAlts[i]) ? item.videoAlts[i] : `${data.title} - Demo ${i + 1}`;
+            const movFallback = src.replace(/\.mp4$/i, '.mov');
+            return `
+              <figure class="proof-figure" style="width: 100%; max-width: 820px; margin: 0 auto;">
+                <video controls playsinline preload="metadata" style="width: 100%; max-height: 480px; background: #050811; display: block;">
+                  <source src="${src}" type="video/mp4" />
+                  <source src="${movFallback}" type="video/quicktime" />
+                </video>
+                <figcaption class="proof-caption"><i class="fa-solid fa-play" style="font-size: 0.7rem; color: var(--accent-orange); margin-right: 4px;"></i> ${altText}</figcaption>
+              </figure>
+            `;
+          }).join('');
+        } else {
+          galleryEl.className = item.galleryClass || 'lp-grid-3';
+          galleryEl.style.display = 'grid';
+          galleryEl.style.justifyContent = '';
+          galleryEl.innerHTML = item.videos.map((src, i) => {
+            const altText = (item.videoAlts && item.videoAlts[i]) ? item.videoAlts[i] : `${data.title} - Demo ${i + 1}`;
+            const movFallback = src.replace(/\.mp4$/i, '.mov');
+            return `
+              <figure class="proof-figure">
+                <video controls playsinline preload="metadata">
+                  <source src="${src}" type="video/mp4" />
+                  <source src="${movFallback}" type="video/quicktime" />
+                </video>
+                <figcaption class="proof-caption"><i class="fa-solid fa-play" style="font-size: 0.7rem; color: var(--accent-orange); margin-right: 4px;"></i> ${altText}</figcaption>
+              </figure>
+            `;
+          }).join('');
+        }
         if (item.editProof) {
           const epCaption = currentLang === 'vi' ? item.editProof.captionVi : item.editProof.captionEn;
           galleryCaptionEl.innerHTML = `
@@ -4202,58 +4307,64 @@
           galleryCaptionEl.style.border = 'none';
           galleryCaptionEl.style.padding = '0';
           galleryCaptionEl.style.display = 'block';
+        } else if (item.images && item.images.length > 0) {
+          galleryCaptionEl.innerHTML = `
+            <div class="modal-gallery" style="margin: 1.15rem 0 0;">
+              ${item.images.map((src, i) => {
+                const altText = (item.imageAlts && item.imageAlts[i]) ? item.imageAlts[i] : `${data.title} - Minh chứng ${i + 1}`;
+                const jpgFallback = src.replace(/\.png$/i, '.jpg');
+                return `
+                  <figure class="proof-figure">
+                    <img src="${src}" alt="${altText}" class="zoomable-img" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='${jpgFallback}';}" />
+                    <figcaption class="proof-caption">${altText}</figcaption>
+                  </figure>
+                `;
+              }).join('')}
+            </div>
+          `;
+          galleryCaptionEl.style.background = 'transparent';
+          galleryCaptionEl.style.border = 'none';
+          galleryCaptionEl.style.padding = '0';
+          galleryCaptionEl.style.display = 'block';
         } else {
           galleryCaptionEl.style.display = 'none';
         }
         galleryEl.style.display = 'grid';
         galleryWrapperEl.style.display = 'block';
-      } else if (!savedProjImg && item.images && item.images.length > 0) {
-        modalImgWrapper.style.display = 'none';
-        galleryWrapperEl.className = '';
-        galleryEl.className = item.galleryClass || 'modal-gallery';
-        galleryEl.innerHTML = item.images.map((src, i) => {
-          const altText = (item.imageAlts && item.imageAlts[i]) ? item.imageAlts[i] : `${data.title} - Minh chứng ${i + 1}`;
-          const jpgFallback = src.replace(/\.png$/i, '.jpg');
-          return `
-            <figure class="proof-figure">
-              <img src="${src}" alt="${altText}" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='${jpgFallback}';}" />
-              <figcaption class="proof-caption">${altText}</figcaption>
-            </figure>
-          `;
-        }).join('');
-        galleryCaptionEl.style.display = 'none';
+      } else if (item.images && item.images.length > 0) {
+        if (data.galleryCaption) {
+          galleryWrapperEl.className = 'proof-group-box';
+          galleryEl.innerHTML = item.images.map((src, i) => `<img src="${src}" alt="${(item.imageAlts && item.imageAlts[i]) || data.galleryCaption}" />`).join('');
+          galleryCaptionEl.textContent = data.galleryCaption;
+          galleryCaptionEl.style.display = 'block';
+        } else {
+          galleryWrapperEl.className = '';
+          galleryEl.className = item.galleryClass || 'modal-gallery';
+          galleryEl.innerHTML = item.images.map((src, i) => {
+            const altText = (item.imageAlts && item.imageAlts[i]) || `${item.company} - Minh chứng ${i + 1}`;
+            return `<figure class="proof-figure"><img src="${src}" alt="${altText}" /><figcaption class="proof-caption">${altText}</figcaption></figure>`;
+          }).join('');
+          galleryCaptionEl.style.display = 'none';
+        }
         galleryEl.style.display = 'grid';
         galleryWrapperEl.style.display = 'block';
       } else {
+        modalImgWrapper.style.display = 'none';
         galleryWrapperEl.style.display = 'none';
-        modalImg.src = savedProjImg || item.image;
-        modalImg.alt = data.imageAlt || data.title;
-        modalImgWrapper.style.display = 'block';
       }
 
       document.getElementById('modalTopMetrics').style.display = 'none';
+      document.getElementById('modalSec1Label').innerHTML = translations[currentLang].modal_challenge_lbl;
+      document.getElementById('modalChallenge').textContent = data.challenge;
+      document.getElementById('modalSec2Label').innerHTML = translations[currentLang].modal_solution_lbl;
+      document.getElementById('modalSolution').textContent = data.solution;
       document.getElementById('modalSec2List').style.display = 'none';
+      document.getElementById('modalSec3Label').innerHTML = translations[currentLang].modal_result_lbl;
+      document.getElementById('modalResult').textContent = data.result;
+      document.getElementById('modalResult').style.display = 'block';
+      document.getElementById('modalAchievementsList').style.display = 'none';
       document.getElementById('modalSec3Bullets').style.display = 'none';
       document.getElementById('modalExecutionSection').style.display = 'none';
-      document.getElementById('modalSec1Label').innerHTML = translations[currentLang].modal_challenge_lbl;
-      document.getElementById('modalSec2Label').innerHTML = translations[currentLang].modal_solution_lbl;
-      document.getElementById('modalSec3Label').innerHTML = translations[currentLang].modal_result_lbl;
-      document.getElementById('modalChallenge').textContent = data.challenge;
-      document.getElementById('modalSolution').textContent = data.solution;
-
-      const resultEl = document.getElementById('modalResult');
-      const sec3BulletsEl = document.getElementById('modalSec3Bullets');
-      if (data.result && data.result.includes('|')) {
-        resultEl.style.display = 'none';
-        sec3BulletsEl.innerHTML = data.result.split('|').map(s => s.trim()).filter(Boolean)
-          .map(m => `<li><i class="fa-solid fa-circle-check" style="color: var(--accent-orange); margin-right: 0.5rem;"></i><strong>${m}</strong></li>`).join('');
-        sec3BulletsEl.style.display = 'flex';
-      } else {
-        sec3BulletsEl.style.display = 'none';
-        resultEl.textContent = data.result;
-        resultEl.style.display = 'block';
-      }
-      document.getElementById('modalAchievementsList').style.display = 'none';
 
       modalBoxEl.scrollTop = 0;
       document.body.style.overflow = 'hidden';
@@ -4262,28 +4373,25 @@
 
     window.openExpModal = function(index) {
       const item = experienceDetails[index];
+      if (!item) return;
       const data = item[currentLang];
+
       document.getElementById('modalCategory').textContent = item.period;
       document.getElementById('modalTitle').textContent = item.company;
-
       const subRoleEl = document.getElementById('modalSubRole');
-      if (data.role) {
-        subRoleEl.textContent = data.role;
-        subRoleEl.style.display = 'block';
-      } else {
-        subRoleEl.style.display = 'none';
-      }
+      subRoleEl.textContent = data.role;
+      subRoleEl.style.display = 'inline-block';
 
       document.getElementById('modalImageWrapper').style.display = 'none';
 
-      const topMetricsBox = document.getElementById('modalTopMetrics');
-      const topMetricsList = document.getElementById('modalTopMetricsList');
+      const topMetricsEl = document.getElementById('modalTopMetrics');
+      const topMetricsListEl = document.getElementById('modalTopMetricsList');
       if (data.topMetrics && data.topMetrics.length > 0) {
         document.getElementById('modalTopMetricsLabel').innerHTML = data.topMetricsTitle || "<i class='fa-solid fa-trophy'></i> Thành tựu chính";
-        topMetricsList.innerHTML = data.topMetrics.map(m => `<li>${m}</li>`).join('');
-        topMetricsBox.style.display = 'block';
+        topMetricsListEl.innerHTML = data.topMetrics.map(m => `<li>${m}</li>`).join('');
+        topMetricsEl.style.display = 'block';
       } else {
-        topMetricsBox.style.display = 'none';
+        topMetricsEl.style.display = 'none';
       }
 
       const galleryWrapperEl = document.getElementById('modalGalleryWrapper');
@@ -4292,14 +4400,13 @@
 
       if (item.imageLinks && item.imageLinks.length > 0) {
         galleryWrapperEl.className = '';
-        galleryEl.className = item.galleryClass || 'modal-gallery';
-        galleryEl.innerHTML = item.imageLinks.map((linkItem, i) => {
-          const labelText = currentLang === 'vi' ? (linkItem.labelVi || `Minh chứng ${i + 1}`) : (linkItem.labelEn || `Proof ${i + 1}`);
-          const jpgFallback = linkItem.img.replace(/\.png$/i, '.jpg');
+        galleryEl.className = 'modal-gallery';
+        galleryEl.innerHTML = item.imageLinks.map(link => {
+          const label = currentLang === 'vi' ? link.labelVi : link.labelEn;
           return `
-            <a href="${linkItem.url}" target="_blank" rel="noopener" class="creative-thumb-link">
-              <img src="${linkItem.img}" alt="${labelText}" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='${jpgFallback}';}" />
-              <span class="creative-thumb-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> ${labelText}</span>
+            <a href="${link.url}" target="_blank" rel="noopener" class="creative-thumb-link">
+              <img src="${link.img}" alt="${label}" />
+              <span class="creative-thumb-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> ${label}</span>
             </a>
           `;
         }).join('');
@@ -4319,6 +4426,9 @@
           galleryWrapperEl.className = 'proof-group-box';
           galleryEl.innerHTML = item.images.map((src, i) => `<img src="${src}" alt="${(item.imageAlts && item.imageAlts[i]) || data.galleryCaption}" />`).join('');
           galleryCaptionEl.textContent = data.galleryCaption;
+          galleryCaptionEl.style.background = '';
+          galleryCaptionEl.style.border = '';
+          galleryCaptionEl.style.padding = '';
           galleryCaptionEl.style.display = 'block';
         } else {
           galleryWrapperEl.className = '';
@@ -4413,6 +4523,15 @@
                   <div style="font-weight: 700; font-size: 0.92rem; color: var(--accent-orange); margin-bottom: 0.35rem;">${app.name}</div>
                   ${app.desc ? `<p style="font-size: 0.88rem; margin-bottom: 0.5rem;">${app.desc}</p>` : ''}
                   ${app.bullets ? `<ul class="modal-sub-list">${app.bullets.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
+                  ${app.video ? `
+                    <figure class="proof-figure" style="margin: 0.9rem 0;">
+                      <video controls playsinline preload="metadata" style="width: 100%; max-height: 460px; background: #050811; display: block;">
+                        <source src="${app.video}" type="video/mp4" />
+                        <source src="${app.video.replace(/\.mp4$/i, '.mov')}" type="video/quicktime" />
+                      </video>
+                      <figcaption class="proof-caption"><i class="fa-solid fa-play" style="font-size: 0.7rem; color: var(--accent-orange); margin-right: 4px;"></i> ${app.videoCaption || app.name}</figcaption>
+                    </figure>
+                  ` : ''}
                   ${app.images ? `<div class="${app.gridClass || 'ads-grid-4'}">${app.images.map((src, idx) => `<figure class="proof-figure"><img src="${src}" alt="${(app.imageAlts && app.imageAlts[idx]) || app.name}" /><figcaption class="proof-caption">${(app.imageAlts && app.imageAlts[idx]) || app.name}</figcaption></figure>`).join('')}</div>` : ''}
                 </div>
               `).join('')}
