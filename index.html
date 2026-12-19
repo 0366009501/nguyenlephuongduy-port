@@ -1323,6 +1323,60 @@
       background-color: #f8fafc;
     }
 
+    /* CIP Showcase (Garden Terra) */
+    .cip-showcase-box {
+      margin-top: 1.5rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 0.95rem;
+      padding: 1.5rem;
+    }
+
+    .cip-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .cip-header-row h4 {
+      color: var(--accent-orange);
+      font-size: 1.08rem;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cip-pdf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.52rem 1rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.18), rgba(59, 130, 246, 0.14));
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      color: var(--accent-orange);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .cip-pdf-btn:hover {
+      background: var(--accent-orange);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .cip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
     /* ==========================================================================
        12. RESPONSIVE BREAKPOINTS
        ========================================================================== */
@@ -1604,7 +1658,8 @@
     .modal-proof-img,
     .modal-gallery img,
     .ads-grid-4 img,
-    .lp-grid-3 img {
+    .lp-grid-3 img,
+    .cip-grid img {
       cursor: zoom-in;
       transition: transform 0.3s ease, filter 0.3s ease, box-shadow 0.3s ease;
     }
@@ -1612,7 +1667,8 @@
     .modal-proof-img:hover,
     .modal-gallery img:hover,
     .ads-grid-4 img:hover,
-    .lp-grid-3 img:hover {
+    .lp-grid-3 img:hover,
+    .cip-grid img:hover {
       filter: brightness(1.08);
       box-shadow: 0 8px 20px rgba(249, 115, 22, 0.25);
     }
@@ -1822,7 +1878,7 @@
 
     @media (max-width: 768px) {
       .opt-flow-grid { grid-template-columns: repeat(2, 1fr); }
-      .creative-grid-3, .lp-grid-3 { grid-template-columns: 1fr; }
+      .creative-grid-3, .lp-grid-3, .cip-grid { grid-template-columns: 1fr; }
       .modal-overview-grid, .modal-achievements-list { grid-template-columns: 1fr; }
       .modal-topbar { padding: 0.75rem 1rem; }
       .modal-inner-container { padding: 1.25rem 1rem 3.5rem; }
@@ -2845,7 +2901,7 @@
           </div>
         </article>
 
-        <!-- #2 GraphHub Pro (MỚI) -->
+        <!-- #2 GraphHub Pro -->
         <article class="project-card" data-category="automation">
           <div class="project-thumb">
             <img src="seeding tự động.png" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0f172a/f97316?text=GraphHub+Pro+Meta+Tool';" alt="GraphHub Pro Demo" />
@@ -2923,7 +2979,7 @@
         <!-- #5 MiinSkin Laos Market -->
         <article class="project-card" data-category="performance">
           <div class="project-thumb">
-            <img src="slide nghien cuu thi truong Lao.png" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e3a8a/f97316?text=MiinSkin+Laos+Market';" alt="Triển khai MiinSkin tại thị trường Lào" />
+            <img src="slide nghien cuu thi truong Lao.png" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='slide nghien cuu thi truong Lao.jpg';}else{this.onerror=null;this.src='https://placehold.co/600x400/1e3a8a/f97316?text=MiinSkin+Laos+Market';}" alt="Triển khai MiinSkin tại thị trường Lào" />
             <div class="project-overlay">
               <span class="project-category-badge">Cross-Border Market</span>
             </div>
@@ -2981,10 +3037,10 @@
           <div class="project-body">
             <h3 class="project-title" data-i18n="p5_title">Xây dựng Thương hiệu &amp; Tổ chức Workshop — Garden Terra</h3>
             <p class="project-summary" data-i18n="p5_desc">
-              Xây dựng CIP Logo, tăng trưởng Fanpage Organic +700% (50 lên 400+ followers), phát triển TikTok 1.200+ followers và tổ chức 2 Workshop ngân sách 5 triệu.
+              Xây dựng bộ nhận diện thương hiệu CIP (Logo, Packaging, Uniform, Merchandise, Brand Gift), tăng trưởng Fanpage Organic +700%, phát triển TikTok 1.200+ followers và tổ chức 2 Workshop ngân sách 5 triệu.
             </p>
             <div class="project-tags">
-              <span class="tag">Brand Identity</span>
+              <span class="tag">CIP Brand Identity</span>
               <span class="tag">TikTok 1.2K+</span>
               <span class="tag">Workshop Event</span>
             </div>
@@ -3325,6 +3381,8 @@
         stat_4: "Tối ưu Cost Per Message",
         stat_4_prefix: "10 - ",
         stat_4_suffix: ".000đ/tin",
+        exp_1_ctx: "Phụ trách vận hành Digital Marketing cho 2 thương hiệu mỹ phẩm MiinSkin & Pekah — Thị trường Việt Nam & Lào",
+        exp_1_b1: "<span class='highlight-metric'>Facebook Ads Doanh số & Tin nhắn:</span> Quản lý ngân sách <span class='highlight-metric'>80–100 triệu đồng/tháng</span>, tối ưu <span class='highlight-metric'>CIR 48% → 33,6%</span> và duy trì <span class='highlight-metric'>ROAS 2.1x – 2.5x</span>; tối ưu chi phí tin nhắn trung bình còn <span class='highlight-metric'>10.000 – 12.000đ/tin nhắn</span>.",
         exp_1_b2: "<span class='highlight-metric'>Vận hành Webshop & Landing Page:</span> Tăng trưởng doanh thu Webshop <span class='highlight-metric'>+15%</span>, kiểm soát CIR ở mức <span class='highlight-metric'>13%</span>; trực tiếp xây dựng và tối ưu 5+ Landing Page nâng tỷ lệ chuyển đổi đạt <span class='highlight-metric'>22.9%</span>.",
         exp_1_b3: "<span class='highlight-metric'>Marketing Automation & AI:</span> Xây dựng quy trình báo cáo chỉ số Ads Manager thời gian thực qua API, đăng bài tự động bằng AI Agent, Seeding tự động bằng Mini App và gửi báo cáo tuần/quý tự động giúp <span class='highlight-metric'>rút ngắn hơn 2 giờ làm việc mỗi ngày</span> cho Team Ads.",
         exp_2_ctx: "Đại lý cấp 1 thương hiệu sơn Dulux – Jotun (Ngành vật liệu xây dựng)",
@@ -3380,7 +3438,7 @@
         p4_title: "Triển khai Thương hiệu MiinSkin tại Thị trường Lào",
         p4_desc: "Hoạch định và triển khai chiến dịch Digital Marketing mở rộng thị trường Lào cho thương hiệu mỹ phẩm MiinSkin, bản địa hóa nội dung và tối ưu hiệu suất chuyển đổi.",
         p5_title: "Xây dựng Thương hiệu & Tổ chức Workshop — Garden Terra",
-        p5_desc: "Xây dựng CIP Logo, tăng trưởng Fanpage Organic +700% (50 lên 400+ followers), phát triển TikTok 1.200+ followers và tổ chức 2 Workshop ngân sách 5 triệu.",
+        p5_desc: "Xây dựng bộ nhận diện thương hiệu CIP (Logo, Packaging, Uniform, Merchandise, Brand Gift), tăng trưởng Fanpage Organic +700%, phát triển TikTok 1.200+ followers và tổ chức 2 Workshop ngân sách 5 triệu.",
         p6_title: "Phát triển Ứng dụng Meta for Developers & Graph API",
         p6_desc: "Trực tiếp khởi tạo và quản trị ứng dụng doanh nghiệp trên Meta for Developers (Chế độ Hoạt động), liên kết thành công 32 quyền Graph API truy xuất dữ liệu Real-time chính xác 100%.",
         skills_sub: "NĂNG LỰC CỐT LÕI",
@@ -3440,6 +3498,8 @@
         stat_4: "Optimized Cost Per Message",
         stat_4_prefix: "10 - ",
         stat_4_suffix: "k VND/mess",
+        exp_1_ctx: "Digital Marketing operations for cosmetic brands MiinSkin & Pekah — Vietnam & Laos markets",
+        exp_1_b1: "<span class='highlight-metric'>Facebook Ads Sales & Messages:</span> Managed <span class='highlight-metric'>80–100M VND/month</span>, optimized <span class='highlight-metric'>CIR 48% → 33.6%</span> and maintained <span class='highlight-metric'>ROAS 2.1x – 2.5x</span>; reduced cost per message to <span class='highlight-metric'>10,000 – 12,000 VND/mess</span>.",
         exp_1_b2: "<span class='highlight-metric'>Webshop & Landing Page Operations:</span> Grew Webshop revenue by <span class='highlight-metric'>+15%</span> while keeping CIR at <span class='highlight-metric'>13%</span>; built and optimized 5+ Landing Pages reaching a <span class='highlight-metric'>22.9% conversion rate</span>.",
         exp_1_b3: "<span class='highlight-metric'>Marketing Automation & AI:</span> Built real-time Ads Manager API reporting dashboards, automated posting via AI Agents, semi-automated Page seeding via Mini Apps, and scheduled weekly/quarterly email reports, <span class='highlight-metric'>saving over 2 working hours daily</span>.",
         exp_2_ctx: "Tier-1 Dulux – Jotun Paint Distributor (Construction Materials Industry)",
@@ -3495,7 +3555,7 @@
         p4_title: "MiinSkin Brand Expansion in the Laos Market",
         p4_desc: "Planned and executed cross-border Digital Marketing campaigns to expand MiinSkin into Laos, localizing content and optimizing conversion performance.",
         p5_title: "Brand Building & Workshop Execution — Garden Terra",
-        p5_desc: "Created CIP Logo, grew Fanpage organically by +700% (50 to 400+ followers), scaled TikTok to 1,200+ followers, and hosted 2 Workshops on a 5M VND budget.",
+        p5_desc: "Built full CIP Brand Identity (Logo, Packaging, Uniform, Merchandise, Brand Gift), grew Fanpage organically by +700%, scaled TikTok to 1,200+ followers, and hosted 2 Workshops on a 5M VND budget.",
         p6_title: "Meta for Developers App & Graph API Integration",
         p6_desc: "Directly created and managed Live business apps on Meta for Developers, authenticating 32 Graph API permissions for 100% accurate real-time data retrieval.",
         skills_sub: "CORE COMPETENCIES",
@@ -3524,6 +3584,25 @@
         modal_result_lbl: "<i class='fa-solid fa-chart-column'></i> Results & Key Metrics",
         btn_close_modal: "Close"
       }
+    };
+
+    const gardenTerraCipShowcase = {
+      pdfUrl: "GARDEN_TERRA_CIP_Brand_Guidelines.pdf",
+      pdfLabelVi: "Mở Brand Guidelines (PDF)",
+      pdfLabelEn: "Open Brand Guidelines (PDF)",
+      titleVi: "Bộ nhận diện thương hiệu CIP — Garden Terra",
+      titleEn: "CIP Brand Identity System — Garden Terra",
+      descVi: "Chuẩn hóa hệ thống nhận diện từ giai đoạn khởi đầu cho startup bể cây thủy sinh & không gian xanh: Logo, bao bì đóng gói, đồng phục vận hành, ấn phẩm/merchandise và quà tặng khách hàng.",
+      descEn: "Standardized visual identity for the aquascaping & green-living startup: Logo, packaging, staff uniforms, brand merchandise, and customer gifts.",
+      items: [
+        { src: "Logo Garden Terra.png", labelVi: "Logo chính thức Garden Terra", labelEn: "Primary Garden Terra Logo" },
+        { src: "Packaging Garden Terra.png", labelVi: "Bao bì đóng gói (Packaging)", labelEn: "Product Packaging" },
+        { src: "Uniform Garden Terra.jpg", labelVi: "Đồng phục nhân sự (Mẫu 1)", labelEn: "Staff Uniform (Set 1)" },
+        { src: "Uniform Garden Terra 2.jpg", labelVi: "Đồng phục nhân sự (Mẫu 2)", labelEn: "Staff Uniform (Set 2)" },
+        { src: "Brand Merchandise Garden Terra.jpg", labelVi: "Brand Merchandise (Mẫu 1)", labelEn: "Brand Merchandise (Set 1)" },
+        { src: "Brand Merchandise Garden Terra 2.jpg", labelVi: "Brand Merchandise (Mẫu 2)", labelEn: "Brand Merchandise (Set 2)" },
+        { src: "Brand Gift Garden Terra.jpg", labelVi: "Quà tặng thương hiệu (Brand Gift)", labelEn: "Brand Gift" }
+      ]
     };
 
     const projectDetails = [
@@ -3684,16 +3763,17 @@
           "Kế hoạch tổ chức Workshop Garden Terra",
           "Khách mời tham gia trải nghiệm tại Workshop Garden Terra"
         ],
+        cipShowcase: gardenTerraCipShowcase,
         vi: {
           title: "Xây dựng Thương hiệu & Tổ chức Workshop — Garden Terra",
           challenge: "Startup bể cây thủy sinh mới thành lập với độ nhận diện thấp và ngân sách marketing hạn chế.",
-          solution: "Tham gia thiết kế bộ nhận diện CIP Logo, xây dựng tuyến nội dung chữa lành & chăm sóc cây thủy sinh trên Fanpage/TikTok, đồng thời tổ chức Workshop trải nghiệm tự tay làm bể thủy sinh.",
+          solution: "Tham gia thiết kế trọn bộ nhận diện thương hiệu CIP (Logo, Packaging, Uniform, Brand Merchandise, Brand Gift & Brand Guidelines), xây dựng tuyến nội dung chữa lành & chăm sóc cây thủy sinh trên Fanpage/TikTok, đồng thời tổ chức Workshop trải nghiệm tự tay làm bể thủy sinh.",
           result: "Fanpage tăng trưởng organic +700% (từ 50 lên 400+ followers trong 3 tháng) | TikTok đạt 1.200+ followers | Tổ chức 2 Workshop (20–30 khách/buổi) với chi phí tối ưu ~5 triệu/sự kiện."
         },
         en: {
           title: "Brand Building & Workshop Execution — Garden Terra",
           challenge: "Early-stage aquascaping startup with low brand awareness and a tight marketing budget.",
-          solution: "Co-created the CIP Logo, produced engaging care-guide content across Fanpage & TikTok, and coordinated hands-on terrarium-making Workshops.",
+          solution: "Co-created the full CIP Brand Identity (Logo, Packaging, Uniform, Brand Merchandise, Brand Gift & Brand Guidelines), produced engaging care-guide content across Fanpage & TikTok, and coordinated hands-on terrarium-making Workshops.",
           result: "+700% organic Fanpage growth (50 to 400+ followers in 3 months) | 1,200+ TikTok followers | Hosted 2 Workshops (20–30 guests each) at ~5M VND/event."
         }
       }
@@ -4022,11 +4102,13 @@
           "Kế hoạch tổ chức Workshop Garden Terra",
           "Khách mời tham gia trải nghiệm tại Workshop Garden Terra"
         ],
+        cipShowcase: gardenTerraCipShowcase,
         vi: {
           role: "Marketing Collaborator (Startup Bể cây thủy sinh)",
           description: "Đồng hành cùng đội ngũ sáng lập xây dựng nền tảng thương hiệu, phát triển cộng đồng khách hàng yêu thích không gian xanh từ giai đoạn đầu và tổ chức các buổi trải nghiệm thực tế.",
-          responsibilities: "Tham gia thiết kế bộ nhận diện thương hiệu (CIP Logo), xây dựng tuyến nội dung chăm sóc cây thủy sinh trên Fanpage & TikTok, đồng thời lập kế hoạch truyền thông và vận hành Workshop cuối tuần.",
+          responsibilities: "Tham gia thiết kế trọn bộ nhận diện thương hiệu CIP (Logo, Packaging, Uniform, Brand Merchandise, Brand Gift & Brand Guidelines), xây dựng tuyến nội dung chăm sóc cây thủy sinh trên Fanpage & TikTok, đồng thời lập kế hoạch truyền thông và vận hành Workshop cuối tuần.",
           achievements: [
+            "Hoàn thiện bộ nhận diện thương hiệu CIP & Brand Guidelines cho startup.",
             "Tăng trưởng Fanpage tự nhiên +700% (từ 50 lên 400+ followers) chỉ trong 3 tháng.",
             "Xây dựng kênh TikTok từ con số 0 đạt hơn 1.200+ followers.",
             "Tổ chức thành công 2 buổi Workshop trải nghiệm (20–30 khách/buổi) với ngân sách tối ưu ~5 triệu đồng/sự kiện."
@@ -4035,8 +4117,9 @@
         en: {
           role: "Marketing Collaborator (Aquascaping Terrarium Startup)",
           description: "Partnered with the founding team to build brand identity, grow an organic green-living community from scratch, and execute hands-on workshops.",
-          responsibilities: "Co-designed the Corporate Identity Program (CIP Logo), created terrarium care content across Fanpage & TikTok, and managed marketing & operations for weekend workshops.",
+          responsibilities: "Co-designed the full CIP Brand Identity (Logo, Packaging, Uniform, Brand Merchandise, Brand Gift & Brand Guidelines), created terrarium care content across Fanpage & TikTok, and managed marketing & operations for weekend workshops.",
           achievements: [
+            "Delivered complete CIP Brand Identity & Brand Guidelines for the startup.",
             "Grew Fanpage organically by +700% (from 50 to 400+ followers) within 3 months.",
             "Built the TikTok channel from scratch to over 1,200+ followers.",
             "Executed 2 experiential Workshops (20–30 attendees/session) within a lean ~5M VND/event budget."
@@ -4244,6 +4327,47 @@
       `;
     }
 
+    function renderGardenTerraCipBlock(cipData) {
+      if (!cipData || !cipData.items || !cipData.items.length) return '';
+      const heading = currentLang === 'vi' ? cipData.titleVi : cipData.titleEn;
+      const desc = currentLang === 'vi' ? cipData.descVi : cipData.descEn;
+      const pdfLabel = currentLang === 'vi' ? cipData.pdfLabelVi : cipData.pdfLabelEn;
+
+      const cardsHtml = cipData.items.map(item => {
+        const caption = currentLang === 'vi' ? item.labelVi : item.labelEn;
+        const altExt = /\.(png)$/i.test(item.src)
+          ? item.src.replace(/\.png$/i, '.jpg')
+          : item.src.replace(/\.jpg$/i, '.png');
+        return `
+          <figure class="proof-figure">
+            <img
+              src="${item.src}"
+              alt="${caption}"
+              class="zoomable-img"
+              onerror="if(!this.dataset.f){this.dataset.f='1';this.src='${altExt}';}"
+            />
+            <figcaption class="proof-caption">${caption}</figcaption>
+          </figure>
+        `;
+      }).join('');
+
+      return `
+        <div class="cip-showcase-box">
+          <div class="cip-header-row">
+            <h4><i class="fa-solid fa-swatchbook"></i> ${heading}</h4>
+            ${cipData.pdfUrl ? `
+              <a href="${cipData.pdfUrl}" target="_blank" rel="noopener" class="cip-pdf-btn">
+                <i class="fa-solid fa-file-pdf"></i> ${pdfLabel}
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            ` : ''}
+          </div>
+          <p style="color: var(--text-secondary); font-size: 0.93rem; margin: 0;">${desc}</p>
+          <div class="cip-grid">${cardsHtml}</div>
+        </div>
+      `;
+    }
+
     window.openProjectModal = function(index) {
       const item = projectDetails[index];
       const data = item[currentLang];
@@ -4258,7 +4382,6 @@
       const galleryEl = document.getElementById('modalGallery');
       const galleryCaptionEl = document.getElementById('modalGalleryCaption');
 
-      // Luôn ẩn ảnh đơn trước khi hiển thị gallery hoặc video
       modalImgWrapper.style.display = 'none';
       modalImg.removeAttribute('src');
 
@@ -4333,7 +4456,6 @@
         } else {
           galleryCaptionEl.style.display = 'none';
         }
-        galleryEl.style.display = 'grid';
         galleryWrapperEl.style.display = 'block';
       } else if (item.images && item.images.length > 0) {
         if (data.galleryCaption) {
@@ -4343,6 +4465,9 @@
             return `<img src="${src}" alt="${(item.imageAlts && item.imageAlts[i]) || data.galleryCaption}" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='${jpgFallback}';}" />`;
           }).join('');
           galleryCaptionEl.textContent = data.galleryCaption;
+          galleryCaptionEl.style.background = '';
+          galleryCaptionEl.style.border = '';
+          galleryCaptionEl.style.padding = '';
           galleryCaptionEl.style.display = 'block';
         } else {
           galleryWrapperEl.className = '';
@@ -4376,7 +4501,15 @@
       document.getElementById('modalResult').style.display = 'block';
       document.getElementById('modalAchievementsList').style.display = 'none';
       document.getElementById('modalSec3Bullets').style.display = 'none';
-      document.getElementById('modalExecutionSection').style.display = 'none';
+
+      const execSectionEl = document.getElementById('modalExecutionSection');
+      if (item.cipShowcase) {
+        execSectionEl.innerHTML = renderGardenTerraCipBlock(item.cipShowcase);
+        execSectionEl.style.display = 'block';
+      } else {
+        execSectionEl.innerHTML = '';
+        execSectionEl.style.display = 'none';
+      }
 
       modalBoxEl.scrollTop = 0;
       document.body.style.overflow = 'hidden';
@@ -4560,7 +4693,11 @@
           ${automationHtml}
         `;
         execSectionEl.style.display = 'block';
+      } else if (item.cipShowcase) {
+        execSectionEl.innerHTML = renderGardenTerraCipBlock(item.cipShowcase);
+        execSectionEl.style.display = 'block';
       } else {
+        execSectionEl.innerHTML = '';
         execSectionEl.style.display = 'none';
       }
 
@@ -4621,7 +4758,7 @@
       const clickedImg = e.target.closest('img');
       if (!clickedImg || clickedImg.id === 'lightboxImg' || clickedImg.id === 'avatarPreview' || clickedImg.closest('.creative-thumb-link')) return;
       e.stopPropagation();
-      const groupContainer = clickedImg.closest('.modal-gallery, .ads-grid-4, .lp-grid-3');
+      const groupContainer = clickedImg.closest('.modal-gallery, .ads-grid-4, .lp-grid-3, .cip-grid');
       if (groupContainer) {
         const groupImgs = Array.from(groupContainer.querySelectorAll('img')).filter(img => !img.closest('.creative-thumb-link'));
         openImageLightbox(clickedImg.src, clickedImg.alt, groupImgs.map(img => ({ src: img.src, caption: img.alt || '' })), Math.max(0, groupImgs.indexOf(clickedImg)));
