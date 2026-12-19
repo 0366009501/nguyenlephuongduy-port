@@ -3204,7 +3204,7 @@
       </div>
 
       <div class="modal-inner-container">
-        <div id="modalImageWrapper" style="position: relative; margin: 1.25rem 0;">
+        <div id="modalImageWrapper" style="position: relative; margin: 1.25rem 0; display: none;">
           <img id="modalImage" class="modal-proof-img" style="margin: 0;" src="" alt="Minh chứng" />
         </div>
 
@@ -3406,7 +3406,8 @@
         contact_addr_val: "Gò Vấp, TP. Hồ Chí Minh",
         modal_challenge_lbl: "<i class='fa-solid fa-flag'></i> Bối cảnh & Mục tiêu",
         modal_solution_lbl: "<i class='fa-solid fa-gears'></i> Giải pháp triển khai",
-        modal_result_lbl: "<i class='fa-solid fa-chart-column'></i> Kết quả & Chỉ số đạt được"
+        modal_result_lbl: "<i class='fa-solid fa-chart-column'></i> Kết quả & Chỉ số đạt được",
+        btn_close_modal: "Đóng"
       },
       en: {
         nav_home: "Home",
@@ -3520,7 +3521,8 @@
         contact_addr_val: "Go Vap, Ho Chi Minh City",
         modal_challenge_lbl: "<i class='fa-solid fa-flag'></i> Context & Objectives",
         modal_solution_lbl: "<i class='fa-solid fa-gears'></i> Implementation & Solution",
-        modal_result_lbl: "<i class='fa-solid fa-chart-column'></i> Results & Key Metrics"
+        modal_result_lbl: "<i class='fa-solid fa-chart-column'></i> Results & Key Metrics",
+        btn_close_modal: "Close"
       }
     };
 
@@ -4155,7 +4157,6 @@
         prefix: el.getAttribute('data-prefix') || '',
         suffix: el.getAttribute('data-suffix') || '',
         decimals: parseInt(el.getAttribute('data-decimals') || '0', 10),
-        // Thẻ thứ 4 (10 - 12.000đ/tin) kết thúc chậm hơn 0.8s so với 3 thẻ còn lại
         duration: el.id === 'statNum4' ? 2200 : 1400
       }));
 
@@ -4257,8 +4258,11 @@
       const galleryEl = document.getElementById('modalGallery');
       const galleryCaptionEl = document.getElementById('modalGalleryCaption');
 
+      // Luôn ẩn ảnh đơn trước khi hiển thị gallery hoặc video
+      modalImgWrapper.style.display = 'none';
+      modalImg.removeAttribute('src');
+
       if (!savedProjImg && item.videos && item.videos.length > 0) {
-        modalImgWrapper.style.display = 'none';
         galleryWrapperEl.className = '';
         if (item.videos.length === 1) {
           galleryEl.className = '';
@@ -4334,23 +4338,31 @@
       } else if (item.images && item.images.length > 0) {
         if (data.galleryCaption) {
           galleryWrapperEl.className = 'proof-group-box';
-          galleryEl.innerHTML = item.images.map((src, i) => `<img src="${src}" alt="${(item.imageAlts && item.imageAlts[i]) || data.galleryCaption}" />`).join('');
+          galleryEl.innerHTML = item.images.map((src, i) => {
+            const jpgFallback = src.replace(/\.png$/i, '.jpg');
+            return `<img src="${src}" alt="${(item.imageAlts && item.imageAlts[i]) || data.galleryCaption}" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='${jpgFallback}';}" />`;
+          }).join('');
           galleryCaptionEl.textContent = data.galleryCaption;
           galleryCaptionEl.style.display = 'block';
         } else {
           galleryWrapperEl.className = '';
           galleryEl.className = item.galleryClass || 'modal-gallery';
           galleryEl.innerHTML = item.images.map((src, i) => {
-            const altText = (item.imageAlts && item.imageAlts[i]) || `${item.company} - Minh chứng ${i + 1}`;
-            return `<figure class="proof-figure"><img src="${src}" alt="${altText}" /><figcaption class="proof-caption">${altText}</figcaption></figure>`;
+            const altText = (item.imageAlts && item.imageAlts[i]) || `${data.title} - Minh chứng ${i + 1}`;
+            const jpgFallback = src.replace(/\.png$/i, '.jpg');
+            return `<figure class="proof-figure"><img src="${src}" alt="${altText}" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='${jpgFallback}';}" /><figcaption class="proof-caption">${altText}</figcaption></figure>`;
           }).join('');
           galleryCaptionEl.style.display = 'none';
         }
         galleryEl.style.display = 'grid';
         galleryWrapperEl.style.display = 'block';
       } else {
-        modalImgWrapper.style.display = 'none';
         galleryWrapperEl.style.display = 'none';
+        if (savedProjImg || item.image) {
+          modalImg.src = savedProjImg || item.image;
+          modalImg.alt = data.imageAlt || data.title;
+          modalImgWrapper.style.display = 'block';
+        }
       }
 
       document.getElementById('modalTopMetrics').style.display = 'none';
