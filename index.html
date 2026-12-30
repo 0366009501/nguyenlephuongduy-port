@@ -2632,7 +2632,16 @@
     }
 
     .hero-title span {
+      background: none;
+      -webkit-background-clip: border-box;
+      -webkit-text-fill-color: currentColor;
       color: var(--accent-orange);
+    }
+
+    [data-theme="dark"] .hero-title span {
+      color: #cefa78;
+      -webkit-text-fill-color: #cefa78;
+      text-shadow: 4px 4px 0 #0a0814;
     }
 
     .avatar-ring {
@@ -3083,6 +3092,108 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
+    }
+
+    /* ==========================================================================
+       16. THEME TRANSITION: BOTTOM-UP SKY WIPE + SUNRISE / MOONRISE
+       ========================================================================== */
+    .theme-sky-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      overflow: hidden;
+      visibility: hidden;
+    }
+
+    .theme-sky-overlay.is-active {
+      visibility: visible;
+    }
+
+    .theme-sky-curtain {
+      position: absolute;
+      inset: 0;
+      transform: translateY(100%);
+      will-change: transform;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-top: 4px solid var(--ink);
+    }
+
+    .theme-sky-overlay.to-light .theme-sky-curtain {
+      background: linear-gradient(180deg, #7dd3fc 0%, #fde68a 52%, #ff9f68 100%);
+    }
+
+    .theme-sky-overlay.to-dark .theme-sky-curtain {
+      background: linear-gradient(180deg, #0b0918 0%, #1c1738 56%, #392c70 100%);
+    }
+
+    .theme-sky-overlay.is-active .theme-sky-curtain {
+      animation: skyRiseWipe 0.92s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    }
+
+    @keyframes skyRiseWipe {
+      0%   { transform: translateY(100%); }
+      42%  { transform: translateY(0%); }
+      58%  { transform: translateY(0%); }
+      100% { transform: translateY(-105%); }
+    }
+
+    .theme-sky-orb {
+      position: absolute;
+      left: 50%;
+      bottom: -180px;
+      width: 150px;
+      height: 150px;
+      transform: translateX(-50%);
+      will-change: transform, opacity;
+      filter: drop-shadow(0 8px 0 rgba(21, 43, 36, 0.28));
+    }
+
+    .theme-sky-overlay.is-active .theme-sky-orb {
+      animation: orbRiseArc 0.92s cubic-bezier(0.34, 1.32, 0.64, 1) forwards;
+    }
+
+    @keyframes orbRiseArc {
+      0%   { transform: translate(-50%, 40px) scale(0.75) rotate(-14deg); opacity: 0; }
+      22%  { opacity: 1; }
+      46%  { transform: translate(-50%, -44vh) scale(1.12) rotate(0deg); opacity: 1; }
+      62%  { transform: translate(-50%, -46vh) scale(1.08) rotate(6deg); opacity: 1; }
+      100% { transform: translate(-50%, -115vh) scale(0.9) rotate(18deg); opacity: 0; }
+    }
+
+    .sky-sun-rays {
+      transform-origin: 64px 64px;
+      animation: sunSpin 2.4s linear infinite;
+    }
+
+    @keyframes sunSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .sky-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .theme-sky-overlay.to-dark.is-active .sky-stars {
+      opacity: 1;
+    }
+
+    .sky-star {
+      position: absolute;
+      color: #cefa78;
+      font-size: 1.25rem;
+      animation: starTwinkle 0.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes starTwinkle {
+      from { transform: scale(0.75); opacity: 0.45; }
+      to   { transform: scale(1.25); opacity: 1; }
     }
   </style>
 </head>
@@ -4950,11 +5061,11 @@
     const themeLabel = document.getElementById('themeLabel');
 
     let currentLang = localStorage.getItem('portfolio_lang') || 'vi';
-    let currentTheme = localStorage.getItem('portfolio_theme') || 'light';
+    let currentTheme = localStorage.getItem('portfolio_theme_v2') || 'light';
 
     function applyTheme(theme) {
       htmlEl.setAttribute('data-theme', theme);
-      localStorage.setItem('portfolio_theme', theme);
+      localStorage.setItem('portfolio_theme_v2', theme);
       if (theme === 'dark') {
         themeIcon.className = 'fa-solid fa-moon theme-icon';
         themeLabel.setAttribute('data-i18n', 'theme_dark');
@@ -4966,9 +5077,88 @@
       }
     }
 
+    const sunSvg = `
+      <svg viewBox="0 0 128 128" width="150" height="150" aria-hidden="true">
+        <g class="sky-sun-rays" stroke="#152b24" stroke-width="5" stroke-linecap="round">
+          <line x1="64" y1="8" x2="64" y2="22" />
+          <line x1="64" y1="106" x2="64" y2="120" />
+          <line x1="8" y1="64" x2="22" y2="64" />
+          <line x1="106" y1="64" x2="120" y2="64" />
+          <line x1="24" y1="24" x2="34" y2="34" />
+          <line x1="94" y1="94" x2="104" y2="104" />
+          <line x1="104" y1="24" x2="94" y2="34" />
+          <line x1="34" y1="94" x2="24" y2="104" />
+        </g>
+        <circle cx="64" cy="64" r="34" fill="#ffd147" stroke="#152b24" stroke-width="5" />
+        <circle cx="53" cy="59" r="3.8" fill="#152b24" />
+        <circle cx="75" cy="59" r="3.8" fill="#152b24" />
+        <circle cx="46" cy="67" r="4.5" fill="#ff7a59" opacity="0.55" />
+        <circle cx="82" cy="67" r="4.5" fill="#ff7a59" opacity="0.55" />
+        <path d="M54 71 Q64 81 74 71" fill="none" stroke="#152b24" stroke-width="4.5" stroke-linecap="round" />
+      </svg>`;
+
+    const moonSvg = `
+      <svg viewBox="0 0 128 128" width="150" height="150" aria-hidden="true">
+        <path d="M84 26 A38 38 0 1 0 102 88 A30 30 0 1 1 84 26 Z" fill="#ffd147" stroke="#0a0814" stroke-width="5" stroke-linejoin="round" />
+        <circle cx="48" cy="62" r="3.5" fill="#0a0814" />
+        <path d="M44 74 Q52 80 60 74" fill="none" stroke="#0a0814" stroke-width="4" stroke-linecap="round" />
+        <polygon points="94,28 97,36 105,39 97,42 94,50 91,42 83,39 91,36" fill="#cefa78" stroke="#0a0814" stroke-width="2.5" stroke-linejoin="round" />
+        <polygon points="104,58 106,63 111,65 106,67 104,72 102,67 97,65 102,63" fill="#faf6ee" />
+      </svg>`;
+
+    let skyOverlayEl = null;
+    let isThemeAnimating = false;
+
+    function ensureSkyOverlay() {
+      if (skyOverlayEl) return skyOverlayEl;
+      skyOverlayEl = document.createElement('div');
+      skyOverlayEl.className = 'theme-sky-overlay';
+      skyOverlayEl.setAttribute('aria-hidden', 'true');
+      skyOverlayEl.innerHTML = `
+        <div class="theme-sky-curtain">
+          <div class="sky-stars">
+            <span class="sky-star" style="top:18%;left:18%;animation-delay:0s;">✦</span>
+            <span class="sky-star" style="top:26%;left:76%;animation-delay:0.15s;">✦</span>
+            <span class="sky-star" style="top:64%;left:24%;animation-delay:0.25s;">★</span>
+            <span class="sky-star" style="top:58%;left:82%;animation-delay:0.1s;">✦</span>
+            <span class="sky-star" style="top:38%;left:12%;animation-delay:0.3s;">★</span>
+            <span class="sky-star" style="top:20%;left:52%;animation-delay:0.2s;">✦</span>
+          </div>
+          <div class="theme-sky-orb"></div>
+        </div>
+      `;
+      document.body.appendChild(skyOverlayEl);
+      return skyOverlayEl;
+    }
+
     themeToggleBtn.addEventListener('click', () => {
-      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      applyTheme(currentTheme);
+      if (isThemeAnimating) return;
+      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      currentTheme = nextTheme;
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) {
+        applyTheme(nextTheme);
+        return;
+      }
+
+      isThemeAnimating = true;
+      const overlay = ensureSkyOverlay();
+      const orb = overlay.querySelector('.theme-sky-orb');
+      orb.innerHTML = nextTheme === 'light' ? sunSvg : moonSvg;
+
+      overlay.classList.remove('is-active', 'to-light', 'to-dark');
+      void overlay.offsetWidth;
+      overlay.classList.add(nextTheme === 'light' ? 'to-light' : 'to-dark', 'is-active');
+
+      setTimeout(() => {
+        applyTheme(nextTheme);
+      }, 410);
+
+      setTimeout(() => {
+        overlay.classList.remove('is-active', 'to-light', 'to-dark');
+        isThemeAnimating = false;
+      }, 940);
     });
 
     const langToggleBtn = document.getElementById('langToggle');
